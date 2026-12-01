@@ -563,10 +563,6 @@ const packingGroups = [
         "外套與薄內搭，依季節選擇"
       ],
       [
-        "wear-winter",
-        "冬季選配：保暖內衣、圍巾、手套、毛帽"
-      ],
-      [
         "care-towel",
         "拖鞋"
       ],
