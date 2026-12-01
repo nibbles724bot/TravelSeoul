@@ -132,9 +132,9 @@ const days = [
       ],
       [
         "12:30",
-        "北村／三清洞蔘雞湯午餐",
-        "在北村與三清洞附近用餐，再往南走向安國；依店家位置選擇順路餐廳。",
-        "Samcheong-dong"
+        "黃生家刀切麵 황생가칼국수",
+        "午餐改吃牛骨湯刀切麵，可搭配手工餃子。地址：서울 종로구 북촌로5길 78。熱門時段需候位，與晚餐一隻雞錯開菜色。",
+        "황생가칼국수 78 Bukchon-ro 5-gil"
       ],
       [
         "13:30",
@@ -187,8 +187,8 @@ const days = [
         126.983
       ],
       [
-        37.582,
-        126.982
+        37.5802,
+        126.9801
       ],
       [
         37.5807,
@@ -219,8 +219,8 @@ const days = [
       "明洞出發地鐵含轉乘約 25–40 分鐘｜景福宮站 3 號線 5 號出口",
       "向東步行約 15–25 分鐘｜三清洞街區",
       "步行約 10–20 分鐘｜安國站 3 號線周邊",
-      "附近步行約 5–15 分鐘｜餐廳位置依 NAVER 確認",
-      "附近步行約 5–15 分鐘；OSULLOC／Onion Anguk 擇一",
+      "北村步行約 10–20 分鐘至黃生家｜安國站／景福宮站周邊，入口以 NAVER 為準",
+      "黃生家至 OSULLOC／Onion Anguk 步行約 10–20 分鐘，兩間茶屋擇一",
       "往南步行約 15–25 分鐘｜安國站／鐘路三街站，出口以 NAVER 為準",
       "地鐵含步行約 20–35 分鐘／計程車約 15–30 分鐘｜鐘路五街站 1 號線",
       "步行約 5–15 分鐘｜鐘路五街站，出口以 NAVER 為準",
@@ -247,10 +247,10 @@ const days = [
         "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg"
       },
       {
-        "src": "assets/photos/samgyetang.jpg",
-        "alt": "蔘雞湯餐點參考，非指定餐廳",
-        "caption": "蔘雞湯餐點參考，非指定餐廳",
-        "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Samgyetang-13.jpg"
+        "src": "assets/photos/samcheong.jpg",
+        "alt": "三清洞街區實景，非黃生家店內或餐點",
+        "caption": "三清洞街區實景，非黃生家店內或餐點",
+        "source": "https://commons.wikimedia.org/wiki/File:Samcheong-dong_-_14725001157.jpg"
       },
       {
         "src": "assets/photos/bukchon.jpg",
