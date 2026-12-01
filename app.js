@@ -490,10 +490,6 @@ const packingGroups = [
         "return-flight",
         "確認返程航廈、報到時間與機場交通"
       ],
-      [
-        "return-fragile",
-        "易碎品包裝、購物收據與退稅文件（如適用）"
-      ]
     ]
   ],
   [
@@ -532,14 +528,6 @@ const packingGroups = [
         "daily-water",
         "水壺，安檢前依規定處理內容物"
       ],
-      [
-        "daily-spare",
-        "隨身備一套衣物"
-      ],
-      [
-        "daily-keys",
-        "家中鑰匙"
-      ]
     ]
   ],
   [
