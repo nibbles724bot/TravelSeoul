@@ -106,7 +106,7 @@ const days = [
     "name": "韓屋古美術",
     "area": "景福宮・三清洞・北村・安國・仁寺洞・東大門",
     "title": "韓屋、古美術與韓式文化",
-    "desc": "從景福宮往東步行至三清洞與北村，再往南經安國、仁寺洞，最後搭地鐵或計程車前往東大門；晚餐後依體力體驗汗蒸幕。",
+    "desc": "景福宮、三清洞與北村順向慢走，OSULLOC／Onion 安國店擇一短歇，下午把更多時間留給仁寺洞古美術與工藝品，再前往東大門晚餐。",
     "tags": [
       "韓屋文化",
       "醫美前汗蒸幕"
@@ -139,13 +139,13 @@ const days = [
       [
         "13:30",
         "OSULLOC 北村茶屋／Onion Anguk 擇一",
-        "依候位選一間歇腳，不必兩家都排。OSULLOC：서울 종로구 북촌로 45；想去 Onion Anguk，可從下方備選連結開啟 NAVER。",
+        "OSULLOC 北村茶屋與 Onion 安國店只選一間，茶歇約 30 分鐘；候位太久就略過，將時間留給古美術與工藝品。OSULLOC：서울 종로구 북촌로 45；Onion 安國店可由下方備選連結開啟 NAVER。",
         "Osulloc Tea House Bukchon 45 Bukchon-ro"
       ],
       [
-        "14:30",
+        "14:15",
         "安國站、仁寺洞古美術與工藝品",
-        "由北村往南到安國、仁寺洞慢逛，再從安國／鐘路三街或仁寺洞一帶搭車往東大門。",
+        "由北村往南經安國到仁寺洞，預留約 1.5 小時欣賞古美術、畫廊與工藝店；不以多跑咖啡店壓縮這段時間。之後從安國／鐘路三街或仁寺洞一帶搭車前往東大門。",
         "Insadong"
       ],
       [
@@ -294,10 +294,10 @@ const days = [
     "name": "聖水設計",
     "area": "聖水洞・延武場街・首爾林",
     "title": "韓國時尚與創意設計",
-    "desc": "上午從 Onion 聖水出發，沿延武場街逛 Dior、Tamburins 與設計小店；午餐後接 HAUS NOWHERE、Olive Young N，傍晚首爾林散步。咖啡候位可彈性穿插，採買多時可先回飯店放袋。",
+    "desc": "上午逛聖水咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步。這是本趟第一個重點賞櫻機會，第 5 天再視花況與航班到汝矣島。",
     "tags": [
-      "設計與時尚",
-      "咖啡散步"
+      "聖水設計",
+      "首爾林賞櫻"
     ],
     "stops": [
       [
@@ -333,13 +333,13 @@ const days = [
       [
         "15:00",
         "Olive Young N／韓國設計品牌採買",
-        "接續聖水街區逛店，美妝與服飾採買集中下午；袋子多時，可縮短首爾林或直接回住宿放袋。",
+        "採買約留 45 分鐘，購物袋多時可減少店數或使用店家提供的寄放服務（若有），優先把時間留給首爾林賞櫻。",
         "Olive Young N Seongsu"
       ],
       [
-        "16:30",
-        "首爾林散步、咖啡",
-        "採買後依體力散步；若購物袋太多或日落較早，可縮短、略過，或與前面的咖啡行程彈性互換。",
+        "16:00",
+        "首爾林賞櫻散步：首個重點賞櫻點",
+        "4/4 下午預留約 1.5–2 小時，沿櫻花步道散步、拍照，作為這趟第一個重點賞櫻機會。花況不佳則欣賞春日公園；2027 開花時間需出發前確認，不保證當天盛開。",
         "Seoul Forest"
       ],
       [
@@ -432,8 +432,8 @@ const days = [
       },
       {
         "src": "assets/photos/forest.jpg",
-        "alt": "首爾林實景",
-        "caption": "首爾林實景",
+        "alt": "首爾林歷史實景，非 2027 櫻花花況",
+        "caption": "首爾林歷史實景，非 2027 櫻花花況",
         "source": "https://commons.wikimedia.org/wiki/File:Seoulforest_path01.jpg"
       },
       {
@@ -600,7 +600,7 @@ const days = [
       [
         "09:30",
         "汝矣島輪中路櫻花",
-        "沿國會後方汝矣西路（輪中路／여의서로）散步賞櫻，預留約 1.5 小時。2027 花期、活動及交通管制待官方公告，不保證當天盛開；依療程後狀況調整，花況不佳可略過。",
+        "本趟第二個重點賞櫻點：沿國會後方汝矣西路（輪中路／여의서로）散步，約留 1.5 小時。若首爾林已賞到櫻花，可依花況與返程時間彈性決定；2027 花期、活動與交通管制待公告，不保證盛開。",
         "여의서로 벚꽃길 국회의사당"
       ],
       [
@@ -938,6 +938,6 @@ let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packing
 const dateInput=document.getElementById('departure-date');
 try{dateInput.value=localStorage.getItem('bunny-seoul-departure-qingming-2027')||'2027-04-02';}catch{}
 function tripDates(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return [];const [y,m,d]=value.split('-').map(Number);const base=new Date(Date.UTC(y,m-1,d));if(base.getUTCFullYear()!==y||base.getUTCMonth()!==m-1||base.getUTCDate()!==d)return [];return days.map((_,i)=>new Date(base.getTime()+i*86400000));}
-function updateDates(){const dates=tripDates(dateInput.value);const box=document.getElementById('date-notices');if(!dates.length){box.textContent='選擇出發日期，即可檢查景福宮週二休館、北村住宅巷弄週日避訪及週末候位提醒。';return;}const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`;tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1} · ${f(dates[i])}`);document.getElementById('trip-date-range').textContent=`${dates[0].getUTCFullYear()}.${String(dates[0].getUTCMonth()+1).padStart(2,'0')}.${String(dates[0].getUTCDate()).padStart(2,'0')}–${String(dates[4].getUTCMonth()+1).padStart(2,'0')}.${String(dates[4].getUTCDate()).padStart(2,'0')}`;const notes=[`目前顯示 DAY 0${active+1}：${f(dates[active])}`];if(dateInput.value==='2027-04-02')notes.push('清明連假方案：4/2（五）–4/6（二），政府機關行事曆連假為 4/3–4/6，需另請 4/2 一天假，依個人排班確認。');notes.push('汝矣島輪中路賞櫻為第 5 天上午彈性活動，需搭配晚班機；2027 花況與活動時間待官方公告。');if(dates[1].getUTCDay()===2)notes.push('第 2 天遇週二：景福宮通常休館，請調整文化行程日期；節假日可能順延，請查官方公告。');if(dates[1].getUTCDay()===0)notes.push('第 2 天遇週日：北村住宅巷弄建議避訪，改逛三清洞與公共文化空間。');notes.push('北村紅區觀光限 10:00–17:00，已安排 11:30。');if(dates.some(d=>[0,6].includes(d.getUTCDay())))notes.push('行程含週末，餐廳、旗艦店與汗蒸幕請增加候位彈性。');notes.push('店家臨休、快閃與國定假日不會自動查詢；出發前確認各官方頁面。第 4 天診所須另確認預約與回程安排。');box.replaceChildren(...notes.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));}
+function updateDates(){const dates=tripDates(dateInput.value);const box=document.getElementById('date-notices');if(!dates.length){box.textContent='選擇出發日期，即可檢查景福宮週二休館、北村住宅巷弄週日避訪及週末候位提醒。';return;}const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`;tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1} · ${f(dates[i])}`);document.getElementById('trip-date-range').textContent=`${dates[0].getUTCFullYear()}.${String(dates[0].getUTCMonth()+1).padStart(2,'0')}.${String(dates[0].getUTCDate()).padStart(2,'0')}–${String(dates[4].getUTCMonth()+1).padStart(2,'0')}.${String(dates[4].getUTCDate()).padStart(2,'0')}`;const notes=[`目前顯示 DAY 0${active+1}：${f(dates[active])}`];if(dateInput.value==='2027-04-02')notes.push('清明連假方案：4/2（五）–4/6（二），政府機關行事曆連假為 4/3–4/6，需另請 4/2 一天假，依個人排班確認。');notes.push('第 3 天首爾林為首個重點賞櫻點，第 5 天上午汝矣島為第二站（需晚班機）；2027 花況與活動時間待確認。');if(dates[1].getUTCDay()===2)notes.push('第 2 天遇週二：景福宮通常休館，請調整文化行程日期；節假日可能順延，請查官方公告。');if(dates[1].getUTCDay()===0)notes.push('第 2 天遇週日：北村住宅巷弄建議避訪，改逛三清洞與公共文化空間。');notes.push('北村紅區觀光限 10:00–17:00，已安排 11:30。');if(dates.some(d=>[0,6].includes(d.getUTCDay())))notes.push('行程含週末，餐廳、旗艦店與汗蒸幕請增加候位彈性。');notes.push('店家臨休、快閃與國定假日不會自動查詢；出發前確認各官方頁面。第 4 天診所須另確認預約與回程安排。');box.replaceChildren(...notes.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));}
 dateInput.addEventListener('change',()=>{try{localStorage.setItem('bunny-seoul-departure-qingming-2027',dateInput.value);}catch{}if(!dateInput.value)tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1}`);updateDates();});
 selectDay(0);
