@@ -602,7 +602,7 @@ const packingGroups = [
       ],
       [
         "care-sun",
-        "平常適用的防曬用品，療程後使用依醫囑"
+        "平常適用的防曬用品"
       ],
       [
         "care-hair",
@@ -615,10 +615,6 @@ const packingGroups = [
       [
         "care-personal",
         "生理用品、刮鬍用品或其他個人用品"
-      ],
-      [
-        "care-glasses",
-        "眼鏡、隱形眼鏡與保養液（如需要）"
       ],
       [
         "care-towel",
