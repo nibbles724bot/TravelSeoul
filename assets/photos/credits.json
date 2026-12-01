@@ -1,0 +1,170 @@
+{
+  "airport": {
+    "title": "File:Incheon International Airport Terminal 1 Departure.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Incheon_International_Airport_Terminal_1_Departure.jpg/960px-Incheon_International_Airport_Terminal_1_Departure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "artist": "<bdi><a href=\"https://www.wikidata.org/wiki/Q78209280\" class=\"extiw\" title=\"d:Q78209280\"><span title=\"Photographer\">Arne Müseler</span></a></bdi>",
+    "description": "Interior of Terminal 1, Incheon International Airport, South Korea",
+    "local": "assets/photos/airport.jpg"
+  },
+  "bukchon": {
+    "title": "File:Bukchon-ro 11-gil street with hanok houses in Bukchon Hanok Village Seoul.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg/960px-Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Basile_Morin\" title=\"User:Basile Morin\">Basile Morin</a>",
+    "description": "Bukchon-ro 11-gil street lined with traditional <a href=\"https://en.wikipedia.org/wiki/Hanok\" class=\"extiw\" title=\"en:Hanok\">hanok</a> houses showing <a href=\"https://en.wikipedia.org/wiki/Korean_architecture\" class=\"extiw\" title=\"en:Korean architecture\">Korean architecture</a>, seen from below, under a blue sky in <a href=\"https://en.wikipedia.org/wiki/Bukchon_Hanok_Village\" class=\"extiw\" title=\"en:Bukchon Hanok Village\">Bukchon Hanok Village</a>, <a href=\"https://en.wikipedia.org/wiki/Seoul\" class=\"extiw\" title=\"en:Seoul\">Seoul</a>, <a href=\"https://en.wikipedia.org/wiki/South_Korea\" class=\"extiw\" title=\"en:South Korea\">South Korea</a>.",
+    "local": "assets/photos/bukchon.jpg"
+  },
+  "cheonggyecheon": {
+    "title": "File:Cheonggyecheon Waterfall at Night.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cheonggyecheon_Waterfall_at_Night.jpg/960px-Cheonggyecheon_Waterfall_at_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_Waterfall_at_Night.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "fillter",
+    "description": "Cheonggyecheon waterfall is located at starting point of Cheonggyecheon. The sculpture in the upper left corner is Spring by Oldenburg.",
+    "local": "assets/photos/cheonggyecheon.jpg"
+  },
+  "chicken": {
+    "title": "File:Korean cuisine-Dak hanmari-02.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Korean_cuisine-Dak_hanmari-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dak_hanmari-02.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"http://larrylee.org/blog/index.shtml\">Larry</a>",
+    "description": "Dak hanmari (chicken stew) at Dongdaemun Market, Seou, South Korea",
+    "local": "assets/photos/chicken.jpg"
+  },
+  "coex": {
+    "local": "assets/photos/coex.jpg",
+    "title": "Starfield Library interior",
+    "source": "https://unsplash.com/photos/large-library-building-with-a-unique-design-ilaRoQpamu0",
+    "artist": "Simon Wiedensohler",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  "dior": {
+    "title": "File:KakaoTalk Photo 2023-04-24-16-53-05.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/KakaoTalk_Photo_2023-04-24-16-53-05.jpg/960px-KakaoTalk_Photo_2023-04-24-16-53-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:KakaoTalk_Photo_2023-04-24-16-53-05.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:GeonwooLee&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:GeonwooLee (page does not exist)\">GeonwooLee</a>",
+    "description": "<a href=\"https://en.wikipedia.org/wiki/Seongsu-dong\" class=\"extiw\" title=\"en:Seongsu-dong\">Seongsu-dong</a>",
+    "local": "assets/photos/dior.jpg"
+  },
+  "dongdaemun": {
+    "title": "File:Dongdaemun Design Plaza at night, Seoul, Korea.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Dongdaemun_Design_Plaza_at_night%2C_Seoul%2C_Korea.jpg/960px-Dongdaemun_Design_Plaza_at_night%2C_Seoul%2C_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "Eugene Lim",
+    "description": "Dongdaemun Design Plaza at night, Seoul, Korea.",
+    "local": "assets/photos/dongdaemun.jpg"
+  },
+  "dosan": {
+    "title": "File:Dosan Memorial Park - Seoul, South Korea - DSC00412.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Dosan_Memorial_Park_-_Seoul%2C_South_Korea_-_DSC00412.JPG/960px-Dosan_Memorial_Park_-_Seoul%2C_South_Korea_-_DSC00412.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Dosan_Memorial_Park_-_Seoul,_South_Korea_-_DSC00412.JPG",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Daderot\" title=\"User:Daderot\">Daderot</a>",
+    "description": "Dosan Memorial Park in Gangnam-gu, Seoul, South Korea.",
+    "local": "assets/photos/dosan.jpg"
+  },
+  "forest": {
+    "title": "File:Seoulforest path01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Seoulforest_path01.jpg/960px-Seoulforest_path01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoulforest_path01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Enigma7seven\" title=\"User:Enigma7seven\">Enigma7seven</a>",
+    "description": "Seoul Forest path",
+    "local": "assets/photos/forest.jpg"
+  },
+  "gangnam": {
+    "title": "File:Gangnam-daero, Seoul.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gangnam-daero%2C_Seoul.jpg/960px-Gangnam-daero%2C_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Christophe95\" title=\"User:Christophe95\">Christophe95</a>",
+    "description": "Gangnam-daero in Seoul.",
+    "local": "assets/photos/gangnam.jpg"
+  },
+  "insadong": {
+    "title": "File:Insadong-gil Mar 2025 05.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Insadong-gil_Mar_2025_05.jpg/960px-Insadong-gil_Mar_2025_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Insadong-gil_Mar_2025_05.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Epicgenius\" title=\"User:Epicgenius\">Epicgenius</a>",
+    "description": "Insadong-gil in Seoul, photographed in March 2025",
+    "local": "assets/photos/insadong.jpg"
+  },
+  "myeongdong": {
+    "title": "File:Seoul-Myeongdong-02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Seoul-Myeongdong-02.jpg/960px-Seoul-Myeongdong-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/ajay/\">by thelearnr</a>",
+    "description": "Myeongdong, Seoul",
+    "local": "assets/photos/myeongdong.jpg"
+  },
+  "palace": {
+    "title": "File:Front view of the Imperial Throne Hall Geunjeongjeon at Gyeongbokgung Palace with blue sky in Seoul.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/960px-Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Basile_Morin\" title=\"User:Basile Morin\">Basile Morin</a>",
+    "description": "Front view of the Imperial Throne Hall Geunjeongjeon, at <a href=\"https://en.wikipedia.org/wiki/Gyeongbokgung\" class=\"extiw\" title=\"en:Gyeongbokgung\">Gyeongbokgung</a> Palace, with blue sky in <a href=\"https://en.wikipedia.org/wiki/Seoul\" class=\"extiw\" title=\"en:Seoul\">Seoul</a>, <a href=\"https://en.wikipedia.org/wiki/South_Korea\" class=\"extiw\" title=\"en:South Korea\">South Korea</a>.",
+    "local": "assets/photos/palace.jpg"
+  },
+  "samcheong": {
+    "title": "File:Samcheong-dong - 14725001157.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Samcheong-dong_-_14725001157.jpg/960px-Samcheong-dong_-_14725001157.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Samcheong-dong_-_14725001157.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "artist": "travel oriented",
+    "description": "Samcheong-dong",
+    "local": "assets/photos/samcheong.jpg"
+  },
+  "samgyetang": {
+    "title": "File:Korean soup-Samgyetang-13.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Korean_soup-Samgyetang-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Samgyetang-13.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/7897757@N03\">sozoooo</a>",
+    "description": "samgyetang, Korean chicken ginseng soup",
+    "local": "assets/photos/samgyetang.jpg"
+  },
+  "sauna": {
+    "title": "File:Jjimjilbang-room.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Jjimjilbang-room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Jjimjilbang-room.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "artist": "The original uploader was <a href=\"https://en.wikipedia.org/wiki/ko:User:WhiteNight7\" class=\"extiw\" title=\"w:ko:User:WhiteNight7\">WhiteNight7</a> at <a href=\"https://en.wikipedia.org/wiki/ko:\" class=\"extiw\" title=\"w:ko:\">Korean Wikipedia</a>.",
+    "description": "Jjimjilbang room",
+    "local": "assets/photos/sauna.jpg"
+  },
+  "seongsu": {
+    "title": "File:Seongsu-dong 20220521.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Seongsu-dong_20220521.jpg/960px-Seongsu-dong_20220521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:CHO_woohyuck&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:CHO woohyuck (page does not exist)\">CHO woohyuck</a>",
+    "description": "<a href=\"https://en.wikipedia.org/wiki/Seongsu-dong\" class=\"extiw\" title=\"en:Seongsu-dong\">Seongsu-dong</a>",
+    "local": "assets/photos/seongsu.jpg"
+  }
+}

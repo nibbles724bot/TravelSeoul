@@ -71,24 +71,34 @@ const days = [
     ],
     "scenes": [
       {
-        "src": "assets/scenes/day-1-stop-1.svg",
-        "alt": "抵達仁川，前往市區：機場與抵達時刻場景示意插畫"
+        "src": "assets/photos/airport.jpg",
+        "alt": "仁川國際機場實景",
+        "caption": "仁川國際機場實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg"
       },
       {
-        "src": "assets/scenes/day-1-stop-2.svg",
-        "alt": "明洞入住 ＆ 周邊散步：住宿與整理行李場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
-        "src": "assets/scenes/day-1-stop-3.svg",
-        "alt": "一碗熱湯，旅行開始：韓式餐桌場景示意插畫"
+        "src": "assets/photos/samgyetang.jpg",
+        "alt": "韓式湯品餐點參考，非指定餐廳",
+        "caption": "韓式湯品餐點參考，非指定餐廳",
+        "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Samgyetang-13.jpg"
       },
       {
-        "src": "assets/scenes/day-1-stop-4.svg",
-        "alt": "明洞商圈、Olive Young：美妝與日用品場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞商圈實景，非 Olive Young 店內",
+        "caption": "明洞商圈實景，非 Olive Young 店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
-        "src": "assets/scenes/day-1-stop-5.svg",
-        "alt": "清溪川夜景：城市溪流夜景場景示意插畫"
+        "src": "assets/photos/cheonggyecheon.jpg",
+        "alt": "清溪川夜景實拍",
+        "caption": "清溪川夜景實拍",
+        "source": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_Waterfall_at_Night.jpg"
       }
     ]
   },
@@ -219,44 +229,64 @@ const days = [
     ],
     "scenes": [
       {
-        "src": "assets/scenes/day-2-stop-1.svg",
-        "alt": "景福宮：宮殿與石庭場景示意插畫"
+        "src": "assets/photos/palace.jpg",
+        "alt": "景福宮實景",
+        "caption": "景福宮實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-2.svg",
-        "alt": "三清洞街區散步：韓屋街景場景示意插畫"
+        "src": "assets/photos/samcheong.jpg",
+        "alt": "三清洞街區實景",
+        "caption": "三清洞街區實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Samcheong-dong_-_14725001157.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-3.svg",
-        "alt": "北村韓屋村：韓屋街景場景示意插畫"
+        "src": "assets/photos/bukchon.jpg",
+        "alt": "北村韓屋村實景",
+        "caption": "北村韓屋村實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-4.svg",
-        "alt": "北村／三清洞蔘雞湯午餐：韓式餐桌場景示意插畫"
+        "src": "assets/photos/samgyetang.jpg",
+        "alt": "蔘雞湯餐點參考，非指定餐廳",
+        "caption": "蔘雞湯餐點參考，非指定餐廳",
+        "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Samgyetang-13.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-5.svg",
-        "alt": "OSULLOC 北村茶屋／Onion Anguk 擇一：茶與韓屋時光場景示意插畫"
+        "src": "assets/photos/bukchon.jpg",
+        "alt": "北村街區實景，非茶屋店內",
+        "caption": "北村街區實景，非茶屋店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-6.svg",
-        "alt": "安國站、仁寺洞古美術與工藝品：韓屋街景場景示意插畫"
+        "src": "assets/photos/insadong.jpg",
+        "alt": "仁寺洞街區實景",
+        "caption": "仁寺洞街區實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Insadong-gil_Mar_2025_05.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-7.svg",
-        "alt": "前往東大門，商圈輕鬆逛：商圈與城市街景場景示意插畫"
+        "src": "assets/photos/dongdaemun.jpg",
+        "alt": "東大門 DDP 街區實景",
+        "caption": "東大門 DDP 街區實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-8.svg",
-        "alt": "陳玉華奶奶一隻雞：一隻雞暖鍋場景示意插畫"
+        "src": "assets/photos/chicken.jpg",
+        "alt": "一隻雞餐點參考，非店內實拍",
+        "caption": "一隻雞餐點參考，非店內實拍",
+        "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dak_hanmari-02.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-9.svg",
-        "alt": "SPAREX 汗蒸幕：韓式汗蒸與休息場景示意插畫"
+        "src": "assets/photos/sauna.jpg",
+        "alt": "韓式汗蒸幕空間參考，非 SPAREX 店內",
+        "caption": "韓式汗蒸幕空間參考，非 SPAREX 店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Jjimjilbang-room.jpg"
       },
       {
-        "src": "assets/scenes/day-2-stop-10.svg",
-        "alt": "返回飯店：住宿與整理行李場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
     ]
   },
@@ -365,36 +395,52 @@ const days = [
     ],
     "scenes": [
       {
-        "src": "assets/scenes/day-3-stop-1.svg",
-        "alt": "Onion 聖水咖啡：咖啡與麵包場景示意插畫"
+        "src": "assets/photos/seongsu.jpg",
+        "alt": "聖水街區實景，非指定店內",
+        "caption": "聖水街區實景，非指定店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-2.svg",
-        "alt": "Dior Seongsu：品牌建築與花園場景示意插畫"
+        "src": "assets/photos/dior.jpg",
+        "alt": "Dior Seongsu 外觀實景",
+        "caption": "Dior Seongsu 外觀實景",
+        "source": "https://commons.wikimedia.org/wiki/File:KakaoTalk_Photo_2023-04-24-16-53-05.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-3.svg",
-        "alt": "Tamburins 香氛／延武場街設計小店：香氛與設計選物場景示意插畫"
+        "src": "assets/photos/seongsu.jpg",
+        "alt": "聖水街區實景，非指定店內",
+        "caption": "聖水街區實景，非指定店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-4.svg",
-        "alt": "聖水午餐：韓式餐桌場景示意插畫"
+        "src": "assets/photos/seongsu.jpg",
+        "alt": "聖水街區實景，非指定店內",
+        "caption": "聖水街區實景，非指定店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-5.svg",
-        "alt": "HAUS NOWHERE SEOUL：藝術裝置與零售空間場景示意插畫"
+        "src": "assets/photos/seongsu.jpg",
+        "alt": "聖水街區實景，非指定店內",
+        "caption": "聖水街區實景，非指定店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-6.svg",
-        "alt": "Olive Young N／韓國設計品牌採買：美妝與日用品場景示意插畫"
+        "src": "assets/photos/seongsu.jpg",
+        "alt": "聖水街區實景，非指定店內",
+        "caption": "聖水街區實景，非指定店內",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-7.svg",
-        "alt": "首爾林散步、咖啡：綠意與城市散步場景示意插畫"
+        "src": "assets/photos/forest.jpg",
+        "alt": "首爾林實景",
+        "caption": "首爾林實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoulforest_path01.jpg"
       },
       {
-        "src": "assets/scenes/day-3-stop-8.svg",
-        "alt": "晚餐：聖水就近／回飯店放袋後再吃：韓式餐桌場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
     ]
   },
@@ -492,32 +538,46 @@ const days = [
     ],
     "scenes": [
       {
-        "src": "assets/scenes/day-4-stop-1.svg",
-        "alt": "醫美諮詢及評估：諮詢與休息空間場景示意插畫"
+        "src": "assets/photos/gangnam.jpg",
+        "alt": "江南街區實景，非診所內部",
+        "caption": "江南街區實景，非診所內部",
+        "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg"
       },
       {
-        "src": "assets/scenes/day-4-stop-2.svg",
-        "alt": "午餐：韓式餐桌場景示意插畫"
+        "src": "assets/photos/gangnam.jpg",
+        "alt": "江南街區實景，非指定店家",
+        "caption": "江南街區實景，非指定店家",
+        "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg"
       },
       {
-        "src": "assets/scenes/day-4-stop-3.svg",
-        "alt": "休息、觀察療程後狀況：諮詢與休息空間場景示意插畫"
+        "src": "assets/photos/gangnam.jpg",
+        "alt": "江南街區實景，非診所內部",
+        "caption": "江南街區實景，非診所內部",
+        "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg"
       },
       {
-        "src": "assets/scenes/day-4-stop-4.svg",
-        "alt": "Alo 島山旗艦店：島山運動服飾場景示意插畫"
+        "src": "assets/photos/dosan.jpg",
+        "alt": "島山公園周邊環境參考，非 Alo 店面",
+        "caption": "島山公園周邊環境參考，非 Alo 店面",
+        "source": "https://commons.wikimedia.org/wiki/File:Dosan_Memorial_Park_-_Seoul,_South_Korea_-_DSC00412.JPG"
       },
       {
-        "src": "assets/scenes/day-4-stop-5.svg",
-        "alt": "島山公園周邊精品商圈：綠意與城市散步場景示意插畫"
+        "src": "assets/photos/dosan.jpg",
+        "alt": "島山公園實景",
+        "caption": "島山公園實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Dosan_Memorial_Park_-_Seoul,_South_Korea_-_DSC00412.JPG"
       },
       {
-        "src": "assets/scenes/day-4-stop-6.svg",
-        "alt": "COEX 星空圖書館（選配）：高挑書牆與閱讀空間場景示意插畫"
+        "src": "assets/photos/coex.jpg",
+        "alt": "COEX 星空圖書館實景",
+        "caption": "COEX 星空圖書館實景",
+        "source": "https://unsplash.com/photos/large-library-building-with-a-unique-design-ilaRoQpamu0"
       },
       {
-        "src": "assets/scenes/day-4-stop-7.svg",
-        "alt": "晚餐、返回飯店：韓式餐桌場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
     ]
   },
@@ -582,20 +642,28 @@ const days = [
     ],
     "scenes": [
       {
-        "src": "assets/scenes/day-5-stop-1.svg",
-        "alt": "早餐、打包與寄放行李：住宿與整理行李場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
-        "src": "assets/scenes/day-5-stop-2.svg",
-        "alt": "可選：明洞最後一杯咖啡：商圈與城市街景場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
-        "src": "assets/scenes/day-5-stop-3.svg",
-        "alt": "簡單午餐，回飯店取行李：韓式餐桌場景示意插畫"
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
-        "src": "assets/scenes/day-5-stop-4.svg",
-        "alt": "前往仁川，帶著回憶回家：機場與抵達時刻場景示意插畫"
+        "src": "assets/photos/airport.jpg",
+        "alt": "仁川國際機場實景",
+        "caption": "仁川國際機場實景",
+        "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg"
       }
     ]
   }
@@ -603,7 +671,7 @@ const days = [
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="420" height="240" loading="lazy" decoding="async"><figcaption>場景示意插畫</figcaption></figure><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。診所與飯店地址未定，僅標示已知區域。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。診所與飯店地址未定，僅標示已知區域。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
