@@ -725,16 +725,8 @@ const packingGroups = [
         "家中鑰匙與機場接送資訊"
       ],
       [
-        "return-weight",
-        "購物後重新確認行李重量與額度"
-      ],
-      [
         "return-fragile",
         "易碎品包裝、購物收據與退稅文件（如適用）"
-      ],
-      [
-        "return-check",
-        "檢查飯店保險箱、插座、浴室與床邊"
       ],
       [
         "return-flight",
