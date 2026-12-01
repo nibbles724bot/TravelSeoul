@@ -622,7 +622,7 @@ const packingGroups = [
       ],
       [
         "care-towel",
-        "小毛巾／擦手巾與拖鞋（如需要）"
+        "拖鞋"
       ]
     ]
   ],
