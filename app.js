@@ -68,6 +68,28 @@ const days = [
       "明洞商圈步行約 5–15 分鐘｜明洞站",
       "明洞商圈步行約 5–15 分鐘｜乙支路入口站 2 號線，出口以 NAVER 為準",
       "選配：由明洞步行約 20–30 分鐘｜鐘閣站 1 號線，出口以 NAVER 為準"
+    ],
+    "scenes": [
+      {
+        "src": "assets/scenes/day-1-stop-1.svg",
+        "alt": "抵達仁川，前往市區：機場與抵達時刻場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-1-stop-2.svg",
+        "alt": "明洞入住 ＆ 周邊散步：住宿與整理行李場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-1-stop-3.svg",
+        "alt": "一碗熱湯，旅行開始：韓式餐桌場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-1-stop-4.svg",
+        "alt": "明洞商圈、Olive Young：美妝與日用品場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-1-stop-5.svg",
+        "alt": "清溪川夜景：城市溪流夜景場景示意插畫"
+      }
     ]
   },
   {
@@ -194,6 +216,48 @@ const days = [
       "步行約 5–15 分鐘｜鐘路五街站，出口以 NAVER 為準",
       "步行約 15–20 分鐘｜東大門歷史文化公園站 14 號出口",
       "地鐵／計程車約 15–30 分鐘｜明洞站，出口依飯店"
+    ],
+    "scenes": [
+      {
+        "src": "assets/scenes/day-2-stop-1.svg",
+        "alt": "景福宮：宮殿與石庭場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-2.svg",
+        "alt": "三清洞街區散步：韓屋街景場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-3.svg",
+        "alt": "北村韓屋村：韓屋街景場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-4.svg",
+        "alt": "北村／三清洞蔘雞湯午餐：韓式餐桌場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-5.svg",
+        "alt": "OSULLOC 北村茶屋／Onion Anguk 擇一：茶與韓屋時光場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-6.svg",
+        "alt": "安國站、仁寺洞古美術與工藝品：韓屋街景場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-7.svg",
+        "alt": "前往東大門，商圈輕鬆逛：商圈與城市街景場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-8.svg",
+        "alt": "陳玉華奶奶一隻雞：一隻雞暖鍋場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-9.svg",
+        "alt": "SPAREX 汗蒸幕：韓式汗蒸與休息場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-2-stop-10.svg",
+        "alt": "返回飯店：住宿與整理行李場景示意插畫"
+      }
     ]
   },
   {
@@ -298,6 +362,40 @@ const days = [
       "HAUS NOWHERE 往聖水採買區步行約 15–25 分鐘｜聖水站",
       "採買區往首爾林步行約 20–30 分鐘／短程計程車｜首爾林站",
       "首爾林往聖水餐廳約 15–25 分鐘；返明洞／乙支路約 35–50 分鐘｜依選定餐廳導航"
+    ],
+    "scenes": [
+      {
+        "src": "assets/scenes/day-3-stop-1.svg",
+        "alt": "Onion 聖水咖啡：咖啡與麵包場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-2.svg",
+        "alt": "Dior Seongsu：品牌建築與花園場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-3.svg",
+        "alt": "Tamburins 香氛／延武場街設計小店：香氛與設計選物場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-4.svg",
+        "alt": "聖水午餐：韓式餐桌場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-5.svg",
+        "alt": "HAUS NOWHERE SEOUL：藝術裝置與零售空間場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-6.svg",
+        "alt": "Olive Young N／韓國設計品牌採買：美妝與日用品場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-7.svg",
+        "alt": "首爾林散步、咖啡：綠意與城市散步場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-3-stop-8.svg",
+        "alt": "晚餐：聖水就近／回飯店放袋後再吃：韓式餐桌場景示意插畫"
+      }
     ]
   },
   {
@@ -391,6 +489,36 @@ const days = [
       "步行約 5–15 分鐘｜狎鷗亭羅德奧站周邊",
       "計程車／公共交通約 25–40 分鐘｜三成站 2 號線，出口以 NAVER 為準",
       "約 15–30 分鐘用餐；返明洞再留 45–60 分鐘｜江南站 2 號線／新盆唐線"
+    ],
+    "scenes": [
+      {
+        "src": "assets/scenes/day-4-stop-1.svg",
+        "alt": "醫美諮詢及評估：諮詢與休息空間場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-4-stop-2.svg",
+        "alt": "午餐：韓式餐桌場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-4-stop-3.svg",
+        "alt": "休息、觀察療程後狀況：諮詢與休息空間場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-4-stop-4.svg",
+        "alt": "Alo 島山旗艦店：島山運動服飾場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-4-stop-5.svg",
+        "alt": "島山公園周邊精品商圈：綠意與城市散步場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-4-stop-6.svg",
+        "alt": "COEX 星空圖書館（選配）：高挑書牆與閱讀空間場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-4-stop-7.svg",
+        "alt": "晚餐、返回飯店：韓式餐桌場景示意插畫"
+      }
     ]
   },
   {
@@ -451,13 +579,31 @@ const days = [
       "飯店周邊步行約 5–15 分鐘｜明洞站",
       "步行約 5–15 分鐘回飯店",
       "機場交通約 70–100 分鐘，另留轉乘緩衝｜仁川機場 T1／T2 依航班"
+    ],
+    "scenes": [
+      {
+        "src": "assets/scenes/day-5-stop-1.svg",
+        "alt": "早餐、打包與寄放行李：住宿與整理行李場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-5-stop-2.svg",
+        "alt": "可選：明洞最後一杯咖啡：商圈與城市街景場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-5-stop-3.svg",
+        "alt": "簡單午餐，回飯店取行李：韓式餐桌場景示意插畫"
+      },
+      {
+        "src": "assets/scenes/day-5-stop-4.svg",
+        "alt": "前往仁川，帶著回憶回家：機場與抵達時刻場景示意插畫"
+      }
     ]
   }
 ];
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。診所與飯店地址未定，僅標示已知區域。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="420" height="240" loading="lazy" decoding="async"><figcaption>場景示意插畫</figcaption></figure><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。診所與飯店地址未定，僅標示已知區域。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
