@@ -643,14 +643,6 @@ const packingGroups = [
         "eSIM／SIM 開通資料、取卡資訊與網路備案"
       ],
       [
-        "tech-earphones",
-        "耳機"
-      ],
-      [
-        "tech-camera",
-        "相機、記憶卡與充電設備（選配）"
-      ],
-      [
         "tech-app",
         "NAVER Map、翻譯與航空公司 App"
       ],
