@@ -72,9 +72,9 @@ const days = [
   },
   {
     "name": "韓屋古美術",
-    "area": "景福宮・三清洞・北村・安國・仁寺洞・東大門",
+    "area": "景福宮・北村・安國／三清洞・東大門",
     "title": "韓屋、古美術與韓式文化",
-    "desc": "從景福宮往東走三清洞、北村與安國，逛完仁寺洞再前往東大門吃一隻雞、體驗汗蒸幕。",
+    "desc": "上午集中景福宮與北村，中午在安國／三清洞用餐、喝茶，下午再往東大門移動；汗蒸幕放晚餐後，累了可縮短或略過。",
     "tags": [
       "韓屋文化",
       "醫美前汗蒸幕"
@@ -87,28 +87,28 @@ const days = [
         "Gyeongbokgung Palace"
       ],
       [
-        "11:30",
-        "三清洞午餐",
-        "挑一間韓式家常菜或蔘雞湯，午餐後步行往北村。",
-        "Samcheong-dong"
-      ],
-      [
-        "13:00",
+        "11:00",
         "北村韓屋村",
         "住宅紅區限 10:00–17:00 觀光，保持安靜，不進入私人住宅；週日避開住宅巷弄，改走公共文化空間。",
         "Bukchon Hanok Village"
       ],
       [
-        "14:00",
-        "OSULLOC 北村茶屋",
-        "以茶與甜點歇腳。地址：서울 종로구 북촌로 45；若候位較久就縮短停留。",
+        "12:30",
+        "安國／三清洞蔘雞湯午餐",
+        "上午散步後就近吃蔘雞湯，不為午餐另跨區。",
+        "Samcheong-dong"
+      ],
+      [
+        "13:30",
+        "OSULLOC 北村茶屋／Onion Anguk 擇一",
+        "依候位選一間歇腳，不必兩家都排。OSULLOC：서울 종로구 북촌로 45；想去 Onion Anguk，可從下方備選連結開啟 NAVER。",
         "Osulloc Tea House Bukchon 45 Bukchon-ro"
       ],
       [
-        "15:30",
-        "仁寺洞古美術、工藝品",
-        "經安國往仁寺洞走，逛古美術、工藝與茶店，保留前往東大門的交通時間。",
-        "Insadong"
+        "15:00",
+        "前往東大門，商圈輕鬆逛",
+        "搭地鐵、公車或短程計程車前往東大門；若還想逛仁寺洞，只作順路短停，保留交通及晚餐候位時間。",
+        "Dongdaemun Design Plaza"
       ],
       [
         "17:30",
@@ -119,7 +119,7 @@ const days = [
       [
         "19:30",
         "SPAREX 汗蒸幕",
-        "Good Morning City 地下 3 樓，서울 중구 장충단로 247。安排在醫美前，約留 2 小時；票價與營業依店家公告，術前限制先向診所確認。",
+        "晚餐後體驗，約留 1.5–2 小時；若白天走累或晚餐候位太久，可縮短或略過。Good Morning City 地下 3 樓，서울 중구 장충단로 247。營業與術前限制先確認。",
         "SPAREX Good Morning City 247 Jangchungdan-ro"
       ],
       [
@@ -135,20 +135,20 @@ const days = [
         126.977
       ],
       [
-        37.584,
-        126.981
-      ],
-      [
         37.5826,
         126.983
+      ],
+      [
+        37.584,
+        126.981
       ],
       [
         37.5807,
         126.985
       ],
       [
-        37.574,
-        126.985
+        37.5665,
+        127.009
       ],
       [
         37.5702,
@@ -165,11 +165,11 @@ const days = [
     ],
     "transport": [
       "明洞出發地鐵含轉乘約 25–40 分鐘｜景福宮站 3 號線 5 號出口",
-      "步行約 15–25 分鐘｜安國站 3 號線，出口以 NAVER 為準",
-      "步行約 10–20 分鐘｜安國站 3 號線，出口以 NAVER 為準",
-      "步行約 5–15 分鐘｜安國站，出口以 NAVER 為準",
-      "步行約 15–25 分鐘｜安國／鐘路三街站，出口以 NAVER 為準",
-      "地鐵／計程車約 20–35 分鐘｜鐘路五街站 1 號線，出口以 NAVER 為準",
+      "景福宮往北村步行約 20–30 分鐘｜安國站 3 號線，出口以 NAVER 為準",
+      "北村往安國／三清洞步行約 10–20 分鐘｜安國站",
+      "用餐區至茶屋步行約 5–15 分鐘｜安國站",
+      "地鐵／公車／計程車約 25–40 分鐘｜東大門歷史文化公園站，出口以 NAVER 為準",
+      "東大門商圈步行約 15–25 分鐘｜鐘路五街站 1 號線",
       "步行約 15–20 分鐘｜東大門歷史文化公園站 14 號出口",
       "地鐵／計程車約 15–30 分鐘｜明洞站，出口依飯店"
     ]
@@ -178,7 +178,7 @@ const days = [
     "name": "聖水設計",
     "area": "聖水洞・延武場街・首爾林",
     "title": "韓國時尚與創意設計",
-    "desc": "聖水值得留一整天。以品牌空間、藝術裝置與咖啡為主，不為多逛一區而硬塞弘大或漢南洞。",
+    "desc": "咖啡、品牌空間與首爾林依候位彈性穿插，較多的美妝、服飾採買放在後半段，減少提著購物袋散步。晚餐可先回明洞／乙支路放行李再出門。",
     "tags": [
       "設計與時尚",
       "咖啡散步"
@@ -216,21 +216,21 @@ const days = [
       ],
       [
         "15:00",
-        "Olive Young N／韓國設計品牌",
-        "逛美妝旗艦店與延武場街品牌；若 HAUS NOWHERE 停留較久，就減少購物店數。",
-        "Olive Young N Seongsu"
-      ],
-      [
-        "16:30",
         "首爾林散步、咖啡",
-        "走一段公園步道，依季節日落時間調整；天冷或下雨改成室內咖啡。",
+        "趁大包採買前先散步。依候位、天氣及日落時間，可與早上的咖啡或品牌空間互換順序。",
         "Seoul Forest"
       ],
       [
+        "16:30",
+        "Olive Young N／韓國設計品牌採買",
+        "把較多的美妝與服飾採買集中後半段；先列購物清單，買完可直接返回住宿放購物袋。",
+        "Olive Young N Seongsu"
+      ],
+      [
         "18:30",
-        "聖水晚餐",
-        "可選韓式烤肉，吃完回飯店，整理隔天醫美諮詢資料。",
-        "Seongsu Station"
+        "晚餐：聖水就近／回飯店放袋後再吃",
+        "買得少可留在聖水吃烤肉；大包小包時，先回明洞／乙支路飯店放購物袋，再就近晚餐。兩種方案擇一。",
+        "Myeongdong Station"
       ]
     ],
     "coords": [
@@ -255,16 +255,16 @@ const days = [
         127.061
       ],
       [
-        37.542,
-        127.054
-      ],
-      [
         37.5445,
         127.0375
       ],
       [
-        37.5445,
-        127.056
+        37.542,
+        127.054
+      ],
+      [
+        37.561,
+        126.986
       ]
     ],
     "transport": [
@@ -273,16 +273,16 @@ const days = [
       "步行約 5–15 分鐘｜聖水站，實際門市以 NAVER 確認",
       "步行約 5–15 分鐘｜聖水站周邊",
       "步行約 15–25 分鐘｜聖水站／纛島站，出口以 NAVER 為準",
-      "步行約 15–25 分鐘｜聖水站，出口以 NAVER 為準",
-      "步行約 20–30 分鐘｜首爾林站 水仁盆唐線，出口以 NAVER 為準",
-      "步行／計程車約 15–25 分鐘｜聖水站周邊"
+      "HAUS NOWHERE 至首爾林步行約 30–40 分鐘／計程車約 10–20 分鐘｜首爾林站",
+      "首爾林至聖水採買區步行約 20–30 分鐘／短程計程車｜聖水站",
+      "留聖水用餐可步行約 5–15 分鐘；返明洞／乙支路約 35–50 分鐘｜地圖先標明洞，實際依選定餐廳"
     ]
   },
   {
     "name": "醫美與島山",
     "area": "江南・新沙・島山・狎鷗亭",
     "title": "醫美與江南精品生活",
-    "desc": "上午半天醫美，下午以 Alo 為主要購物目標。新沙、島山及狎鷗亭已足夠逛，COEX 降為選配。",
+    "desc": "上午集中醫美與新沙附近午餐，下午集中 Alo、島山與狎鷗亭一帶，跨區優先短程計程車。COEX 仍為選配，不勉強跑滿商圈。",
     "tags": [
       "半天醫美",
       "Alo 主要目標"
@@ -297,7 +297,7 @@ const days = [
       [
         "12:30",
         "午餐",
-        "在診所附近簡單用餐，依醫囑選擇食物。",
+        "以診所附近或新沙為午餐區，就近短走即可；若診所不在新沙，不必為午餐繞路。",
         "Sinsa Station"
       ],
       [
@@ -309,13 +309,13 @@ const days = [
       [
         "14:30",
         "Alo 島山旗艦店",
-        "Alo Dosan Flagship Store 為主要購物目標。地址：서울 강남구 도산대로45길 11。試穿與步行量依療程醫囑調整。",
+        "Alo Dosan Flagship Store 為主要購物目標。地址：서울 강남구 도산대로45길 11。試穿與步行量依療程醫囑調整。 從午餐區前往島山可搭短程計程車，不必全程走路。",
         "Alo Dosan Flagship Store 11 Dosan-daero 45-gil"
       ],
       [
         "16:00",
         "島山公園周邊精品商圈",
-        "在島山、狎鷗亭附近逛精品與咖啡店，不必趕更多商圈。",
+        "下午就留在島山公園、狎鷗亭周邊步行逛店與咖啡，不再把整個新沙商圈排進同一段。",
         "Dosan Park"
       ],
       [
@@ -327,7 +327,7 @@ const days = [
       [
         "18:30",
         "晚餐、返回飯店",
-        "可選江南韓牛或醬蟹；不排汗蒸幕，依醫囑用餐與休息。",
+        "韓牛或醬蟹擇一餐廳即可，不同餐綁定兩種，避免吃太多與超出預算；依醫囑與食物偏好選擇，吃完返回飯店。",
         "Gangnam Station"
       ]
     ],
@@ -698,6 +698,6 @@ let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packing
 const dateInput=document.getElementById('departure-date');
 try{dateInput.value=localStorage.getItem('bunny-seoul-departure')||'';}catch{}
 function tripDates(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return [];const [y,m,d]=value.split('-').map(Number);const base=new Date(Date.UTC(y,m-1,d));if(base.getUTCFullYear()!==y||base.getUTCMonth()!==m-1||base.getUTCDate()!==d)return [];return days.map((_,i)=>new Date(base.getTime()+i*86400000));}
-function updateDates(){const dates=tripDates(dateInput.value);const box=document.getElementById('date-notices');if(!dates.length){box.textContent='選擇出發日期，即可檢查景福宮週二休館、北村住宅巷弄週日避訪及週末候位提醒。';return;}const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`;tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1} · ${f(dates[i])}`);const notes=[`目前顯示 DAY 0${active+1}：${f(dates[active])}`];if(dates[1].getUTCDay()===2)notes.push('第 2 天遇週二：景福宮通常休館，請調整文化行程日期；節假日可能順延，請查官方公告。');if(dates[1].getUTCDay()===0)notes.push('第 2 天遇週日：北村住宅巷弄建議避訪，改逛三清洞與公共文化空間。');notes.push('北村紅區觀光限 10:00–17:00，已安排 13:00。');if(dates.some(d=>[0,6].includes(d.getUTCDay())))notes.push('行程含週末，餐廳、旗艦店與汗蒸幕請增加候位彈性。');notes.push('店家臨休、快閃與國定假日不會自動查詢；出發前確認各官方頁面。第 4 天診所須另確認預約與回程安排。');box.replaceChildren(...notes.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));}
+function updateDates(){const dates=tripDates(dateInput.value);const box=document.getElementById('date-notices');if(!dates.length){box.textContent='選擇出發日期，即可檢查景福宮週二休館、北村住宅巷弄週日避訪及週末候位提醒。';return;}const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`;tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1} · ${f(dates[i])}`);const notes=[`目前顯示 DAY 0${active+1}：${f(dates[active])}`];if(dates[1].getUTCDay()===2)notes.push('第 2 天遇週二：景福宮通常休館，請調整文化行程日期；節假日可能順延，請查官方公告。');if(dates[1].getUTCDay()===0)notes.push('第 2 天遇週日：北村住宅巷弄建議避訪，改逛三清洞與公共文化空間。');notes.push('北村紅區觀光限 10:00–17:00，已安排 11:00。');if(dates.some(d=>[0,6].includes(d.getUTCDay())))notes.push('行程含週末，餐廳、旗艦店與汗蒸幕請增加候位彈性。');notes.push('店家臨休、快閃與國定假日不會自動查詢；出發前確認各官方頁面。第 4 天診所須另確認預約與回程安排。');box.replaceChildren(...notes.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));}
 dateInput.addEventListener('change',()=>{try{localStorage.setItem('bunny-seoul-departure',dateInput.value);}catch{}if(!dateInput.value)tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1}`);updateDates();});
 selectDay(0);
