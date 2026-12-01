@@ -552,7 +552,7 @@ const packingGroups = [
       ],
       [
         "wear-underwear",
-        "內衣褲約 5 套，另帶 1 套備用"
+        "內衣褲約 5 套"
       ],
       [
         "wear-socks",
@@ -573,10 +573,6 @@ const packingGroups = [
       [
         "wear-winter",
         "冬季選配：保暖內衣、圍巾、手套、毛帽"
-      ],
-      [
-        "wear-summer",
-        "夏季選配：透氣衣物、遮陽帽"
       ],
       [
         "wear-bag",
