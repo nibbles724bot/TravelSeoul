@@ -459,32 +459,16 @@ let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('b
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%5;if(e.key==='ArrowLeft')n=(active+4)%5;if(e.key==='Home')n=0;if(e.key==='End')n=4;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
 const packingGroups = [
   [
-    "出發前確認",
-    "出發前完成",
+    "行前與返程待辦",
+    "先完成預訂與確認，最後核對返程資訊",
     [
       [
         "prep-passport",
-        "確認護照效期、入境規定與旅遊保險"
+        "確認護照效期與台灣護照適用的入境文件"
       ],
       [
         "prep-booking",
-        "預訂機票、四晚住宿與機場交通"
-      ],
-      [
-        "prep-clinic",
-        "預約醫美諮詢，確認中文翻譯與回診安排"
-      ],
-      [
-        "prep-history",
-        "準備病史、過敏、用藥紀錄與諮詢問題"
-      ],
-      [
-        "prep-connect",
-        "準備 eSIM、交通卡、轉接頭與醫囑照護用品"
-      ],
-      [
-        "prep-offline",
-        "下載離線資訊，保存飯店與診所聯絡方式"
+        "確認來回機票、四晚住宿與機場接送"
       ],
       [
         "prep-baggage",
@@ -497,12 +481,32 @@ const packingGroups = [
       [
         "prep-home",
         "處理家中電器、垃圾、寵物或植物照顧"
+      ],
+      [
+        "prep-offline",
+        "離線備份飯店、診所及緊急聯絡資訊"
+      ],
+      [
+        "tech-app",
+        "NAVER Map、翻譯與航空公司 App"
+      ],
+      [
+        "tech-backup",
+        "備份相片，確認手機儲存空間"
+      ],
+      [
+        "return-flight",
+        "確認返程航廈、報到時間與機場交通"
+      ],
+      [
+        "return-fragile",
+        "易碎品包裝、購物收據與退稅文件（如適用）"
       ]
     ]
   ],
   [
-    "證件與金錢",
-    "隨身包",
+    "證件、付款與隨身包",
+    "護照、金錢與出門常用物品集中查看",
     [
       [
         "doc-passport",
@@ -517,10 +521,6 @@ const packingGroups = [
         "飯店訂房紀錄、韓文地址與電話"
       ],
       [
-        "doc-entry",
-        "依國籍與出發日期準備所需入境文件"
-      ],
-      [
         "money-card",
         "可海外使用的信用卡、備用支付方式"
       ],
@@ -533,14 +533,26 @@ const packingGroups = [
         "交通卡或購卡、加值安排"
       ],
       [
-        "doc-contact",
-        "緊急聯絡人與重要資料離線備份"
+        "daily-bag",
+        "輕便隨身包、折疊傘"
+      ],
+      [
+        "daily-water",
+        "水壺，安檢前依規定處理內容物"
+      ],
+      [
+        "daily-spare",
+        "隨身備一套衣物"
+      ],
+      [
+        "daily-keys",
+        "家中鑰匙"
       ]
     ]
   ],
   [
-    "五天四夜衣物",
-    "托運／行李箱",
+    "衣物、鞋履與收納",
+    "以五天四夜為基準，依天氣調整",
     [
       [
         "wear-top",
@@ -575,14 +587,18 @@ const packingGroups = [
         "冬季選配：保暖內衣、圍巾、手套、毛帽"
       ],
       [
+        "care-towel",
+        "拖鞋"
+      ],
+      [
         "wear-bag",
         "髒衣袋、收納袋與備用購物袋"
       ]
     ]
   ],
   [
-    "盥洗與保養",
-    "依容量分裝",
+    "盥洗、保養與健康",
+    "分裝日常用品，帶上個人需要的藥品",
     [
       [
         "care-teeth",
@@ -594,7 +610,7 @@ const packingGroups = [
       ],
       [
         "care-cleanse",
-        "卸妝、溫和洗面乳"
+        "溫和洗面乳、卸妝用品與簡單化妝品"
       ],
       [
         "care-moisture",
@@ -609,22 +625,22 @@ const packingGroups = [
         "梳子、髮圈／髮夾"
       ],
       [
-        "care-makeup",
-        "簡單化妝品與卸妝用品，施作後依醫囑使用"
-      ],
-      [
         "care-personal",
         "生理用品、刮鬍用品或其他個人用品"
       ],
       [
-        "care-towel",
-        "拖鞋"
+        "health-regular",
+        "個人處方藥，保留原包裝／處方資訊"
+      ],
+      [
+        "health-mask",
+        "口罩、面紙與濕紙巾"
       ]
     ]
   ],
   [
-    "電子與充電",
-    "重要用品隨身",
+    "電子與網路",
+    "手機、充電、轉接頭與上網資料",
     [
       [
         "tech-phone",
@@ -640,47 +656,21 @@ const packingGroups = [
       ],
       [
         "tech-esim",
-        "eSIM／SIM 開通資料、取卡資訊與網路備案"
-      ],
-      [
-        "tech-app",
-        "NAVER Map、翻譯與航空公司 App"
-      ],
-      [
-        "tech-backup",
-        "備份相片，確認手機儲存空間"
+        "eSIM／SIM 開通資料與網路備案"
       ]
     ]
   ],
   [
-    "藥品與健康",
-    "個人需求為主",
-    [
-      [
-        "health-regular",
-        "個人處方藥與足量備份，保留原包裝／處方資訊"
-      ],
-      [
-        "health-mask",
-        "口罩、面紙與濕紙巾"
-      ],
-    ]
-  ],
-  [
-    "醫美當日小包",
-    "第 4 天",
+    "醫美當日準備",
+    "第 4 天前確認，第 5 天返程需先告知診所",
     [
       [
         "clinic-confirm",
-        "預約確認、中文服務窗口與診所韓文地址"
-      ],
-      [
-        "clinic-id",
-        "護照與診所要求的身分文件"
+        "醫美預約確認、中文窗口與診所韓文地址"
       ],
       [
         "clinic-record",
-        "既往醫美紀錄、日期、植入物與用藥資訊"
+        "病史、過敏、用藥、植入物與既往醫美紀錄"
       ],
       [
         "clinic-questions",
@@ -692,7 +682,7 @@ const packingGroups = [
       ],
       [
         "clinic-cover",
-        "帽子、方便穿脫的衣物與眼鏡（如需要）"
+        "帽子、方便穿脫的衣物"
       ],
       [
         "clinic-aftercare",
@@ -703,42 +693,16 @@ const packingGroups = [
         "離院前取得療程紀錄、收據、照護單與聯絡方式"
       ]
     ]
-  ],
-  [
-    "隨身與返程收尾",
-    "出門前再看一次",
-    [
-      [
-        "daily-bag",
-        "輕便隨身包、折疊傘"
-      ],
-      [
-        "daily-water",
-        "水壺，安檢前依規定處理內容物"
-      ],
-      [
-        "daily-spare",
-        "隨身備一套衣物與必要藥品"
-      ],
-      [
-        "daily-keys",
-        "家中鑰匙與機場接送資訊"
-      ],
-      [
-        "return-fragile",
-        "易碎品包裝、購物收據與退稅文件（如適用）"
-      ],
-      [
-        "return-flight",
-        "確認返程航廈、報到時間與機場交通"
-      ]
-    ]
   ]
 ];
 const packingKey='bunny-seoul-packing-v2';
 const legacyIds=['prep-passport','prep-booking','prep-clinic','prep-history','prep-connect','prep-offline'];
 let packed=new Set();
 try{const data=localStorage.getItem(packingKey);if(data!==null){const parsed=JSON.parse(data);if(Array.isArray(parsed))packed=new Set(parsed.filter(id=>typeof id==='string'));}else{const legacy=JSON.parse(localStorage.getItem('bunny-seoul-checks')||'[]');if(Array.isArray(legacy))packed=new Set(legacy.filter(i=>Number.isInteger(i)&&i>=0&&i<legacyIds.length).map(i=>legacyIds[i]));}}catch{}
+
+// Preserve exact-item checks and migrate merged/split items once.
+const packingMigrationKey='bunny-seoul-packing-grouped-v1';
+try{if(!localStorage.getItem(packingMigrationKey)){const previous=new Set(packed);const merged={"prep-passport":["prep-passport","doc-entry"],"prep-booking":["prep-booking","doc-ticket","doc-hotel"],"prep-offline":["prep-offline","doc-contact"],"clinic-confirm":["prep-clinic","clinic-confirm"],"clinic-record":["prep-history","clinic-record"],"care-cleanse":["care-cleanse","care-makeup"]};Object.entries(merged).forEach(([target,sources])=>{if(sources.every(id=>previous.has(id)))packed.add(target);else packed.delete(target);});if(previous.has('prep-connect'))['tech-esim','money-transit','tech-plug','clinic-aftercare'].forEach(id=>packed.add(id));localStorage.setItem(packingKey,JSON.stringify([...packed]));localStorage.setItem(packingMigrationKey,'1');}}catch{}
 const list=document.querySelector('#checklist');
 packingGroups.forEach(([title,note,items],groupIndex)=>{
  const details=document.createElement('details');details.className='packing-group';details.open=groupIndex===0;
