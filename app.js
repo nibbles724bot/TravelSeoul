@@ -582,37 +582,37 @@ const days = [
     ]
   },
   {
-    "name": "帶回喜歡",
-    "area": "明洞・仁川",
-    "title": "把喜歡的，裝進行李",
-    "desc": "最後一天以航班為主。短程小逛是加分題，平安回家才是主線。",
+    "name": "櫻花與返程",
+    "area": "明洞・汝矣島輪中路・仁川",
+    "title": "帶著櫻花回憶，慢慢回家",
+    "desc": "清明連假賞櫻安排：4/6 上午到汝矣島輪中路，適用晚班機與恢復狀況適合者；若航班較早、需回診或花況不佳，改在飯店周邊休息。",
     "tags": [
-      "返程日",
-      "早班機直接返程"
+      "櫻花彈性安排",
+      "晚班機適用"
     ],
     "stops": [
       [
-        "09:00",
-        "早餐、打包與寄放行李",
-        "確認退房時間、護照、術後照護單與藥品，先算好往機場的出發時間。",
-        ""
+        "08:00",
+        "早餐、退房與寄放行李",
+        "在飯店吃早餐、打包退房並寄放行李，先確認返程航廈與往機場時間。",
+        "Myeongdong Station"
       ],
       [
-        "10:30",
-        "可選：明洞最後一杯咖啡",
-        "晚班機可在飯店附近喝咖啡、補買伴手禮，減少跨區移動；早班機直接前往機場。",
-        "Myeongdong"
+        "09:30",
+        "汝矣島輪中路櫻花",
+        "沿國會後方汝矣西路（輪中路／여의서로）散步賞櫻，預留約 1.5 小時。2027 花期、活動及交通管制待官方公告，不保證當天盛開；依療程後狀況調整，花況不佳可略過。",
+        "여의서로 벚꽃길 국회의사당"
       ],
       [
-        "13:00",
-        "簡單午餐，回飯店取行李",
-        "避免把購物排到最後一刻；早班機請略過今日市區活動。",
-        ""
+        "11:30",
+        "回明洞午餐、取行李",
+        "搭車回明洞／乙支路，吃午餐後領行李；若賞櫻人潮多，提早結束，不再加排購物。",
+        "Myeongdong Station"
       ],
       [
         "依航班",
-        "前往仁川，帶著回憶回家",
-        "市區到機場預留約 1–1.5 小時，另留轉乘緩衝，建議國際線起飛前 3 小時抵達；以航空公司指示為準。",
+        "前往仁川機場",
+        "賞櫻方案建議配合晚班機；市區到機場約 70–100 分鐘，另留轉乘與塞車緩衝，依航空公司要求提前抵達。若時間不足，直接略過賞櫻。",
         "Incheon International Airport"
       ]
     ],
@@ -622,8 +622,8 @@ const days = [
         126.986
       ],
       [
-        37.5636,
-        126.9869
+        37.533,
+        126.914
       ],
       [
         37.561,
@@ -635,10 +635,10 @@ const days = [
       ]
     ],
     "transport": [
-      "飯店退房，出口依住宿位置",
-      "飯店周邊步行約 5–15 分鐘｜明洞站",
-      "步行約 5–15 分鐘回飯店",
-      "機場交通約 70–100 分鐘，另留轉乘緩衝｜仁川機場 T1／T2 依航班"
+      "飯店退房，行李寄放於櫃檯",
+      "明洞／乙支路出發約 40–60 分鐘｜國會議事堂站 9 號線，出口及人潮管制以 NAVER／官方公告為準",
+      "汝矣島返明洞／乙支路約 40–60 分鐘｜午餐就近安排",
+      "機場交通約 70–100 分鐘，另留緩衝｜仁川機場 T1／T2 依航班"
     ],
     "scenes": [
       {
@@ -648,10 +648,10 @@ const days = [
         "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+        "src": "assets/photos/yeouido.jpg",
+        "alt": "汝矣島櫻花實景，歷史照片不代表 2027 花況",
+        "caption": "汝矣島櫻花歷史實拍，非 2027 花況",
+        "source": "https://commons.wikimedia.org/wiki/File:Cherry_Blossom_in_Yeouido_Festival.jpg"
       },
       {
         "src": "assets/photos/myeongdong.jpg",
@@ -936,8 +936,8 @@ document.querySelectorAll('.budget input').forEach(i=>i.addEventListener('input'
 let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packingOpenBeforePrint=[...list.querySelectorAll('details')].map(d=>d.open);list.querySelectorAll('details').forEach(d=>d.open=true);panel.innerHTML=days.map((d,i)=>dayHTML(d,i)).join('')});window.addEventListener('afterprint',()=>{list.querySelectorAll('details').forEach((d,i)=>d.open=packingOpenBeforePrint[i]);selectDay(active);});
 
 const dateInput=document.getElementById('departure-date');
-try{dateInput.value=localStorage.getItem('bunny-seoul-departure')||'';}catch{}
+try{dateInput.value=localStorage.getItem('bunny-seoul-departure-qingming-2027')||'2027-04-02';}catch{}
 function tripDates(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return [];const [y,m,d]=value.split('-').map(Number);const base=new Date(Date.UTC(y,m-1,d));if(base.getUTCFullYear()!==y||base.getUTCMonth()!==m-1||base.getUTCDate()!==d)return [];return days.map((_,i)=>new Date(base.getTime()+i*86400000));}
-function updateDates(){const dates=tripDates(dateInput.value);const box=document.getElementById('date-notices');if(!dates.length){box.textContent='選擇出發日期，即可檢查景福宮週二休館、北村住宅巷弄週日避訪及週末候位提醒。';return;}const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`;tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1} · ${f(dates[i])}`);const notes=[`目前顯示 DAY 0${active+1}：${f(dates[active])}`];if(dates[1].getUTCDay()===2)notes.push('第 2 天遇週二：景福宮通常休館，請調整文化行程日期；節假日可能順延，請查官方公告。');if(dates[1].getUTCDay()===0)notes.push('第 2 天遇週日：北村住宅巷弄建議避訪，改逛三清洞與公共文化空間。');notes.push('北村紅區觀光限 10:00–17:00，已安排 11:30。');if(dates.some(d=>[0,6].includes(d.getUTCDay())))notes.push('行程含週末，餐廳、旗艦店與汗蒸幕請增加候位彈性。');notes.push('店家臨休、快閃與國定假日不會自動查詢；出發前確認各官方頁面。第 4 天診所須另確認預約與回程安排。');box.replaceChildren(...notes.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));}
-dateInput.addEventListener('change',()=>{try{localStorage.setItem('bunny-seoul-departure',dateInput.value);}catch{}if(!dateInput.value)tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1}`);updateDates();});
+function updateDates(){const dates=tripDates(dateInput.value);const box=document.getElementById('date-notices');if(!dates.length){box.textContent='選擇出發日期，即可檢查景福宮週二休館、北村住宅巷弄週日避訪及週末候位提醒。';return;}const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日一二三四五六'[d.getUTCDay()]}）`;tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1} · ${f(dates[i])}`);document.getElementById('trip-date-range').textContent=`${dates[0].getUTCFullYear()}.${String(dates[0].getUTCMonth()+1).padStart(2,'0')}.${String(dates[0].getUTCDate()).padStart(2,'0')}–${String(dates[4].getUTCMonth()+1).padStart(2,'0')}.${String(dates[4].getUTCDate()).padStart(2,'0')}`;const notes=[`目前顯示 DAY 0${active+1}：${f(dates[active])}`];if(dateInput.value==='2027-04-02')notes.push('清明連假方案：4/2（五）–4/6（二），政府機關行事曆連假為 4/3–4/6，需另請 4/2 一天假，依個人排班確認。');notes.push('汝矣島輪中路賞櫻為第 5 天上午彈性活動，需搭配晚班機；2027 花況與活動時間待官方公告。');if(dates[1].getUTCDay()===2)notes.push('第 2 天遇週二：景福宮通常休館，請調整文化行程日期；節假日可能順延，請查官方公告。');if(dates[1].getUTCDay()===0)notes.push('第 2 天遇週日：北村住宅巷弄建議避訪，改逛三清洞與公共文化空間。');notes.push('北村紅區觀光限 10:00–17:00，已安排 11:30。');if(dates.some(d=>[0,6].includes(d.getUTCDay())))notes.push('行程含週末，餐廳、旗艦店與汗蒸幕請增加候位彈性。');notes.push('店家臨休、快閃與國定假日不會自動查詢；出發前確認各官方頁面。第 4 天診所須另確認預約與回程安排。');box.replaceChildren(...notes.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));}
+dateInput.addEventListener('change',()=>{try{localStorage.setItem('bunny-seoul-departure-qingming-2027',dateInput.value);}catch{}if(!dateInput.value)tabs.querySelectorAll('button').forEach((b,i)=>b.querySelector('span').textContent=`DAY 0${i+1}`);updateDates();});
 selectDay(0);

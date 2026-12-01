@@ -166,5 +166,15 @@
     "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:CHO_woohyuck&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:CHO woohyuck (page does not exist)\">CHO woohyuck</a>",
     "description": "<a href=\"https://en.wikipedia.org/wiki/Seongsu-dong\" class=\"extiw\" title=\"en:Seongsu-dong\">Seongsu-dong</a>",
     "local": "assets/photos/seongsu.jpg"
+  },
+  "yeouido": {
+    "title": "File:Cherry Blossom in Yeouido Festival.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cherry_Blossom_in_Yeouido_Festival.jpg/960px-Cherry_Blossom_in_Yeouido_Festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_Blossom_in_Yeouido_Festival.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:AnbyG&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:AnbyG (page does not exist)\">AnbyG</a>",
+    "description": "Cherry Blossom in Yeouido Festival in 2019",
+    "local": "assets/photos/yeouido.jpg"
   }
 }
