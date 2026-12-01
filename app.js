@@ -30,7 +30,7 @@ const days = [
       [
         "20:00",
         "明洞商圈、Olive Young",
-        "在飯店周邊熟悉環境，採買基本用品；不急著跨區或大量購物。",
+        "在飯店周邊熟悉環境。",
         "Olive Young Myeongdong"
       ],
       [
