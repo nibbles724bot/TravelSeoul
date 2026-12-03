@@ -74,6 +74,17 @@ function saveOwnership(id, token) {
   all[apiUrl] = records;
   storageSet(OWNED_STORAGE_KEY, JSON.stringify(all));
 }
+function restoreManagementLink() {
+  try {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const id = params.get('manage'), token = params.get('key');
+    if (id && token && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) && /^[0-9a-f]{64}$/i.test(token)) {
+      if (!ownToken(id)) saveOwnership(id, token);
+      const url = new URL(location.href); url.hash = '';
+      history.replaceState(null, '', url.href);
+    }
+  } catch {}
+}
 function validDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [y, m, d] = value.split('-').map(Number);
@@ -228,7 +239,7 @@ async function connect() {
   $('sync-status').textContent = '正在連接共用名單…';
   try {
     const rows = parseRows(await jsonp('list', {}, DEFAULT_API_URL));
-    apiUrl = DEFAULT_API_URL; connected = true;
+    apiUrl = DEFAULT_API_URL; connected = true; restoreManagementLink();
     renderRows(rows); markSynced(); restorePending();
     try {
       const u = new URL(location.href); u.searchParams.delete('api');
