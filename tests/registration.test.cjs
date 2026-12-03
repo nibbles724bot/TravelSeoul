@@ -72,7 +72,7 @@ function page() {
   };
   const timers = new Map(); let nextTimer = 0;
   const ctx = {
-    URL, console, crypto: webcrypto, Uint8Array,
+    URL, URLSearchParams, console, crypto: webcrypto, Uint8Array,
     localStorage: storage(), sessionStorage: storage(),
     location: {href: 'https://example.test/registration.html?api=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2Fevil%2Fexec'},
     history: {replaceState(_state, _title, url) { ctx.location.href = url; }},
@@ -242,4 +242,17 @@ test('joining without a date remains valid and contributes people but no preferr
   p.get('date').value = '2027-02-30';
   assert.equal(p.run('validateForm()'), null, 'a supplied date must still be a real calendar date');
   assert.equal(p.get('date').getAttribute('aria-invalid'), 'true');
+});
+
+
+test('private legacy link restores ownership without exposing or replacing an existing token', () => {
+  const p = page();
+  p.ctx.location.hash = '#manage=' + ID + '&key=' + TOKEN;
+  p.ctx.location.href = 'https://example.test/registration.html' + p.ctx.location.hash;
+  p.run('restoreManagementLink()');
+  assert.equal(p.run(`ownToken('${ID}')`), TOKEN);
+  assert.equal(new URL(p.ctx.location.href).hash, '');
+  p.ctx.location.hash = '#manage=' + ID + '&key=' + 'cd'.repeat(32);
+  p.run('restoreManagementLink()');
+  assert.equal(p.run(`ownToken('${ID}')`), TOKEN, 'existing ownership must not be overwritten');
 });
