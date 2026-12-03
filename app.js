@@ -766,7 +766,7 @@ const packingGroups = [
       ],
       [
         "daily-water",
-        "水壺，安檢前依規定處理內容物"
+        "水壺"
       ]
     ]
   ],
@@ -889,12 +889,8 @@ const packingGroups = [
         "寫下下顎線、雙下巴目標與預算問題"
       ],
       [
-        "clinic-return",
-        "告知隔天搭機，確認恢復與回診安排"
-      ],
-      [
         "clinic-cover",
-        "帽子、方便穿脫的衣物"
+        "帽子"
       ],
       [
         "clinic-aftercare",
