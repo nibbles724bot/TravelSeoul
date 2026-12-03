@@ -269,3 +269,23 @@ test('readable POST confirmation completes without waiting for status or list re
   assert.match(p.get('submit-message').textContent, /成功/);
   assert.equal(p.get('submit-button').disabled, false);
 });
+
+test('initial spreadsheet loading does not block filling or submitting a response', async () => {
+  const p = page(); const list = deferred();
+  p.rpc(() => list.promise);
+  const loading = p.run('connect()');
+  assert.equal(p.get('name').disabled, false);
+  assert.equal(p.get('submit-button').disabled, false);
+  assert.match(p.get('sync-status').textContent, /先填寫/);
+  list.resolve({registrations: []}); await loading;
+});
+
+test('a return visit shows a labelled cached list before the network returns', async () => {
+  const p = page(); const list = deferred(); p.ctx._rows = [row()];
+  p.run("localStorage.setItem('bunny-registration-snapshot-v1', JSON.stringify({endpoint:DEFAULT_API_URL,savedAt:Date.now(),registrations:_rows}))");
+  p.rpc(() => list.promise); const loading = p.run('connect()');
+  assert.equal(p.get('people-count').textContent, '2');
+  assert.match(p.get('sync-status').textContent, /上次儲存/);
+  list.resolve({registrations: []}); await loading;
+  assert.equal(p.get('people-count').textContent, '0');
+});

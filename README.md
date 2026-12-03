@@ -59,3 +59,5 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 送出優先直接讀取 POST 寫入結果，讀取受限時才使用 status 確認；送出與確認部分並行，後端快取已完成的寫入回條，成功後先更新畫面、再於背景更新完整名單，減少等待。Apps Script 首次喚醒與網路仍可能需要數秒；只有收到實際寫入確認才顯示成功。
 
 後端程式與重新部署方式見 [Code.gs](registration-backend/Code.gs) 與 [SETUP.md](registration-backend/SETUP.md)。本機檢查：`node --test registration-backend/test.cjs tests/registration.test.cjs`。
+
+首次開啟即可填寫、送出，不必等待名單讀取。回訪優先顯示一天內的本機名單快照並明確標示，再背景更新；新寫入仍需後端確認才顯示成功。姓名欄位關閉瀏覽器自動完成，刪除使用簡潔的頁面內確認視窗。

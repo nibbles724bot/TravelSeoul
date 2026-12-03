@@ -12,6 +12,7 @@
 .field textarea{width:100%;min-height:88px;resize:vertical;border:1px solid #dccdd4;background:white;border-radius:9px;padding:10px 12px;color:var(--ink);font:inherit;line-height:1.5}.field textarea:focus-visible{outline:3px solid #567b60;outline-offset:4px}.field textarea[aria-invalid=true]{border-color:#b63c4c}.person-body{min-width:0}.person-memo{font-size:13px;font-weight:400;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;line-height:1.6}.person-tools{grid-column:1/-1;display:flex;justify-content:flex-end}.delete-button{font-size:12px;color:#984766;background:#fff8fa;border:1px solid #e7c9d5;border-radius:6px;padding:5px 10px}.delete-button:hover:not(:disabled){background:#fae8ef}.person .name{align-items:flex-start}
 .participation{border:0;padding:0;margin:0 0 23px}.participation legend{font-size:15px;font-weight:600;margin-bottom:8px}.choice-group{display:flex;gap:12px}.choice-group label{display:flex;align-items:center;gap:7px;border:1px solid #e2ced7;border-radius:8px;padding:9px 17px;cursor:pointer;background:white;font-size:14px}.choice-group label:has(input:checked){background:#f9e8ee;border-color:#ad637e}.choice-group input{accent-color:#a64767;width:16px;height:16px;margin:0}.field input:disabled{background:#f7f3f4;color:#aaa}
 #delete-dialog{width:min(420px,calc(100% - 40px));padding:32px;border:1px solid #dfc7d2;border-radius:20px;background:#fffaf8;color:var(--ink);box-shadow:6px 6px 0 #f0dce5}#delete-dialog::backdrop{background:rgba(65,45,54,.28);backdrop-filter:blur(4px)}#delete-dialog h2{font-size:24px;line-height:1.4;margin:8px 0 12px;letter-spacing:-.5px}.dialog-copy{font-size:14px;color:var(--muted);margin:0 0 28px;overflow-wrap:anywhere}.dialog-bunny{display:grid;place-items:center;width:43px;height:43px;border:1px solid #d5adbd;border-radius:50%;color:#a64767;background:#f9e8ee;font-size:27px;margin-bottom:20px}.dialog-actions{display:flex;gap:12px}.dialog-actions button{flex:1;padding:11px 12px}.dialog-actions .primary{box-shadow:2px 2px 0 #704253}.dialog-actions .secondary{background:white}#delete-dialog .eyebrow{font-size:10px}
+#delete-dialog{width:min(360px,calc(100% - 40px));padding:28px;border:1px solid #eadde2;border-radius:16px;background:#fffdfc;box-shadow:0 12px 44px rgba(65,45,54,.12);text-align:center}#delete-dialog::backdrop{background:rgba(65,45,54,.18);backdrop-filter:blur(2px)}#delete-dialog h2{font-size:21px;margin:0 0 10px}.dialog-copy{margin:0 0 24px;line-height:1.7}.dialog-actions{gap:10px}.dialog-actions button{font-size:14px;border-radius:8px;padding:10px}.dialog-actions .primary{box-shadow:none;border:1px solid #a64767;background:#a64767}.dialog-actions .secondary{border-color:#e1d4da;background:#fff;color:#74646d}
 </style>
 </head>
 <body>
@@ -20,9 +21,9 @@
 <section class="intro" aria-labelledby="page-title"><div><p class="eyebrow">A LITTLE TRIP, TOGETHER.</p><h1 id="page-title">一起，把首爾排進日曆。</h1><p>留下名字、人數和想出發的日期，<br>看看誰也想一起看櫻花。</p></div><svg viewBox="0 0 220 160" role="img" aria-label="小白兔帶著行李，在櫻花樹下等大家一起出發"><ellipse cx="114" cy="145" rx="75" ry="8" fill="#f5e6eb"/><path d="M203 20q-51 0-67 25m40-21 2 25" stroke="#a1807a" stroke-width="3" fill="none"/><g fill="#f1bccc" stroke="#b67c91" stroke-width="1"><g transform="translate(174 25)"><ellipse cy="-6" rx="5" ry="7"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(72)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(144)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(216)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(288)"/><circle r="3" fill="#edcb74"/></g><g transform="translate(140 45) scale(.8)"><ellipse cy="-6" rx="5" ry="7"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(72)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(144)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(216)"/><ellipse cy="-6" rx="5" ry="7" transform="rotate(288)"/><circle r="3" fill="#edcb74"/></g></g><g stroke="#41383c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 125v18h17v-17m18 0v17h18v-18" fill="#fffdf8"/><path d="m84 93-14 36h72l-13-37" fill="#e98850"/><path d="M80 52c-10-23-10-47-2-45 8 2 13 31 16 39 5-22 10-39 17-35 7 5 0 29-5 38 35-1 45 47-2 51-45 3-46-35-24-48Z" fill="#fffdf8"/><path d="m72 98-13 16m77-16 11 14" fill="none"/><rect x="153" y="112" width="29" height="29" rx="4" fill="#a0b49a"/><path d="M161 112v-9h13v9" fill="none"/><circle cx="159" cy="145" r="2"/><circle cx="176" cy="145" r="2"/><circle cx="86" cy="72" r="1.1"/><circle cx="111" cy="72" r="1.1"/><path d="m94 83 8 6m0-6-8 6"/></g></svg></section>
 <div class="dashboard">
 <section class="form-panel" aria-labelledby="signup-title"><h2 id="signup-title">回覆參加意願</h2>
-<form id="registration-form" novalidate>
+<form id="registration-form" autocomplete="off" novalidate>
 <fieldset class="participation"><legend>參加意願</legend><div class="choice-group"><label><input id="joining" type="radio" name="participation" value="joining" checked> 參加</label><label><input id="not-joining" type="radio" name="participation" value="not_joining"> 不參加</label></div></fieldset>
-<div class="field"><label for="name">姓名／暱稱</label><input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-hint name-error"><p id="name-hint" class="hint">填寫方便大家辨認的名字。</p><p id="name-error" class="field-error"></p></div>
+<div class="field"><label for="name">姓名／暱稱</label><input id="name" name="traveler-display-name" type="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80" required aria-describedby="name-hint name-error"><p id="name-hint" class="hint">填寫方便大家辨認的名字。</p><p id="name-error" class="field-error"></p></div>
 <div class="field"><label for="people">同行人數（含自己）</label><input id="people" name="people" type="number" min="1" max="99" step="1" inputmode="numeric" value="1" required aria-describedby="people-error"><p id="people-error" class="field-error"></p></div>
 <div class="field"><label for="date">希望出發日期（選填）</label><input id="date" name="date" type="date" aria-describedby="date-hint date-error"><p id="date-hint" class="hint">還沒決定可留空。</p><p id="date-error" class="field-error"></p></div>
 <div class="field"><label for="memo">Memo（選填）</label><textarea id="memo" name="memo" rows="3" maxlength="400" aria-describedby="memo-error"></textarea><p id="memo-error" class="field-error"></p></div>
@@ -40,7 +41,7 @@
 <p id="share-message" class="save-help" role="status" aria-live="polite"></p>
 </section></div>
 
-</main><dialog id="delete-dialog" aria-labelledby="delete-title"><form method="dialog"><span class="dialog-bunny" aria-hidden="true">×</span><p class="eyebrow">A LITTLE CONFIRMATION</p><h2 id="delete-title">要刪除這筆回覆嗎？</h2><p class="dialog-copy"><strong id="delete-person"></strong> 的回覆將從名單移除。</p><div class="dialog-actions"><button class="secondary" value="cancel" autofocus>保留回覆</button><button class="primary" value="delete">確認刪除</button></div></form></dialog><footer><span>bunny days · a little trip, together.</span><span>名單每 60 秒更新，也可手動重新整理。</span></footer>
+</main><dialog id="delete-dialog" aria-labelledby="delete-title"><form method="dialog"><h2 id="delete-title">刪除回覆？</h2><p class="dialog-copy"><strong id="delete-person"></strong> 的回覆將從名單移除。</p><div class="dialog-actions"><button class="secondary" value="cancel" autofocus>取消</button><button class="primary" value="delete">確認刪除</button></div></form></dialog><footer><span>bunny days · a little trip, together.</span><span>名單每 60 秒更新，也可手動重新整理。</span></footer>
 <script>
 'use strict';
 const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxXddlJqdZch3TIHk1Y2TFnWE37RqLOhY-hpZgOLbQQ7eWa6BhWNAmbyawFbkss-dJbVw/exec';
@@ -103,11 +104,11 @@ function setMessage(message, kind = '') {
 }
 function participation() { return $('not-joining').checked ? 'not_joining' : 'joining'; }
 function updateControls() {
-  const busy = submitting || confirmationBusy || connecting;
+  const busy = submitting || confirmationBusy;
   ['name', 'memo', 'joining', 'not-joining'].forEach(id => $(id).disabled = busy || Boolean(pendingId));
   ['people', 'date'].forEach(id => $(id).disabled = busy || Boolean(pendingId) || participation() === 'not_joining');
   $('submit-button').disabled = !connected || busy || Boolean(pendingId);
-  $('submit-button').textContent = connecting ? '正在連接名單…' : busy ?
+  $('submit-button').textContent = busy ?
     (pendingAction === 'delete' ? '正在刪除…' : '正在送出…') : '送出回覆';
   $('refresh-button').disabled = !connected || refreshing || connecting;
   $('share-button').disabled = !connected;
@@ -212,7 +213,11 @@ function renderRows(rows) {
   updateControls();
 }
 function syncedText() { return '已同步 ' + lastSynced + ' · 所有人共用同一份名單'; }
+function cacheRows() {
+  storageSet('bunny-registration-snapshot-v1', JSON.stringify({endpoint: DEFAULT_API_URL, savedAt: Date.now(), registrations: lastRows}));
+}
 function markSynced() {
+  cacheRows();
   lastSynced = new Date().toLocaleTimeString('zh-TW', {hour: '2-digit', minute: '2-digit', hour12: false});
   $('sync-status').textContent = syncedText();
 }
@@ -236,19 +241,31 @@ async function refreshList() {
 }
 async function connect() {
   if (connecting || refreshing || submitting || confirmationBusy || pendingId) return;
-  connecting = true; updateControls();
-  $('sync-status').textContent = '正在連接共用名單…';
+  apiUrl = DEFAULT_API_URL; connected = true; connecting = true;
+  restoreManagementLink(); restorePending();
+  const generation = listGeneration;
+  let cached = false;
+  try {
+    const saved = JSON.parse(storageGet('bunny-registration-snapshot-v1') || 'null');
+    if (saved && saved.endpoint === DEFAULT_API_URL && Date.now() - saved.savedAt < 86400000) {
+      renderRows(parseRows(saved)); cached = true;
+    }
+  } catch {}
+  updateControls();
+  $('sync-status').textContent = cached ? '上次儲存的名單・正在背景更新…' : '名單同步中，你可以先填寫回覆。';
   try {
     const rows = parseRows(await jsonp('list', {}, DEFAULT_API_URL));
-    apiUrl = DEFAULT_API_URL; connected = true; restoreManagementLink();
-    renderRows(rows); markSynced(); restorePending();
+    if (generation === listGeneration) { renderRows(rows); markSynced(); }
+    else refreshQueued = true;
     try {
-      const u = new URL(location.href); u.searchParams.delete('api');
-      history.replaceState(null, '', u.href);
+      const u = new URL(location.href); u.searchParams.delete('api'); history.replaceState(null, '', u.href);
     } catch {}
-  } catch (error) {
-    $('sync-status').textContent = '暫時無法連接名單，請重新整理頁面。';
-  } finally { connecting = false; updateControls(); }
+  } catch {
+    $('sync-status').textContent = cached ? '目前顯示上次儲存的名單，稍後可重新整理。' : '名單暫時未能更新；你仍可送出回覆。';
+  } finally {
+    connecting = false; updateControls();
+    if (refreshQueued) { refreshQueued = false; void refreshList(); }
+  }
 }
 function validateForm() {
   const values = {name: $('name').value.trim(), people: Number($('people').value),
@@ -381,7 +398,7 @@ async function deleteRegistration(row) {
 }
 $('registration-form').addEventListener('submit', async event => {
   event.preventDefault();
-  if (!connected || connecting || submitting || pendingId) return;
+  if (!connected || submitting || pendingId) return;
   const values = validateForm();
   if (!values || $('website').value) return;
   if (!window.crypto || typeof crypto.randomUUID !== 'function') {
