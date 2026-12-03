@@ -47,3 +47,11 @@
 ## 春日視覺
 
 Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝。主視覺加入自製 SVG 櫻花枝與輕量花瓣動態，支援減少動態偏好；行程實景照片與交通功能保留。
+
+## 獨立線上報名頁
+
+[旅行報名](https://nibbles724bot.github.io/TravelSeoul/registration.html) 使用單一 `registration.html`，CSS 與 JavaScript 內嵌，提供姓名／暱稱、人數、希望出發日期、共享名單與日期人數統計。報名者不需登入 Google。
+
+共享資料需先部署 [Apps Script 後端](registration-backend/Code.gs)，依 [設定步驟](registration-backend/SETUP.md) 建立私人 Google 試算表並取得 `/exec` 網址。在報名頁的「主辦人設定」連接後，複製含 `?api=` 的完整報名連結分享。沒有部署網址時頁面會明確顯示尚未連接，送出停用，不會假裝本機資料是共享名單。
+
+POST 後透過 status 查詢確認實際寫入才顯示成功；網路不確定時可重查或使用同一識別碼重送，不重複新增。公開欄位為姓名／暱稱、人數與希望日期；請勿輸入敏感資料。
