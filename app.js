@@ -885,10 +885,6 @@ const packingGroups = [
         "醫美預約確認、中文窗口與診所韓文地址"
       ],
       [
-        "clinic-record",
-        "病史、過敏、用藥、植入物與既往醫美紀錄"
-      ],
-      [
         "clinic-questions",
         "寫下下顎線、雙下巴目標與預算問題"
       ],
