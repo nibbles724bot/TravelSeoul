@@ -13,7 +13,7 @@
 .participation{border:0;padding:0;margin:0 0 23px}.participation legend{font-size:15px;font-weight:600;margin-bottom:8px}.choice-group{display:flex;gap:12px}.choice-group label{display:flex;align-items:center;gap:7px;border:1px solid #e2ced7;border-radius:8px;padding:9px 17px;cursor:pointer;background:white;font-size:14px}.choice-group label:has(input:checked){background:#f9e8ee;border-color:#ad637e}.choice-group input{accent-color:#a64767;width:16px;height:16px;margin:0}.field input:disabled{background:#f7f3f4;color:#aaa}
 #delete-dialog{width:min(420px,calc(100% - 40px));padding:32px;border:1px solid #dfc7d2;border-radius:20px;background:#fffaf8;color:var(--ink);box-shadow:6px 6px 0 #f0dce5}#delete-dialog::backdrop{background:rgba(65,45,54,.28);backdrop-filter:blur(4px)}#delete-dialog h2{font-size:24px;line-height:1.4;margin:8px 0 12px;letter-spacing:-.5px}.dialog-copy{font-size:14px;color:var(--muted);margin:0 0 28px;overflow-wrap:anywhere}.dialog-bunny{display:grid;place-items:center;width:43px;height:43px;border:1px solid #d5adbd;border-radius:50%;color:#a64767;background:#f9e8ee;font-size:27px;margin-bottom:20px}.dialog-actions{display:flex;gap:12px}.dialog-actions button{flex:1;padding:11px 12px}.dialog-actions .primary{box-shadow:2px 2px 0 #704253}.dialog-actions .secondary{background:white}#delete-dialog .eyebrow{font-size:10px}
 #delete-dialog{width:min(360px,calc(100% - 40px));padding:28px;border:1px solid #eadde2;border-radius:16px;background:#fffdfc;box-shadow:0 12px 44px rgba(65,45,54,.12);text-align:center}#delete-dialog::backdrop{background:rgba(65,45,54,.18);backdrop-filter:blur(2px)}#delete-dialog h2{font-size:21px;margin:0 0 10px}.dialog-copy{margin:0 0 24px;line-height:1.7}.dialog-actions{gap:10px}.dialog-actions button{font-size:14px;border-radius:8px;padding:10px}.dialog-actions .primary{box-shadow:none;border:1px solid #a64767;background:#a64767}.dialog-actions .secondary{border-color:#e1d4da;background:#fff;color:#74646d}
-</style>
+.person-tools{gap:8px}.edit-button{font-size:12px;color:#61745b;background:#f5f8f0;border:1px solid #d7e0d0;border-radius:6px;padding:5px 10px}.edit-button:hover:not(:disabled){background:#eaf0e3}#cancel-edit{width:100%;margin-top:12px}</style>
 </head>
 <body>
 <header><a class="brand" href="index.html"><svg viewBox="0 0 40 55" aria-hidden="true"><path d="M11 25C5 12 7 2 12 3c5 0 5 15 7 18 3-10 6-20 10-17 5 3-1 17-3 21 18 7 12 28-6 28S-6 33 11 25Z" fill="#fffdf8" stroke="#41383c" stroke-width="2.4"/><circle cx="14" cy="35" r="1.4"/><circle cx="25" cy="35" r="1.4"/><path d="m17 42 6 5m0-5-6 5" fill="none" stroke="#41383c" stroke-width="2"/></svg>bunny days</a><a class="back" href="index.html">回到首爾旅行手帳</a></header>
@@ -30,6 +30,7 @@
 <div class="hp" aria-hidden="true"><label for="website">請留空</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
 <button id="submit-button" class="primary" type="submit" disabled>送出回覆</button>
+<button id="cancel-edit" class="secondary" type="button" hidden>取消編輯</button>
 <div id="submit-message" class="submit-message" role="status" aria-live="polite"></div>
 <button id="confirm-button" class="submit-retry" type="button" hidden>再次確認結果</button><button id="retry-button" class="submit-retry" type="button" hidden>重試同一筆操作</button>
 </form></section>
@@ -51,7 +52,9 @@ const $ = id => document.getElementById(id);
 let apiUrl = '', connected = false, connecting = false, refreshing = false, submitting = false;
 let pendingId = '', pendingAction = 'register', pendingRequestId = '', confirmationBusy = false;
 let lastRows = [], lastSynced = '', callbackSequence = 0, pendingPayload = null;
-let listGeneration = 0, refreshQueued = false;
+let listGeneration = 0, refreshQueued = false, editingRow = null;
+const rowFields = ['id', 'name', 'people', 'date', 'memo', 'participation'];
+function sameReply(a, b) { return Boolean(a && b) && rowFields.every(key => a[key] === b[key]); }
 
 function storageGet(key) { try { return localStorage.getItem(key) || ''; } catch { return ''; } }
 function storageSet(key, value) {
@@ -109,12 +112,15 @@ function updateControls() {
   ['people', 'date'].forEach(id => $(id).disabled = busy || Boolean(pendingId) || participation() === 'not_joining');
   $('submit-button').disabled = !connected || busy || Boolean(pendingId);
   $('submit-button').textContent = busy ?
-    (pendingAction === 'delete' ? '正在刪除…' : '正在送出…') : '送出回覆';
+    (pendingAction === 'delete' ? '正在刪除…' : pendingAction === 'update' ? '正在儲存…' : '正在送出…') : editingRow ? '儲存修改' : '送出回覆';
+  $('signup-title').textContent = editingRow ? '編輯回覆' : '回覆參加意願';
+  $('cancel-edit').hidden = !editingRow;
+  $('cancel-edit').disabled = busy || Boolean(pendingId);
   $('refresh-button').disabled = !connected || refreshing || connecting;
   $('share-button').disabled = !connected;
   $('confirm-button').hidden = !pendingId || busy;
   $('retry-button').hidden = !pendingId || busy || !pendingPayload;
-  document.querySelectorAll('.delete-button').forEach(button => {
+  [...document.querySelectorAll('.delete-button'), ...document.querySelectorAll('.edit-button')].forEach(button => {
     button.disabled = !connected || busy || Boolean(pendingId);
   });
 }
@@ -182,7 +188,11 @@ function renderRows(rows) {
       button.className = 'delete-button'; button.textContent = '刪除回覆';
       button.setAttribute('aria-label', '刪除回覆：' + row.name);
       button.addEventListener('click', () => deleteRegistration(row));
-      tools.append(button); item.append(tools);
+      const edit = document.createElement('button'); edit.type = 'button';
+      edit.className = 'edit-button'; edit.textContent = '編輯';
+      edit.setAttribute('aria-label', '編輯回覆：' + row.name);
+      edit.addEventListener('click', () => startEditing(row));
+      tools.append(edit, button); item.append(tools);
     }
     target.append(item);
   });
@@ -193,7 +203,7 @@ function renderRows(rows) {
     }));
   updateControls();
 }
-function syncedText() { return '已同步 ' + lastSynced + ' · 所有人共用同一份名單'; }
+function syncedText() { return '已同步 ' + lastSynced; }
 function cacheRows() {
   storageSet('bunny-registration-snapshot-v1', JSON.stringify({endpoint: DEFAULT_API_URL, savedAt: Date.now(), registrations: lastRows}));
 }
@@ -271,7 +281,8 @@ function validateForm() {
 }
 function savePending() {
   storageSet(PENDING_STORAGE_KEY, JSON.stringify({id: pendingId, endpoint: apiUrl,
-    action: pendingAction, requestId: pendingRequestId}));
+    action: pendingAction, requestId: pendingRequestId,
+    ...(pendingAction === 'update' ? {payload: pendingPayload} : {})}));
   try { if (pendingPayload) sessionStorage.setItem(PENDING_STORAGE_KEY,
     JSON.stringify({endpoint: apiUrl, payload: pendingPayload})); } catch {}
 }
@@ -284,7 +295,8 @@ function restorePending() {
   try {
     const record = JSON.parse(storageGet(PENDING_STORAGE_KEY) || 'null');
     if (record && record.endpoint === apiUrl && /^[0-9a-f-]{36}$/i.test(record.id)) {
-      pendingId = record.id; pendingAction = record.action === 'delete' ? 'delete' : 'register';
+      pendingId = record.id; pendingAction = ['delete', 'update'].includes(record.action) ? record.action : 'register';
+      if (pendingAction === 'update' && record.payload?.id === pendingId) pendingPayload = record.payload;
       pendingRequestId = record.requestId || '';
       try {
         const cached = JSON.parse(sessionStorage.getItem(PENDING_STORAGE_KEY) || 'null');
@@ -294,7 +306,8 @@ function restorePending() {
       if (!pendingPayload && pendingAction === 'delete') {
         pendingPayload = {action: 'delete', id: pendingId, requestId: pendingRequestId};
       }
-      if (pendingPayload && pendingAction === 'register') {
+      if (pendingPayload && pendingAction !== 'delete') {
+        if (pendingAction === 'update') editingRow = pendingPayload.expected;
         ['name', 'people', 'date', 'memo'].forEach(key => $(key).value = pendingPayload[key] ?? '');
         $('not-joining').checked = pendingPayload.participation === 'not_joining';
         $('joining').checked = !$('not-joining').checked;
@@ -325,13 +338,15 @@ async function checkPending(attempts = 1, directReply = null) {
           setMessage('已刪除你的回覆。', 'success');
           void refreshList(); return true;
         }
-        if (pendingAction === 'register' && data.found === true) {
+        if ((pendingAction === 'register' || pendingAction === 'update') && data.found === true &&
+            (pendingAction !== 'update' || sameReply(data.registration, pendingPayload))) {
+          const updated = pendingAction === 'update';
           const registration = parseRows({registrations: [data.registration]})[0];
           if (!registration) throw new Error('報名結果尚未完整。');
-          clearPending(); listGeneration++;
+          clearPending(); editingRow = null; listGeneration++;
           renderRows([registration, ...lastRows.filter(row => row.id !== registration.id)]);
           markSynced(); $('registration-form').reset();
-          setMessage(registration.participation === 'not_joining' ? '回覆已送出！' : '報名成功！', 'success');
+          setMessage(updated ? '回覆已更新！' : registration.participation === 'not_joining' ? '回覆已送出！' : '報名成功！', 'success');
           // Success and form unlocking do not wait for another network round trip.
           void refreshList(); return true;
         }
@@ -344,7 +359,7 @@ async function checkPending(attempts = 1, directReply = null) {
 async function sendPending() {
   if (!pendingPayload || submitting || confirmationBusy) return;
   submitting = true;
-  setMessage(pendingAction === 'delete' ? '正在刪除你的報名…' : '正在送出報名…', 'pending');
+  setMessage(pendingAction === 'delete' ? '正在刪除回覆…' : pendingAction === 'update' ? '正在儲存修改…' : '正在送出報名…', 'pending');
   updateControls();
   try {
     const directReply = fetch(apiUrl, {method: 'POST', mode: 'cors', credentials: 'omit', redirect: 'follow',
@@ -352,7 +367,7 @@ async function sendPending() {
       .then(response => response.json()).then(data => {
         if (data.ok === true && data.registration) return {...data, found: true};
         if (data.ok === true && data.deleted === true) return {...data, found: false};
-        if (data.ok === false && /^(invalid_|id_conflict)/.test(data.error || '')) return {...data, ok: true, rejected: true};
+        if (data.ok === false && /^(invalid_|id_conflict|edit_conflict|not_found)/.test(data.error || '')) return {...data, ok: true, rejected: true};
         return new Promise(() => {});
       }).catch(() => new Promise(() => {}));
     // Use the write response as soon as it arrives; status remains a fallback.
@@ -361,6 +376,25 @@ async function sendPending() {
   } catch { setMessage('網路中斷，請按「再次確認結果」，避免重複送出。', 'pending'); }
   finally { submitting = false; updateControls(); }
 }
+function resetEditing() {
+  editingRow = null; $('registration-form').reset();
+  ['name', 'people', 'date', 'memo'].forEach(id => {
+    $(id + '-error').textContent = ''; $(id).setAttribute('aria-invalid', 'false');
+  });
+  setMessage(''); updateControls();
+}
+function startEditing(row) {
+  if (!connected || submitting || confirmationBusy || pendingId) return;
+  resetEditing(); editingRow = {...row};
+  ['name', 'people', 'date', 'memo'].forEach(key => $(key).value = row[key]);
+  if (row.participation === 'not_joining') $('people').value = '1';
+  $('not-joining').checked = row.participation === 'not_joining';
+  $('joining').checked = !$('not-joining').checked;
+  updateControls(); $('name').focus();
+}
+$('cancel-edit').addEventListener('click', () => {
+  if (!submitting && !confirmationBusy && !pendingId) resetEditing();
+});
 function confirmDeletion(name) {
   const dialog = $('delete-dialog');
   $('delete-person').textContent = name;
@@ -384,6 +418,11 @@ $('registration-form').addEventListener('submit', async event => {
   if (!values || $('website').value) return;
   if (!window.crypto || typeof crypto.randomUUID !== 'function') {
     setMessage('請以 HTTPS 網址及較新的瀏覽器開啟報名頁。', 'error'); return;
+  }
+  if (editingRow) {
+    pendingId = editingRow.id; pendingAction = 'update'; pendingRequestId = '';
+    pendingPayload = {...values, action: 'update', id: pendingId, expected: {...editingRow}, website: ''};
+    savePending(); await sendPending(); return;
   }
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   const token = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');

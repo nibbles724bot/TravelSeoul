@@ -50,6 +50,20 @@ export default {async fetch(request,env){
   if(!UUID.test(input.id||'')||!UUID.test(input.requestId||''))fail('識別碼格式不正確。','invalid_id');
   await db.prepare('DELETE FROM registrations WHERE id=?').bind(input.id.toLowerCase()).run();return reply({ok:true,found:false,deleted:true});
  }
+ if(action==='update'){
+  const row=validate(input);
+  if(!input.expected||input.expected.id!==row.id)fail('缺少原始回覆，請重新整理後再編輯。','invalid_expected');
+  const expected=validate(input.expected),find=()=>db.prepare('SELECT '+COLUMNS+' FROM registrations WHERE id=?').bind(row.id).first();
+  const existing=await find();
+  if(!existing)fail('這筆回覆已被刪除，請重新整理名單。','not_found',404);
+  if(equal(existing,row))return reply({ok:true,registration:existing});
+  if(!equal(existing,expected))fail('這筆回覆剛被修改，請重新整理後再編輯。','edit_conflict',409);
+  await db.prepare('UPDATE registrations SET name=?,people=?,date=?,memo=?,participation=? WHERE id=? AND name=? AND people=? AND date=? AND memo=? AND participation=?').bind(row.name,row.people,row.date,row.memo,row.participation,row.id,expected.name,expected.people,expected.date,expected.memo,expected.participation).run();
+  const saved=await find();
+  if(!saved)fail('這筆回覆已被刪除，請重新整理名單。','not_found',404);
+  if(!equal(saved,row))fail('這筆回覆剛被修改，請重新整理後再編輯。','edit_conflict',409);
+  return reply({ok:true,registration:saved});
+ }
  if(action!=='register')fail('不支援的操作。','invalid_action');
  const row=validate(input),find=()=>db.prepare('SELECT '+COLUMNS+' FROM registrations WHERE id=?').bind(row.id).first();
  const existing=await find();if(existing){if(!equal(existing,row))fail('識別碼已被使用。','id_conflict',409);return reply({ok:true,duplicate:true,registration:existing});}

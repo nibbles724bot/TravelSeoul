@@ -4,7 +4,7 @@
 
 - `GET /api/registrations?action=list`：全部公開回覆。
 - `GET /api/registrations?action=status&id=UUID`：確認寫入／刪除結果。
-- `POST /api/registrations`：register／delete；任何訪客可新增、刪除。
+- `POST /api/registrations`：register／update／delete；任何訪客可新增、編輯、刪除。update 需附原始 expected 回覆，避免覆蓋同時編輯的資料。
 - `OPTIONS`：允許無憑證 CORS，前端不需要 API 密鑰。
 - `POST /api/import`：只在遷移期間以秘密環境變數 MIGRATION_TOKEN 開啟；正式遷移完成後已移除該變數。
 

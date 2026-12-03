@@ -82,7 +82,7 @@ function page() {
     document: {getElementById: get, createElement: tag => new Element(tag), hidden: false,
       head: new Element('head'),
       querySelectorAll(selector) {
-        if (selector === '.delete-button') return all.filter(el => el.className === 'delete-button' && !el.removed);
+        if (selector === '.delete-button' || selector === '.edit-button') return all.filter(el => el.className === selector.slice(1) && !el.removed);
         return [];
       }},
     fetch: () => { throw new Error('Unexpected live network call'); }
@@ -288,4 +288,45 @@ test('a return visit shows a labelled cached list before the network returns', a
   assert.match(p.get('sync-status').textContent, /上次儲存/);
   list.resolve({registrations: []}); await loading;
   assert.equal(p.get('people-count').textContent, '0');
+});
+
+test('edit controls prefill the form and cancellation leaves the list unchanged', () => {
+  const p=page(); p.ctx._row=row(); p.run('renderRows([_row])');
+  const edit=p.all.find(el=>el.className==='edit-button');
+  assert.ok(edit); edit.listeners.click();
+  assert.equal(p.get('name').value,row().name);
+  assert.equal(p.get('memo').value,row().memo);
+  assert.equal(p.get('submit-button').textContent,'儲存修改');
+  p.get('name').value='未儲存'; p.get('cancel-edit').listeners.click();
+  assert.equal(p.get('name').value,'');assert.equal(p.get('cancel-edit').hidden,true);
+  assert.match(p.get('registrations').textContent,/測試旅伴/);
+});
+test('editing submits the original ID and snapshot, updates totals, and never creates another row',async()=>{
+ const p=page();p.ctx._row=row();p.run('renderRows([_row]);startEditing(_row)');
+ p.get('name').value='更新名字';p.get('people').value='4';p.get('date').value='';p.get('memo').value='<修改>';
+ let payload;
+ p.ctx.fetch=async(_url,options)=>{payload=JSON.parse(options.body);return{json:async()=>({ok:true,registration:{...payload,createdAt:'2026-12-03T01:00:00.000Z'}})}};
+ p.rpc(()=>new Promise(()=>{}));
+ await p.get('registration-form').listeners.submit({preventDefault(){}});
+ assert.equal(payload.action,'update');assert.equal(payload.id,ID);assert.equal(payload.expected.name,row().name);
+ assert.equal(p.get('group-count').textContent,'1');assert.equal(p.get('people-count').textContent,'4');
+ assert.equal(p.get('date-count').textContent,'0');assert.match(p.get('submit-message').textContent,/已更新/);
+ assert.equal(p.get('cancel-edit').hidden,true);assert.equal(p.get('submit-button').disabled,false);
+});
+test('stale update status cannot falsely confirm a save and update state survives reload',async()=>{
+ const p=page();p.ctx._row=row();p.ctx._edit={...row(),action:'update',name:'尚未寫入',expected:row()};
+ p.run('pendingId=_row.id;pendingAction="update";pendingPayload=_edit;savePending()');
+ p.rpc(()=>Promise.resolve({ok:true,found:true,registration:row()}));
+ assert.equal(await p.run('checkPending(1)'),false);assert.equal(p.run('pendingId'),ID);
+ p.run('pendingPayload=null;editingRow=null;restorePending()');
+ assert.equal(p.run('pendingAction'),'update');assert.equal(p.get('name').value,'尚未寫入');
+ assert.equal(p.get('cancel-edit').disabled,true);
+});
+test('conflicting edits show an error and retain entered values for review',async()=>{
+ const p=page();p.ctx._row=row();p.run('startEditing(_row)');p.get('name').value='保留這個名字';
+ p.ctx.fetch=async()=>({json:async()=>({ok:false,error:'edit_conflict',message:'回覆剛被修改，請重新整理後再編輯。'})});
+ p.rpc(()=>new Promise(()=>{}));
+ await p.get('registration-form').listeners.submit({preventDefault(){}});
+ assert.equal(p.run('pendingId'),'');assert.equal(p.get('name').value,'保留這個名字');
+ assert.equal(p.get('submit-message').dataset.kind,'error');assert.equal(p.get('submit-button').disabled,false);
 });
