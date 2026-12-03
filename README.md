@@ -52,6 +52,6 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 [旅行報名](https://nibbles724bot.github.io/TravelSeoul/registration.html) 使用單一 `registration.html`，CSS 與 JavaScript 內嵌，提供姓名／暱稱、人數、希望出發日期、共享名單與日期人數統計。報名者不需登入 Google。
 
-共享資料需先部署 [Apps Script 後端](registration-backend/Code.gs)，依 [設定步驟](registration-backend/SETUP.md) 建立私人 Google 試算表並取得 `/exec` 網址。在報名頁的「主辦人設定」連接後，複製含 `?api=` 的完整報名連結分享。沒有部署網址時頁面會明確顯示尚未連接，送出停用，不會假裝本機資料是共享名單。
+正式報名頁已連接 Google Apps Script 共用名單，直接分享報名頁網址即可使用；Google 試算表維持私人。已實測報名寫入、另一頁讀取與刪除後同步。若要建立另一份名單，依 [設定步驟](registration-backend/SETUP.md) 部署 [Apps Script 後端](registration-backend/Code.gs)，再於「主辦人設定」連接新的 `/exec` 網址，複製含 `?api=` 的完整連結分享。
 
 POST 後透過 status 查詢確認實際寫入才顯示成功；網路不確定時可重查或使用同一識別碼重送，不重複新增。公開欄位為姓名／暱稱、人數與希望日期；請勿輸入敏感資料。
