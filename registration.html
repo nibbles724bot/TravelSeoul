@@ -44,7 +44,7 @@
 </main><dialog id="delete-dialog" aria-labelledby="delete-title"><form method="dialog"><h2 id="delete-title">刪除回覆？</h2><p class="dialog-copy"><strong id="delete-person"></strong> 的回覆將從名單移除。</p><div class="dialog-actions"><button class="secondary" value="cancel" autofocus>取消</button><button class="primary" value="delete">確認刪除</button></div></form></dialog><footer><span>bunny days · a little trip, together.</span><span>名單每 60 秒更新，也可手動重新整理。</span></footer>
 <script>
 'use strict';
-const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxXddlJqdZch3TIHk1Y2TFnWE37RqLOhY-hpZgOLbQQ7eWa6BhWNAmbyawFbkss-dJbVw/exec';
+const DEFAULT_API_URL = 'https://seoul-registration-api.jky95k8szm.chatgpt.site/api/registrations';
 const PENDING_STORAGE_KEY = 'bunny-registration-pending-v1';
 const OWNED_STORAGE_KEY = 'bunny-registration-owned-v1';
 const $ = id => document.getElementById(id);
@@ -118,37 +118,18 @@ function updateControls() {
     button.disabled = !connected || busy || Boolean(pendingId);
   });
 }
-function jsonp(action, params = {}, endpoint = apiUrl, timeout = 15000) {
-  return new Promise((resolve, reject) => {
-    if (endpoint !== DEFAULT_API_URL) { reject(new Error('無法使用這個名單來源。')); return; }
-    const callback = 'bunnyRegistration_' + Date.now() + '_' + (++callbackSequence);
-    const script = document.createElement('script');
-    const url = new URL(endpoint);
-    url.searchParams.set('action', action);
-    url.searchParams.set('callback', callback);
-    url.searchParams.set('_', Date.now());
-    Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value));
-    let done = false;
-    const finish = (error, value) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      script.remove();
-      delete window[callback];
-      if (error) reject(error); else resolve(value);
-    };
-    window[callback] = data => {
-      if (!data || typeof data !== 'object') finish(new Error('共用名單回傳格式不正確。'));
-      else if (data.ok !== true) finish(new Error(typeof data.message === 'string' ?
-        data.message.slice(0, 180) : '共用名單暫時無法使用。'));
-      else finish(null, data);
-    };
-    script.src = url.href;
-    script.referrerPolicy = 'no-referrer';
-    script.onerror = () => finish(new Error('無法連接共用名單，請檢查網路或稍後重試。'));
-    const timer = setTimeout(() => finish(new Error('連線逾時，請稍後重試。')), timeout);
-    document.head.append(script);
-  });
+async function jsonp(action, params = {}, endpoint = apiUrl, timeout = 10000) {
+  if (endpoint !== DEFAULT_API_URL) throw new Error('無法使用這個名單來源。');
+  const url = new URL(endpoint); url.searchParams.set('action', action);
+  Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(url.href, {credentials: 'omit', cache: 'no-store', signal: controller.signal});
+    const data = await response.json();
+    if (!response.ok || !data || data.ok !== true) throw new Error(data?.message || '共用名單暫時無法使用。');
+    return data;
+  } finally { clearTimeout(timer); }
 }
 function parseRows(data) {
   if (!Array.isArray(data.registrations)) throw new Error('名單格式不正確，請聯絡主辦人。');

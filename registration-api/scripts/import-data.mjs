@@ -1,0 +1,10 @@
+import{readFileSync}from'node:fs';
+if(process.stdin.isTTY)process.stdin.setRawMode(true);
+const input=await new Promise(resolve=>{let buffer='';process.stdin.on('data',chunk=>{buffer+=chunk.toString();if(buffer.includes('\n')){if(process.stdin.isTTY)process.stdin.setRawMode(false);process.stdin.pause();resolve(buffer.trim());}})});
+const{token,snapshot}=JSON.parse(input);const api='https://seoul-registration-api.jky95k8szm.chatgpt.site';
+const source=JSON.parse(readFileSync(snapshot,'utf8'));if(source.ok!==true||!Array.isArray(source.registrations))throw Error('Invalid backup');
+const response=await fetch(api+'/api/import',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({registrations:source.registrations})});const imported=await response.json();if(!response.ok||!imported.ok)throw Error(JSON.stringify(imported));
+const started=performance.now();const read=await fetch(api+'/api/registrations?action=list');const destination=await read.json();const elapsed=performance.now()-started;
+const fields=['id','name','people','date','memo','participation','createdAt'];const normalize=rows=>rows.map(r=>Object.fromEntries(fields.map(k=>[k,r[k]??(k==='memo'?'':k==='participation'?'joining':undefined)]))).sort((a,b)=>a.id.localeCompare(b.id));
+if(JSON.stringify(normalize(source.registrations))!==JSON.stringify(normalize(destination.registrations)))throw Error('Migration verification mismatch');
+console.log(JSON.stringify({verified:true,records:destination.registrations.length,readMilliseconds:Math.round(elapsed)}));

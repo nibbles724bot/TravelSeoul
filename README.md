@@ -50,14 +50,14 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 ## 獨立線上報名頁
 
-[旅行報名](https://nibbles724bot.github.io/TravelSeoul/registration.html) 使用單一 `registration.html`，內嵌 CSS 與 JavaScript。可回覆參加／不參加、姓名、人數、希望出發日期（選填）及 Memo。所有回覆都會公開顯示；人數與日期統計只計算參加的回覆。
+[旅行報名](https://nibbles724bot.github.io/TravelSeoul/registration.html) 為獨立 HTML，使用 Cloudflare Workers + D1 儲存共用回覆，保留 GitHub Pages 網址與小兔櫻花風格。
 
-正式頁面固定連接 Google Apps Script 共用後端，Google 試算表維持私人，報名者不需登入。頁面移除主辦人設定，忽略 `?api=` 參數，避免外部資料來源接觸瀏覽器內的刪除憑證。
+支援參加／不參加、姓名、人數、希望日期（選填）與 Memo；不參加不計入旅行人數。所有人可刪除任一回覆，刪除前顯示頁面內確認視窗。姓名欄位停用自動完成。
 
-每筆回覆都提供「刪除回覆」按鈕，所有訪客都可刪除任何一筆回覆，不需登入或刪除憑證；操作前會顯示確認提示。
+前端直接以 JSON API 讀寫，沒有 Google Apps Script 或試算表請求。表單可立即填寫；回訪先顯示註明的本機快照，再背景更新。寫入必須收到後端確認才顯示成功。
 
-送出優先直接讀取 POST 寫入結果，讀取受限時才使用 status 確認；送出與確認部分並行，後端快取已完成的寫入回條，成功後先更新畫面、再於背景更新完整名單，減少等待。Apps Script 首次喚醒與網路仍可能需要數秒；只有收到實際寫入確認才顯示成功。
+正式 API：https://seoul-registration-api.jky95k8szm.chatgpt.site/api/registrations
 
-後端程式與重新部署方式見 [Code.gs](registration-backend/Code.gs) 與 [SETUP.md](registration-backend/SETUP.md)。本機檢查：`node --test registration-backend/test.cjs tests/registration.test.cjs`。
+後端原始碼與資料庫遷移位於 [registration-api](registration-api/README.md)。已匯入並逐欄核對舊資料。Google 試算表保留為唯讀備份，舊 POST 已停用並提示重新開啟新版；`registration-backend/` 僅保留舊程式歷史，禁止重新當成正式後端發布。遷移快照只保留本機 `migration-backups/`，不提交 Git。
 
-首次開啟即可填寫、送出，不必等待名單讀取。回訪優先顯示一天內的本機名單快照並明確標示，再背景更新；新寫入仍需後端確認才顯示成功。姓名欄位關閉瀏覽器自動完成，刪除使用簡潔的頁面內確認視窗。
+檢查：`node --test tests/registration.test.cjs`；在 `registration-api/` 執行 `node --test tests/api.test.mjs`。舊 Apps Script 測試僅供封存版本參考。

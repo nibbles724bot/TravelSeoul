@@ -1,0 +1,1 @@
+function doPost(event) { const result={ok:false,error:'invalid_moved',message:'報名系統已更新，請重新開啟 https://nibbles724bot.github.io/TravelSeoul/registration.html?v=d1'}; try{const input=JSON.parse(event.postData.contents);if(validId_(input.id))cacheRejection_(input.id.toLowerCase(),result);}catch(ignored){} return output_(result); }

@@ -1,3 +1,5 @@
+> 已於 2026-12-03 遷移至 Cloudflare D1。本目錄是封存程式，以下為歷史設定；正式後端請參考 ../registration-api/README.md。舊部署以 read-only-guard.gs 取代 doPost（原 doPost 改名 legacyDoPostDisabled_），只保留讀取備份。
+
 # Google 試算表報名後端設定
 
 目前正式報名頁已接上共用後端，可直接分享 `registration.html` 網址。以下步驟供重新部署或建立另一份名單使用。
