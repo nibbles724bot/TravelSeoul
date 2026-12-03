@@ -467,12 +467,6 @@ const days = [
         "Sinsa Station"
       ],
       [
-        "13:30",
-        "休息、觀察療程後狀況",
-        "保留一小時休息；不適時聯繫診所，下午活動可略過。",
-        ""
-      ],
-      [
         "14:30",
         "Alo 島山旗艦店",
         "Alo Dosan Flagship Store 為主要購物目標。地址：서울 강남구 도산대로45길 11。試穿與步行量依療程醫囑調整。 從午餐區前往島山可搭短程計程車，不必全程走路。",
@@ -507,10 +501,6 @@ const days = [
         127.02
       ],
       [
-        null,
-        null
-      ],
-      [
         37.522,
         127.034
       ],
@@ -530,7 +520,6 @@ const days = [
     "transport": [
       "明洞到江南約 45–60 分鐘｜診所及地鐵出口待預約確認",
       "診所附近步行約 5–15 分鐘｜新沙站 3 號線／新盆唐線，依診所調整",
-      "原地休息，交通無需另排",
       "新沙轉往島山約 15–30 分鐘｜狎鷗亭羅德奧站 水仁盆唐線，出口以 NAVER 為準",
       "步行約 5–15 分鐘｜狎鷗亭羅德奧站周邊",
       "計程車／公共交通約 25–40 分鐘｜三成站 2 號線，出口以 NAVER 為準",
@@ -547,12 +536,6 @@ const days = [
         "src": "assets/photos/gangnam.jpg",
         "alt": "江南街區實景，非指定店家",
         "caption": "江南街區實景，非指定店家",
-        "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg"
-      },
-      {
-        "src": "assets/photos/gangnam.jpg",
-        "alt": "江南街區實景，非診所內部",
-        "caption": "江南街區實景，非診所內部",
         "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg"
       },
       {
