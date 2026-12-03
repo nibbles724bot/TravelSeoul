@@ -31,7 +31,7 @@
 - 刪除回覆：每筆回覆皆提供刪除按鈕，任何訪客均可刪除，無需登入或裝置憑證。操作前會顯示確認提示。
 - 不要修改標題列。欄位依序為 `id、name、people、date、createdAt、nameJson、memo、memoJson、deleteHash、participation`；第六、八、九欄隱藏。JSON 備份保留原始文字，避免公式注入與格式損失；請透過表單新增，勿直接修改資料列。
 - 姓名最多 40 字，備註選填、最多 200 字。參加狀態 `joining` 的人數為 1–99 整數，希望出發日期選填，可留空；有填寫時須為 1900–2100 年的有效日期；`not_joining` 代表不參加，人數須為 0、日期留空，仍可公開註記原因；上限 5,000 筆。不限制希望日期必須落在某段期間。姓名與備註會公開，請勿填寫敏感資訊。
-- POST 使用 `text/plain`、`no-cors`，瀏覽器透過 GET status 確認後才顯示成功。新增 POST 可省略 `action` 或指定 `register`，欄位為 `{id,name,people,date?,memo?,participation?,deleteToken?,website:''}`；新的前端應提供 32 隨機位元組轉成的 64 位十六進位 `deleteToken`。省略憑證的舊版仍能報名，但不能自行取消。`participation` 省略時為 `joining`，舊資料此欄空白也視為參加；參加者省略 `date` 會存成空字串，不參加仍須明確送出空日期；不參加送出 `participation:'not_joining',people:0,date:''`。
+- POST 使用 `text/plain`、CORS，優先讀取實際寫入回覆；無法讀取時以 GET status 確認，確認成功後才顯示成功。新增 POST 可省略 `action` 或指定 `register`，欄位為 `{id,name,people,date?,memo?,participation?,deleteToken?,website:''}`；新的前端應提供 32 隨機位元組轉成的 64 位十六進位 `deleteToken`。省略憑證的舊版仍能報名，但不能自行取消。`participation` 省略時為 `joining`，舊資料此欄空白也視為參加；參加者省略 `date` 會存成空字串，不參加仍須明確送出空日期；不參加送出 `participation:'not_joining',people:0,date:''`。
 - 取消 POST 為 `{action:'delete',id,deleteToken,requestId}`，`id` 與獨立的 `requestId` 都須為 UUID。確認使用 `?action=status&id=報名ID&requestId=本次操作ID`；刪除不要求憑證。成功為 `{ok:true,found:false,deleted:true}`，驗證拒絕為 `{ok:true,rejected:true,message,...}`。操作回條綁定報名 ID，不能用來查別筆報名。一般新增確認僅需 `?action=status&id=報名ID`。
 - 新增與取消先寫入並 `flush()`，再更新快取回條。一般成功回條保存 30 秒、取消操作回條與確定的驗證拒絕保存 10 分鐘；快取失效時會讀試算表。忙碌或服務故障等暫時錯誤不會記為驗證拒絕。
 - 名單快取 10 秒，網站新增／取消會立即清除；主辦人直接修改試算表，最多等 10 秒重新整理即可反映。大型名單超出快取大小時直接讀試算表，仍可正常使用。

@@ -56,6 +56,6 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 每筆回覆都提供「刪除回覆」按鈕，所有訪客都可刪除任何一筆回覆，不需登入或刪除憑證；操作前會顯示確認提示。
 
-送出與確認部分並行，後端快取已完成的寫入回條，成功後先更新畫面、再於背景更新完整名單，減少等待。Apps Script 首次喚醒與網路仍可能需要數秒；只有收到實際寫入確認才顯示成功。
+送出優先直接讀取 POST 寫入結果，讀取受限時才使用 status 確認；送出與確認部分並行，後端快取已完成的寫入回條，成功後先更新畫面、再於背景更新完整名單，減少等待。Apps Script 首次喚醒與網路仍可能需要數秒；只有收到實際寫入確認才顯示成功。
 
 後端程式與重新部署方式見 [Code.gs](registration-backend/Code.gs) 與 [SETUP.md](registration-backend/SETUP.md)。本機檢查：`node --test registration-backend/test.cjs tests/registration.test.cjs`。

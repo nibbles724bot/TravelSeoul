@@ -256,3 +256,16 @@ test('private legacy link restores ownership without exposing or replacing an ex
   p.run('restoreManagementLink()');
   assert.equal(p.run(`ownToken('${ID}')`), TOKEN, 'existing ownership must not be overwritten');
 });
+
+test('readable POST confirmation completes without waiting for status or list responses', async () => {
+  const p = page();
+  p.ctx._row = row();
+  let writes = 0;
+  p.ctx.fetch = async (_url, options) => { writes++; assert.equal(options.mode, 'cors'); return {json: async () => ({ok:true, registration:p.ctx._row})}; };
+  p.rpc(() => new Promise(() => {}));
+  p.run(`pendingId = '${ID}'; pendingPayload = {..._row}; pendingAction = 'register';`);
+  await p.run('sendPending()');
+  assert.equal(writes, 1);
+  assert.match(p.get('submit-message').textContent, /成功/);
+  assert.equal(p.get('submit-button').disabled, false);
+});
