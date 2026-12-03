@@ -153,12 +153,12 @@ for (const mutation of ['register', 'delete']) {
   });
 }
 
-test('only locally owned replies have deletion controls, with memo rendered as literal text', () => {
+test('all replies have deletion controls, with memo rendered as literal text', () => {
   const p = page(); const memo = '<img src=x onerror="steal()">';
   p.ctx._rows = [row({memo}), row({id: OTHER_ID, name: '另一位旅伴'})];
   p.run(`saveOwnership('${ID}', '${TOKEN}'); renderRows(_rows);`);
   const buttons = p.all.filter(el => el.className === 'delete-button');
-  assert.equal(buttons.length, 1);
+  assert.equal(buttons.length, 2);
   assert.match(buttons[0].getAttribute('aria-label'), /測試旅伴/);
   const content = p.get('registrations').textContent;
   assert.ok(content.includes(memo));

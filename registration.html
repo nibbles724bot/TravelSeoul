@@ -193,11 +193,11 @@ function renderRows(rows) {
     const people = document.createElement('div'); people.className = 'people'; people.textContent = row.participation === 'not_joining' ? '不參加' : row.people + ' 人';
     const date = document.createElement('div'); date.className = 'date'; date.textContent = row.participation === 'not_joining' ? '—' : row.date ? formatDate(row.date) : '日期未定';
     item.append(name, people, date);
-    if (ownToken(row.id)) {
+    {
       const tools = document.createElement('div'); tools.className = 'person-tools';
       const button = document.createElement('button'); button.type = 'button';
-      button.className = 'delete-button'; button.textContent = '刪除我的回覆';
-      button.setAttribute('aria-label', '刪除我的回覆：' + row.name);
+      button.className = 'delete-button'; button.textContent = '刪除回覆';
+      button.setAttribute('aria-label', '刪除回覆：' + row.name);
       button.addEventListener('click', () => deleteRegistration(row));
       tools.append(button); item.append(tools);
     }
@@ -292,8 +292,8 @@ function restorePending() {
         if (cached && cached.endpoint === apiUrl && cached.payload.id === pendingId &&
             (cached.payload.action || 'register') === pendingAction) pendingPayload = cached.payload;
       } catch {}
-      if (!pendingPayload && pendingAction === 'delete' && ownToken(pendingId)) {
-        pendingPayload = {action: 'delete', id: pendingId, deleteToken: ownToken(pendingId), requestId: pendingRequestId};
+      if (!pendingPayload && pendingAction === 'delete') {
+        pendingPayload = {action: 'delete', id: pendingId, requestId: pendingRequestId};
       }
       if (pendingPayload && pendingAction === 'register') {
         ['name', 'people', 'date', 'memo'].forEach(key => $(key).value = pendingPayload[key] ?? '');
@@ -358,10 +358,9 @@ async function sendPending() {
 }
 async function deleteRegistration(row) {
   if (!connected || submitting || confirmationBusy || pendingId) return;
-  const token = ownToken(row.id);
-  if (!token || !window.confirm('確定刪除「' + row.name + '」的回覆嗎？')) return;
+  if (!window.confirm('確定刪除「' + row.name + '」的回覆嗎？')) return;
   pendingId = row.id; pendingAction = 'delete'; pendingRequestId = crypto.randomUUID();
-  pendingPayload = {action: 'delete', id: row.id, deleteToken: token, requestId: pendingRequestId};
+  pendingPayload = {action: 'delete', id: row.id, requestId: pendingRequestId};
   savePending(); await sendPending();
 }
 $('registration-form').addEventListener('submit', async event => {

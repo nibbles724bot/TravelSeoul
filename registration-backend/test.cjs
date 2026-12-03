@@ -301,7 +301,6 @@ test('migrates only the legacy six-column header without altering registrations 
   assert.equal(app.state.maxColumns, 10);
   assert.equal(app.json({action: 'list'}).registrations[0].memo, '');
   assert.equal(app.post(payload({deleteToken: TOKEN})).error, 'id_conflict', 'legacy row cannot be claimed');
-  assert.equal(app.post({action: 'delete', id: ID, requestId: REQUEST, deleteToken: TOKEN}).error, 'delete_forbidden');
   assert.equal(app.state.rows.length, 2);
   assert.equal(app.post(payload()).duplicate, true, 'old client retry remains idempotent');
   app.ctx.setup();
@@ -333,21 +332,14 @@ test('stores exact formula-safe memo and hash, validates memo/token, and never p
   }
 });
 
-test('deletes only the owned physical row, confirms after flush, and retries deletion idempotently', () => {
+test('any visitor can delete the selected physical row without a token, confirms after flush, and retries deletion idempotently', () => {
   const app = backend();
   const otherId = '12345678-1234-4123-8123-123456789abd';
   app.state.rows.push(['corrupt row']); // Row indexes must not be taken from the filtered list.
   assert.equal(app.post(payload({deleteToken: TOKEN, memo: '同行'})).ok, true);
   assert.equal(app.post(payload({id: otherId, deleteToken: 'cd'.repeat(32)})).ok, true);
   assert.equal(app.json({action: 'list'}).total, 2);
-  const wrong = {action: 'delete', id: ID, requestId: REQUEST, deleteToken: 'ef'.repeat(32)};
-  assert.equal(app.post(wrong).error, 'delete_forbidden');
-  const rejected = app.json({action: 'status', id: ID, requestId: REQUEST});
-  assert.equal(rejected.rejected, true);
-  assert.equal(rejected.error, 'delete_forbidden');
-  assert.equal(app.json({action: 'status', id: ID}).found, true, 'wrong token cannot poison normal status');
-  assert.equal(app.json({action: 'status', id: otherId, requestId: REQUEST}).rejected, undefined, 'receipt is bound to target');
-  const deletion = {...wrong, deleteToken: TOKEN};
+  const deletion = {action: 'delete', id: ID, requestId: REQUEST};
   const flushes = app.state.flushes;
   assert.equal(app.post(deletion).deleted, true);
   assert.equal(app.state.flushes, flushes + 1);

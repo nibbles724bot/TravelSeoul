@@ -121,7 +121,7 @@ function doPost(event) {
       if (!submittedId || !requestId) throw registrationError_('invalid_id', '報名識別碼格式不正確。');
     }
     const registration = action === 'register' ? validateRegistration(input) : null;
-    const deleteHash = deletionHash_(input.deleteToken, action === 'delete');
+    const deleteHash = action === 'register' ? deletionHash_(input.deleteToken, false) : '';
     if (action === 'register') clearRejection_(registration.id);
     lock = LockService.getScriptLock();
     acquired = lock.tryLock(REGISTRATION_CONFIG.lockMilliseconds);
@@ -130,9 +130,6 @@ function doPost(event) {
     const records = readRecords_(sheet);
     const previous = records.find(function (record) { return record.registration.id === submittedId; });
     if (action === 'delete') {
-      if (previous && (!previous.deleteHash || !sameHash_(previous.deleteHash, deleteHash))) {
-        throw registrationError_('delete_forbidden', '無法取消這筆報名，請使用原報名裝置或聯絡主辦人。');
-      }
       if (previous) {
         sheet.deleteRow(previous.rowNumber);
         SpreadsheetApp.flush();
