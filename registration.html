@@ -159,6 +159,8 @@ function parseRows(data) {
       memo: typeof row.memo === 'string' ? Array.from(row.memo).slice(0, 200).join('') : ''}));
 }
 function renderRows(rows) {
+  const handoffOrder = row => row.participation === 'not_joining' ? 2 : row.passportSubmitted === true ? 1 : 0;
+  rows = [...rows].sort((a, b) => handoffOrder(a) - handoffOrder(b));
   lastRows = rows;
   const target = $('registrations');
   target.replaceChildren();
