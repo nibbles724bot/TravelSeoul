@@ -21,11 +21,59 @@ export function validate(input){
 }
 function equal(a,b){return['id','name','people','date','memo','participation'].every(key=>a[key]===b[key]);}
 function insert(db,row){return db.prepare('INSERT OR IGNORE INTO registrations(id,name,people,date,memo,participation,created_at) VALUES(?,?,?,?,?,?,?)').bind(row.id,row.name,row.people,row.date,row.memo,row.participation,row.createdAt);}
+function textField(value,label,max){
+ if(typeof value!=='string'||!value.trim()||Array.from(value.trim()).length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))fail(label+'請填寫 1–'+max+' 個字。','invalid_field');
+ return value.trim();
+}
+const WISH_COLUMNS='id,author,title,day,body,created_at AS createdAt';
+const COMMENT_COLUMNS='id,wish_id AS wishId,author,body,created_at AS createdAt';
+async function wishes(request,db){
+ if(request.method==='GET'){
+  const [w,c]=await Promise.all([db.prepare('SELECT '+WISH_COLUMNS+' FROM trip_wishes ORDER BY created_at DESC,id').all(),db.prepare('SELECT '+COMMENT_COLUMNS+' FROM wish_comments ORDER BY created_at,id').all()]);
+  return reply({ok:true,wishes:w.results,comments:c.results});
+ }
+ if(request.method!=='POST')return reply({ok:false,error:'method_not_allowed'},405);
+ const raw=await request.text();if(raw.length>8192)fail('內容過長。','invalid_body');
+ let input;try{input=JSON.parse(raw);}catch{fail('資料格式不正確。','invalid_body');}
+ if(!input||typeof input!=='object'||!UUID.test(input.id||''))fail('識別碼格式不正確。','invalid_id');
+ const id=input.id.toLowerCase();
+ if(input.action==='delete_wish'){
+  await db.batch([db.prepare('DELETE FROM wish_comments WHERE wish_id=?').bind(id),db.prepare('DELETE FROM trip_wishes WHERE id=?').bind(id)]);
+  return reply({ok:true,deleted:true});
+ }
+ if(input.action==='delete_comment'){
+  await db.prepare('DELETE FROM wish_comments WHERE id=?').bind(id).run();return reply({ok:true,deleted:true});
+ }
+ if(input.website)fail('資料格式不正確。','invalid_body');
+ const author=textField(input.author,'暱稱',40),createdAt=new Date().toISOString();
+ if(input.action==='wish'){
+  const title=textField(input.title,'標題',80),body=textField(input.body,'願望內容',1000),day=input.day;
+  if(!Number.isInteger(day)||day<0||day>5)fail('請選擇希望安排的天數。','invalid_day');
+  await db.prepare('INSERT OR IGNORE INTO trip_wishes(id,author,title,day,body,created_at) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM trip_wishes)<200').bind(id,author,title,day,body,createdAt).run();
+  const saved=await db.prepare('SELECT '+WISH_COLUMNS+' FROM trip_wishes WHERE id=?').bind(id).first();
+  if(!saved)fail('許願池已滿，請先整理願望。','capacity_reached',409);
+  if(saved.author!==author||saved.title!==title||saved.body!==body||saved.day!==day)fail('識別碼已被使用。','id_conflict',409);
+  return reply({ok:true,wish:saved});
+ }
+ if(input.action==='comment'){
+  if(!UUID.test(input.wishId||''))fail('願望識別碼格式不正確。','invalid_id');
+  const wishId=input.wishId.toLowerCase(),body=textField(input.body,'留言',500);
+  if(!await db.prepare('SELECT id FROM trip_wishes WHERE id=?').bind(wishId).first())fail('願望已被刪除，請重新整理。','not_found',404);
+  await db.prepare('INSERT OR IGNORE INTO wish_comments(id,wish_id,author,body,created_at) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM trip_wishes WHERE id=?) AND (SELECT COUNT(*) FROM wish_comments)<2000').bind(id,wishId,author,body,createdAt,wishId).run();
+  const saved=await db.prepare('SELECT '+COMMENT_COLUMNS+' FROM wish_comments WHERE id=?').bind(id).first();
+  if(!saved)fail('暫時無法新增留言，請重新整理後重試。','capacity_reached',409);
+  if(saved.wishId!==wishId||saved.author!==author||saved.body!==body)fail('識別碼已被使用。','id_conflict',409);
+  return reply({ok:true,comment:saved});
+ }
+ fail('不支援的操作。','invalid_action');
+}
+
 export default {async fetch(request,env){
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  try{
  const url=new URL(request.url),db=env.DB;
  if(!db)return reply({ok:false,error:'unavailable',message:'服務尚未就緒。'},503);
+ if(url.pathname==='/api/wishes')return await wishes(request,db);
  if(url.pathname==='/api/import'){
   if(request.method!=='POST')return reply({ok:false,error:'method_not_allowed'},405);
   if(!env.MIGRATION_TOKEN||request.headers.get('Authorization')!=='Bearer '+env.MIGRATION_TOKEN)return reply({ok:false,error:'forbidden'},403);

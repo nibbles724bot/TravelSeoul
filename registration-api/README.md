@@ -13,3 +13,8 @@
 `npm ci` 後執行 `node --test tests/api.test.mjs`，以 Node SQLite 實際執行 SQL 測試。`npm run db:generate` 產生 schema-only migration；已套用的遷移勿修改。`bash scripts/build.sh`、`node scripts/validate-artifact.mjs` 建立與檢查 Worker。
 
 `worker/index.js` 為正式原始碼；`dist/` 不納入 Git。部署透過 Sites 的原始碼同步與版本發布流程，密鑰不放在 GitHub。匯入工具從不回顯的 stdin 接收密鑰與快照路徑。
+
+
+## 行程許願池
+
+`GET /api/wishes` 讀取願望與留言。`POST /api/wishes` 支援 wish、comment、delete_wish、delete_comment。任何訪客都能提出願望、回覆與刪除；刪除願望會一併移除其留言。願望可標註 Day 1–5 或都可以。相同識別碼重送相同內容不會重複新增。前端為 `wishlist.html`，每 60 秒更新一次，填寫時暫停自動更新以保留草稿。

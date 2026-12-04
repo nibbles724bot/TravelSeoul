@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import{readFileSync,readdirSync}from'node:fs';import worker from '../worker/index.js';
 const ID='12345678-1234-4123-8123-123456789abc',REQUEST='12345678-1234-4123-8123-123456789abd';
-function fixture(){const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')))sql.exec(readFileSync('drizzle/'+f,'utf8'));const db={prepare(query){return{bind(...args){return statement(args)},...statement([])};function statement(args){return{first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>sql.prepare(query).run(...args)}}},batch:async statements=>Promise.all(statements.map(s=>s.run()))};const env={DB:db,MIGRATION_TOKEN:'private-import-key'};return async(method='GET',body,action='list',headers={})=>{const url='https://api.example/'+(action==='import'?'api/import':'api/registrations?action='+action);const response=await worker.fetch(new Request(url,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return{status:response.status,headers:response.headers,data:method==='OPTIONS'?null:await response.json()}};}
+function fixture(){const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')))sql.exec(readFileSync('drizzle/'+f,'utf8'));const db={prepare(query){return{bind(...args){return statement(args)},...statement([])};function statement(args){return{first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>sql.prepare(query).run(...args)}}},batch:async statements=>Promise.all(statements.map(s=>s.run()))};const env={DB:db,MIGRATION_TOKEN:'private-import-key'};return async(method='GET',body,action='list',headers={})=>{const url='https://api.example/'+(action==='import'?'api/import':action==='wishes'?'api/wishes':'api/registrations?action='+action);const response=await worker.fetch(new Request(url,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return{status:response.status,headers:response.headers,data:method==='OPTIONS'?null:await response.json()}};}
 const row={id:ID,name:'旅伴 <花>',people:2,date:'',memo:'=測試\n原文',participation:'joining'};
 test('real SQL preserves data, handles idempotency and conflicts, and allows public deletion',async()=>{const call=fixture();assert.equal((await call('POST',row)).data.registration.memo,row.memo);assert.equal((await call('POST',row)).data.duplicate,true);assert.equal((await call('POST',{...row,name:'不同'})).status,409);assert.equal((await call()).data.total,1);assert.equal((await call('POST',{action:'delete',id:ID,requestId:REQUEST})).data.deleted,true);assert.equal((await call()).data.total,0);assert.equal((await call('POST',{action:'delete',id:ID,requestId:REQUEST})).data.deleted,true);});
 test('validates participation, optional dates, Unicode memo and protects SQL structure',async()=>{const call=fixture();assert.equal((await call('POST',{...row,date:'2027-02-30'})).status,400);assert.equal((await call('POST',{...row,memo:'😀'.repeat(201)})).status,400);assert.equal((await call()).data.total,0);assert.equal((await call('POST',{...row,name:"';DROP TABLE registrations;--",participation:'not_joining',people:0})).data.ok,true);assert.equal((await call()).data.total,1);});
@@ -27,4 +27,29 @@ test('updates reject stale edits, invalid changes and deleted records without re
  assert.equal((await call('POST',{...edit,expected:null})).status,400);
  await call('POST',{action:'delete',id:ID,requestId:REQUEST});
  assert.equal((await call('POST',edit)).data.error,'not_found');assert.equal((await call()).data.total,0);
+});
+
+test('wishes and replies persist, retries do not duplicate, and deleting a wish removes its discussion',async()=>{
+ const call=fixture(),wish={action:'wish',id:ID,author:'旅伴',title:'想看展覽',day:2,body:'美術館與咖啡'};
+ const saved=await call('POST',wish,'wishes');assert.equal(saved.data.wish.day,2);
+ assert.equal((await call('POST',wish,'wishes')).data.wish.id,ID);
+ const comment={action:'comment',id:REQUEST,wishId:ID,author:'另一位',body:'我也想去！'};
+ assert.equal((await call('POST',comment,'wishes')).data.comment.body,comment.body);
+ await call('POST',comment,'wishes');
+ const listed=(await call('GET',undefined,'wishes')).data;assert.equal(listed.wishes.length,1);assert.equal(listed.comments.length,1);
+ assert.equal((await call('POST',{action:'delete_wish',id:ID},'wishes')).data.deleted,true);
+ const empty=(await call('GET',undefined,'wishes')).data;assert.equal(empty.wishes.length,0);assert.equal(empty.comments.length,0);
+ assert.equal((await call('POST',{...comment,id:ID},'wishes')).status,404);
+});
+test('wish validation rejects invalid days, long Unicode, ID collisions and orphan replies; comments delete independently',async()=>{
+ const call=fixture(),wish={action:'wish',id:ID,author:'旅伴',title:'<script>alert(1)</script>',day:0,body:'<img src=x>'};
+ assert.equal((await call('POST',{...wish,day:6},'wishes')).status,400);
+ assert.equal((await call('POST',{...wish,body:'🌸'.repeat(1001)},'wishes')).status,400);
+ assert.equal((await call('POST',wish,'wishes')).data.wish.title,wish.title);
+ assert.equal((await call('POST',{...wish,title:'不同內容'},'wishes')).status,409);
+ const comment={action:'comment',id:REQUEST,wishId:ID,author:'朋友',body:'一起去'};
+ await call('POST',comment,'wishes');assert.equal((await call('POST',{...comment,body:'不同'},'wishes')).status,409);
+ await call('POST',{action:'delete_comment',id:REQUEST},'wishes');
+ const listed=(await call('GET',undefined,'wishes')).data;assert.equal(listed.wishes.length,1);assert.equal(listed.comments.length,0);
+ assert.equal((await call('GET',undefined,'delete_wish')).status,400);
 });
