@@ -908,6 +908,18 @@ list.addEventListener('change',progress);progress();
 const budgetFields=['airfare','hotel','food-budget','transit'];
 function budget(){const values=budgetFields.map(id=>{const n=Number(document.getElementById(id).value);return Number.isFinite(n)?Math.max(0,n):0});const total=values.reduce((a,b)=>a+b,0);const fmt=n=>'NT$ '+Math.round(n).toLocaleString('en-US');document.getElementById('total-twd').value=fmt(total);document.querySelectorAll('.budget-segment').forEach((el,i)=>el.style.width=(total?values[i]/total*100:0)+'%');document.getElementById('budget-bar').setAttribute('aria-label','預算比例：'+budgetFields.map((id,i)=>document.getElementById(id).closest('label').innerText.trim()+' '+fmt(values[i])).join('、'));}
 document.querySelectorAll('.budget input').forEach(i=>i.addEventListener('input',budget));budget();
+const flightButtons=[...document.querySelectorAll('.flight-select')];
+function clearFlightChoice(){flightButtons.forEach(button=>{button.setAttribute('aria-pressed','false');button.textContent='套用票價';});}
+flightButtons.forEach(button=>button.addEventListener('click',()=>{
+ clearFlightChoice();
+ document.getElementById('airfare').value=button.dataset.fare;budget();
+ button.setAttribute('aria-pressed','true');button.textContent='已套用';
+ document.getElementById('flight-status').textContent='已套用方案 '+button.dataset.flight+'：每人來回 NT$'+Number(button.dataset.fare).toLocaleString('en-US')+'；下方預算合計已更新。';
+}));
+document.getElementById('airfare').addEventListener('input',()=>{
+ clearFlightChoice();document.getElementById('flight-status').textContent='機票預算已手動調整，兩組航班票價仍可重新套用。';
+});
+
 let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packingOpenBeforePrint=[...list.querySelectorAll('details')].map(d=>d.open);list.querySelectorAll('details').forEach(d=>d.open=true);panel.innerHTML=days.map((d,i)=>dayHTML(d,i)).join('')});window.addEventListener('afterprint',()=>{list.querySelectorAll('details').forEach((d,i)=>d.open=packingOpenBeforePrint[i]);selectDay(active);});
 
 const departureDate='2027-04-02';
