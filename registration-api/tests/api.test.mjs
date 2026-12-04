@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import{readFileSync,readdirSync}from'node:fs';import worker from '../worker/index.js';
 const ID='12345678-1234-4123-8123-123456789abc',REQUEST='12345678-1234-4123-8123-123456789abd';
 function fixture(){const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')))sql.exec(readFileSync('drizzle/'+f,'utf8'));const db={prepare(query){return{bind(...args){return statement(args)},...statement([])};function statement(args){return{first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>sql.prepare(query).run(...args)}}},batch:async statements=>Promise.all(statements.map(s=>s.run()))};const env={DB:db,MIGRATION_TOKEN:'private-import-key'};return async(method='GET',body,action='list',headers={})=>{const url='https://api.example/'+(action==='import'?'api/import':action==='wishes'?'api/wishes':'api/registrations?action='+action);const response=await worker.fetch(new Request(url,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return{status:response.status,headers:response.headers,data:method==='OPTIONS'?null:await response.json()}};}
-const row={id:ID,name:'旅伴 <花>',people:2,date:'',memo:'=測試\n原文',participation:'joining'};
+const row={id:ID,name:'旅伴 <花>',people:2,date:'',memo:'=測試\n原文',participation:'joining',passportSubmitted:false};
 test('real SQL preserves data, handles idempotency and conflicts, and allows public deletion',async()=>{const call=fixture();assert.equal((await call('POST',row)).data.registration.memo,row.memo);assert.equal((await call('POST',row)).data.duplicate,true);assert.equal((await call('POST',{...row,name:'不同'})).status,409);assert.equal((await call()).data.total,1);assert.equal((await call('POST',{action:'delete',id:ID,requestId:REQUEST})).data.deleted,true);assert.equal((await call()).data.total,0);assert.equal((await call('POST',{action:'delete',id:ID,requestId:REQUEST})).data.deleted,true);});
 test('validates participation, optional dates, Unicode memo and protects SQL structure',async()=>{const call=fixture();assert.equal((await call('POST',{...row,date:'2027-02-30'})).status,400);assert.equal((await call('POST',{...row,memo:'😀'.repeat(201)})).status,400);assert.equal((await call()).data.total,0);assert.equal((await call('POST',{...row,name:"';DROP TABLE registrations;--",participation:'not_joining',people:0})).data.ok,true);assert.equal((await call()).data.total,1);});
 test('private import preserves IDs and timestamps and rejects unauthorized imports',async()=>{const call=fixture(),rows=[{...row,createdAt:'2026-12-03T01:02:03.000Z'}];assert.equal((await call('POST',{registrations:rows},'import')).status,403);assert.equal((await call('POST',{registrations:rows},'import',{Authorization:'Bearer private-import-key'})).data.imported,1);assert.equal((await call('POST',{registrations:rows},'import',{Authorization:'Bearer private-import-key'})).data.imported,1);assert.deepEqual((await call()).data.registrations,rows);});
@@ -52,4 +52,18 @@ test('wish validation rejects invalid days, long Unicode, ID collisions and orph
  await call('POST',{action:'delete_comment',id:REQUEST},'wishes');
  const listed=(await call('GET',undefined,'wishes')).data;assert.equal(listed.wishes.length,1);assert.equal(listed.comments.length,0);
  assert.equal((await call('GET',undefined,'delete_wish')).status,400);
+});
+
+test('passport handoff defaults to pending, can be marked and cleared, and remains independent from trip totals',async()=>{
+ const call=fixture();const legacy={...row};delete legacy.passportSubmitted;
+ const original=(await call('POST',legacy)).data.registration;assert.equal(original.passportSubmitted,false);
+ const changed=(await call('POST',{...row,action:'update',expected:original,passportSubmitted:true})).data.registration;
+ assert.equal(changed.passportSubmitted,true);assert.equal(changed.people,row.people);assert.equal(changed.createdAt,original.createdAt);
+ assert.equal((await call()).data.registrations[0].passportSubmitted,true);
+ assert.equal((await call('POST',{...row,action:'update',expected:original,name:'舊畫面'})).data.error,'edit_conflict');
+ const cleared=(await call('POST',{...row,action:'update',expected:changed,passportSubmitted:false})).data.registration;
+ assert.equal(cleared.passportSubmitted,false);
+ assert.equal((await call('POST',{...row,id:REQUEST,passportSubmitted:'yes'})).status,400);
+ const no=(await call('POST',{...row,id:REQUEST,people:0,participation:'not_joining',passportSubmitted:true})).data.registration;
+ assert.equal(no.passportSubmitted,false);
 });

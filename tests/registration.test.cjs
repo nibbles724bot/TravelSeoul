@@ -16,7 +16,7 @@ const OTHER_ID = '12345678-1234-4123-8123-123456789abd';
 const REQUEST_ID = '12345678-1234-4123-8123-123456789abe';
 const TOKEN = 'ab'.repeat(32);
 const row = (changes = {}) => ({id: ID, name: '測試旅伴', people: 2,
-  date: '2027-04-02', memo: '一起看櫻花', participation: 'joining', ...changes});
+  date: '2027-04-02', memo: '一起看櫻花', participation: 'joining', passportSubmitted:false, ...changes});
 const deferred = () => {
   let resolve, reject;
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
@@ -51,7 +51,7 @@ function page() {
     remove() { this.removed = true; }
     reset() {
       for (const id of ['name', 'memo']) elements.get(id).value = '';
-      elements.get('people').value = '1'; elements.get('date').value = '';
+      elements.get('people').value = '1'; elements.get('date').value = ''; elements.get('passport-submitted').checked=false;
       if (elements.has('participation')) elements.get('participation').value = 'joining';
       if (elements.has('joining')) elements.get('joining').checked = true;
       if (elements.has('not-joining')) elements.get('not-joining').checked = false;
@@ -62,7 +62,7 @@ function page() {
     return elements.get(id);
   };
   for (const match of html.matchAll(/\bid="([^"]+)"/g)) get(match[1]);
-  get('people').value = '1'; get('date').value = '';
+  get('people').value = '1'; get('date').value = '';get('passport-submitted').checked=false;
   get('participation').value = 'joining';
   get('joining').checked = true; get('not-joining').checked = false;
   const storage = () => {
@@ -329,4 +329,23 @@ test('conflicting edits show an error and retain entered values for review',asyn
  await p.get('registration-form').listeners.submit({preventDefault(){}});
  assert.equal(p.run('pendingId'),'');assert.equal(p.get('name').value,'保留這個名字');
  assert.equal(p.get('submit-message').dataset.kind,'error');assert.equal(p.get('submit-button').disabled,false);
+});
+
+test('passport handoff is editable, visible on joining replies, and hidden for nonparticipants',()=>{
+ const p=page();p.get('name').value='旅伴';p.get('passport-submitted').checked=true;
+ assert.equal(p.run('validateForm()').passportSubmitted,true);
+ p.ctx._rows=[row({passportSubmitted:true}),row({id:OTHER_ID,passportSubmitted:false}),row({id:REQUEST_ID,name:'不參加旅伴',participation:'not_joining',people:0,date:'',passportSubmitted:true})];
+ p.run('renderRows(parseRows({registrations:_rows}))');
+ assert.equal(p.all.filter(el=>el.className.startsWith('passport-status')).length,2);
+ assert.match(p.get('registrations').textContent,/已交給大姐/);assert.match(p.get('registrations').textContent,/待交給大姐/);
+ p.run('startEditing(lastRows[0])');assert.equal(p.get('passport-submitted').checked,true);
+ p.get('not-joining').checked=true;p.get('joining').checked=false;p.run('updateControls()');
+ assert.equal(p.get('passport-field').hidden,true);assert.equal(p.get('passport-submitted').disabled,true);
+ assert.equal(p.run('validateForm()').passportSubmitted,false);
+});
+test('passport checkbox is restored from pending updates and reset when editing is cancelled',()=>{
+ const p=page();p.ctx._row=row();p.ctx._update={...row(),passportSubmitted:true,action:'update',expected:row()};
+ p.run('pendingId=_row.id;pendingAction="update";pendingPayload=_update;savePending();pendingPayload=null;restorePending()');
+ assert.equal(p.get('passport-submitted').checked,true);
+ p.run('clearPending();resetEditing()');assert.equal(p.get('passport-submitted').checked,false);
 });

@@ -1,7 +1,8 @@
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const COLUMNS='id,name,people,date,memo,participation,created_at AS createdAt';
+const COLUMNS='id,name,people,date,memo,participation,passport_submitted AS passportSubmitted,created_at AS createdAt';
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Max-Age':'86400','Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8'};
-function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:cors});}
+function publicRow(row){return {...row,passportSubmitted:row.passportSubmitted===1||row.passportSubmitted===true};}
+function reply(data,status=200){if(data.registration)data.registration=publicRow(data.registration);if(data.registrations)data.registrations=data.registrations.map(publicRow);return new Response(JSON.stringify(data),{status,headers:cors});}
 function fail(message,code='invalid_request',status=400){const error=new Error(message);error.code=code;error.status=status;throw error;}
 function validDate(date){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;const[y,m,d]=date.split('-').map(Number),v=new Date(Date.UTC(y,m-1,d));return y>=1900&&y<=2100&&v.getUTCFullYear()===y&&v.getUTCMonth()===m-1&&v.getUTCDate()===d;}
 export function validate(input){
@@ -11,16 +12,18 @@ export function validate(input){
  const memo=input.memo===undefined?'':typeof input.memo==='string'?input.memo.trim():null;
  const participation=input.participation===undefined?'joining':input.participation;
  const date=input.date===undefined?'':input.date;
+ if(input.passportSubmitted!==undefined&&typeof input.passportSubmitted!=='boolean')fail('交件狀態格式不正確。','invalid_passport_status');
+ const passportSubmitted=participation==='joining'&&input.passportSubmitted===true;
  const people=typeof input.people==='number'?input.people:typeof input.people==='string'&&/^\d{1,2}$/.test(input.people)?Number(input.people):NaN;
  if(!name||Array.from(name).length>40||/[\u0000-\u001f\u007f]/.test(name))fail('姓名請填寫 1–40 個字。','invalid_name');
  if(memo===null||Array.from(memo).length>200||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(memo))fail('Memo 請在 200 個字元以內。','invalid_memo');
  if(participation!=='joining'&&participation!=='not_joining')fail('參加狀態不正確。','invalid_participation');
  if(!Number.isInteger(people)||(participation==='joining'?(people<1||people>99):people!==0))fail('人數格式不正確。','invalid_people');
  if(typeof date!=='string'||(participation==='not_joining'?date!=='':date!==''&&!validDate(date)))fail('希望日期格式不正確。','invalid_date');
- return{id:input.id.toLowerCase(),name,people,date,memo,participation};
+ return{id:input.id.toLowerCase(),name,people,date,memo,participation,passportSubmitted};
 }
-function equal(a,b){return['id','name','people','date','memo','participation'].every(key=>a[key]===b[key]);}
-function insert(db,row){return db.prepare('INSERT OR IGNORE INTO registrations(id,name,people,date,memo,participation,created_at) VALUES(?,?,?,?,?,?,?)').bind(row.id,row.name,row.people,row.date,row.memo,row.participation,row.createdAt);}
+function equal(a,b){return['id','name','people','date','memo','participation'].every(key=>a[key]===b[key])&&Boolean(a.passportSubmitted)===Boolean(b.passportSubmitted);}
+function insert(db,row){return db.prepare('INSERT OR IGNORE INTO registrations(id,name,people,date,memo,participation,passport_submitted,created_at) VALUES(?,?,?,?,?,?,?,?)').bind(row.id,row.name,row.people,row.date,row.memo,row.participation,Number(row.passportSubmitted),row.createdAt);}
 function textField(value,label,max){
  if(typeof value!=='string'||!value.trim()||Array.from(value.trim()).length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))fail(label+'請填寫 1–'+max+' 個字。','invalid_field');
  return value.trim();
@@ -106,7 +109,7 @@ export default {async fetch(request,env){
   if(!existing)fail('這筆回覆已被刪除，請重新整理名單。','not_found',404);
   if(equal(existing,row))return reply({ok:true,registration:existing});
   if(!equal(existing,expected))fail('這筆回覆剛被修改，請重新整理後再編輯。','edit_conflict',409);
-  await db.prepare('UPDATE registrations SET name=?,people=?,date=?,memo=?,participation=? WHERE id=? AND name=? AND people=? AND date=? AND memo=? AND participation=?').bind(row.name,row.people,row.date,row.memo,row.participation,row.id,expected.name,expected.people,expected.date,expected.memo,expected.participation).run();
+  await db.prepare('UPDATE registrations SET name=?,people=?,date=?,memo=?,participation=?,passport_submitted=? WHERE id=? AND name=? AND people=? AND date=? AND memo=? AND participation=? AND passport_submitted=?').bind(row.name,row.people,row.date,row.memo,row.participation,Number(row.passportSubmitted),row.id,expected.name,expected.people,expected.date,expected.memo,expected.participation,Number(expected.passportSubmitted)).run();
   const saved=await find();
   if(!saved)fail('這筆回覆已被刪除，請重新整理名單。','not_found',404);
   if(!equal(saved,row))fail('這筆回覆剛被修改，請重新整理後再編輯。','edit_conflict',409);
@@ -116,7 +119,7 @@ export default {async fetch(request,env){
  const row=validate(input),find=()=>db.prepare('SELECT '+COLUMNS+' FROM registrations WHERE id=?').bind(row.id).first();
  const existing=await find();if(existing){if(!equal(existing,row))fail('識別碼已被使用。','id_conflict',409);return reply({ok:true,duplicate:true,registration:existing});}
  row.createdAt=new Date().toISOString();
- await db.prepare('INSERT OR IGNORE INTO registrations(id,name,people,date,memo,participation,created_at) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM registrations)<5000').bind(row.id,row.name,row.people,row.date,row.memo,row.participation,row.createdAt).run();
+ await db.prepare('INSERT OR IGNORE INTO registrations(id,name,people,date,memo,participation,passport_submitted,created_at) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM registrations)<5000').bind(row.id,row.name,row.people,row.date,row.memo,row.participation,Number(row.passportSubmitted),row.createdAt).run();
  const saved=await find();if(!saved)fail('名單已達容量。','capacity_reached',409);if(!equal(saved,row))fail('識別碼已被使用。','id_conflict',409);
  return reply({ok:true,registration:saved});
  }catch(error){return reply({ok:false,error:error.code||'service_unavailable',message:error.code?error.message:'暫時無法處理，請稍後重試。'},error.status||503);}

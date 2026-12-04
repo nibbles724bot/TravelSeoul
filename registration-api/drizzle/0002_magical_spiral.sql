@@ -1,0 +1,1 @@
+ALTER TABLE `registrations` ADD `passport_submitted` integer DEFAULT 0 NOT NULL;

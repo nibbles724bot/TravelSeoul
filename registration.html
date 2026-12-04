@@ -13,7 +13,7 @@
 .participation{border:0;padding:0;margin:0 0 23px}.participation legend{font-size:15px;font-weight:600;margin-bottom:8px}.choice-group{display:flex;gap:12px}.choice-group label{display:flex;align-items:center;gap:7px;border:1px solid #e2ced7;border-radius:8px;padding:9px 17px;cursor:pointer;background:white;font-size:14px}.choice-group label:has(input:checked){background:#f9e8ee;border-color:#ad637e}.choice-group input{accent-color:#a64767;width:16px;height:16px;margin:0}.field input:disabled{background:#f7f3f4;color:#aaa}
 #delete-dialog{width:min(420px,calc(100% - 40px));padding:32px;border:1px solid #dfc7d2;border-radius:20px;background:#fffaf8;color:var(--ink);box-shadow:6px 6px 0 #f0dce5}#delete-dialog::backdrop{background:rgba(65,45,54,.28);backdrop-filter:blur(4px)}#delete-dialog h2{font-size:24px;line-height:1.4;margin:8px 0 12px;letter-spacing:-.5px}.dialog-copy{font-size:14px;color:var(--muted);margin:0 0 28px;overflow-wrap:anywhere}.dialog-bunny{display:grid;place-items:center;width:43px;height:43px;border:1px solid #d5adbd;border-radius:50%;color:#a64767;background:#f9e8ee;font-size:27px;margin-bottom:20px}.dialog-actions{display:flex;gap:12px}.dialog-actions button{flex:1;padding:11px 12px}.dialog-actions .primary{box-shadow:2px 2px 0 #704253}.dialog-actions .secondary{background:white}#delete-dialog .eyebrow{font-size:10px}
 #delete-dialog{width:min(360px,calc(100% - 40px));padding:28px;border:1px solid #eadde2;border-radius:16px;background:#fffdfc;box-shadow:0 12px 44px rgba(65,45,54,.12);text-align:center}#delete-dialog::backdrop{background:rgba(65,45,54,.18);backdrop-filter:blur(2px)}#delete-dialog h2{font-size:21px;margin:0 0 10px}.dialog-copy{margin:0 0 24px;line-height:1.7}.dialog-actions{gap:10px}.dialog-actions button{font-size:14px;border-radius:8px;padding:10px}.dialog-actions .primary{box-shadow:none;border:1px solid #a64767;background:#a64767}.dialog-actions .secondary{border-color:#e1d4da;background:#fff;color:#74646d}
-.person-tools{gap:8px}.edit-button{font-size:12px;color:#61745b;background:#f5f8f0;border:1px solid #d7e0d0;border-radius:6px;padding:5px 10px}.edit-button:hover:not(:disabled){background:#eaf0e3}#cancel-edit{width:100%;margin-top:12px}</style>
+.person-tools{gap:8px}.edit-button{font-size:12px;color:#61745b;background:#f5f8f0;border:1px solid #d7e0d0;border-radius:6px;padding:5px 10px}.edit-button:hover:not(:disabled){background:#eaf0e3}#cancel-edit{width:100%;margin-top:12px}.passport-field{margin:0 0 20px;padding:15px 16px;border:1px solid #dce3d5;background:#f2f5ed;border-radius:10px}.passport-field>p:first-child{font-size:14px;color:#61745b;margin:0 0 10px}.passport-field label{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:600}.passport-field input{width:18px;height:18px;flex-shrink:0;margin-top:4px;accent-color:#71856b}.passport-field .hint{margin-top:9px}.passport-status{display:table;margin-top:7px;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:500;line-height:1.6}.passport-status.is-submitted{background:#eef2e8;color:#516e48}.passport-status.is-pending{background:#fcf0dc;color:#8a6533}</style>
 </head>
 <body>
 <header><a class="brand" href="index.html"><svg viewBox="0 0 40 55" aria-hidden="true"><path d="M11 25C5 12 7 2 12 3c5 0 5 15 7 18 3-10 6-20 10-17 5 3-1 17-3 21 18 7 12 28-6 28S-6 33 11 25Z" fill="#fffdf8" stroke="#41383c" stroke-width="2.4"/><circle cx="14" cy="35" r="1.4"/><circle cx="25" cy="35" r="1.4"/><path d="m17 42 6 5m0-5-6 5" fill="none" stroke="#41383c" stroke-width="2"/></svg>bunny days</a><nav aria-label="旅行連結"><a class="back" href="wishlist.html">行程許願池</a> <span aria-hidden="true"> · </span> <a class="back" href="index.html">回到首爾旅行手帳</a></nav></header>
@@ -26,7 +26,7 @@
 <div class="field"><label for="name">姓名／暱稱</label><input id="name" name="traveler-display-name" type="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80" required aria-describedby="name-hint name-error"><p id="name-hint" class="hint">填寫方便大家辨認的名字。</p><p id="name-error" class="field-error"></p></div>
 <div class="field"><label for="people">同行人數（含自己）</label><input id="people" name="people" type="number" min="1" max="99" step="1" inputmode="numeric" value="1" required aria-describedby="people-error"><p id="people-error" class="field-error"></p></div>
 <div class="field"><label for="date">希望出發日期（選填）</label><input id="date" name="date" type="date" aria-describedby="date-hint date-error"><p id="date-hint" class="hint">還沒決定可留空。</p><p id="date-error" class="field-error"></p></div>
-<div class="field"><label for="memo">Memo（選填）</label><textarea id="memo" name="memo" rows="3" maxlength="400" aria-describedby="memo-error"></textarea><p id="memo-error" class="field-error"></p></div>
+<div id="passport-field" class="passport-field"><p>參加的旅伴，請將護照資料交給大姐。</p><label for="passport-submitted"><input id="passport-submitted" type="checkbox" name="passportSubmitted"> 護照資料已交給大姐</label><p class="hint">有同行旅伴時，請全組交齊後再勾選。這裡只註記交件狀態。</p></div><div class="field"><label for="memo">Memo（選填）</label><textarea id="memo" name="memo" rows="3" maxlength="400" aria-describedby="memo-error"></textarea><p id="memo-error" class="field-error"></p></div>
 <div class="hp" aria-hidden="true"><label for="website">請留空</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
 <button id="submit-button" class="primary" type="submit" disabled>送出回覆</button>
@@ -53,8 +53,8 @@ let apiUrl = '', connected = false, connecting = false, refreshing = false, subm
 let pendingId = '', pendingAction = 'register', pendingRequestId = '', confirmationBusy = false;
 let lastRows = [], lastSynced = '', callbackSequence = 0, pendingPayload = null;
 let listGeneration = 0, refreshQueued = false, editingRow = null;
-const rowFields = ['id', 'name', 'people', 'date', 'memo', 'participation'];
-function sameReply(a, b) { return Boolean(a && b) && rowFields.every(key => a[key] === b[key]); }
+const rowFields = ['id', 'name', 'people', 'date', 'memo', 'participation', 'passportSubmitted'];
+function sameReply(a, b) { return Boolean(a && b) && rowFields.every(key => key === 'passportSubmitted' ? Boolean(a[key]) === Boolean(b[key]) : a[key] === b[key]); }
 
 function storageGet(key) { try { return localStorage.getItem(key) || ''; } catch { return ''; } }
 function storageSet(key, value) {
@@ -109,6 +109,8 @@ function participation() { return $('not-joining').checked ? 'not_joining' : 'jo
 function updateControls() {
   const busy = submitting || confirmationBusy;
   ['name', 'memo', 'joining', 'not-joining'].forEach(id => $(id).disabled = busy || Boolean(pendingId));
+  $('passport-field').hidden = participation() === 'not_joining';
+  $('passport-submitted').disabled = busy || Boolean(pendingId) || participation() === 'not_joining';
   ['people', 'date'].forEach(id => $(id).disabled = busy || Boolean(pendingId) || participation() === 'not_joining');
   $('submit-button').disabled = !connected || busy || Boolean(pendingId);
   $('submit-button').textContent = busy ?
@@ -147,6 +149,7 @@ function parseRows(data) {
       row.participation === 'not_joining' && row.people === 0 && row.date === ''))
     .map(row => ({id: row.id, name: row.name, people: row.people, date: row.date,
       createdAt: row.createdAt, participation: row.participation || 'joining',
+      passportSubmitted: row.participation !== 'not_joining' && row.passportSubmitted === true,
       memo: typeof row.memo === 'string' ? Array.from(row.memo).slice(0, 200).join('') : ''}));
 }
 function renderRows(rows) {
@@ -177,6 +180,12 @@ function renderRows(rows) {
     if (row.memo) {
       const memo = document.createElement('p'); memo.className = 'person-memo';
       memo.textContent = row.memo; body.append(memo);
+    }
+    if (row.participation !== 'not_joining') {
+      const passport = document.createElement('span');
+      passport.className = 'passport-status ' + (row.passportSubmitted ? 'is-submitted' : 'is-pending');
+      passport.textContent = row.passportSubmitted ? '護照資料：已交給大姐' : '護照資料：待交給大姐';
+      body.append(passport);
     }
     name.append(avatar, body);
     const people = document.createElement('div'); people.className = 'people'; people.textContent = row.participation === 'not_joining' ? '不參加' : row.people + ' 人';
@@ -261,7 +270,8 @@ async function connect() {
 function validateForm() {
   const values = {name: $('name').value.trim(), people: Number($('people').value),
     date: participation() === 'not_joining' ? '' : $('date').value,
-    memo: $('memo').value.trim(), participation: participation()};
+    memo: $('memo').value.trim(), participation: participation(),
+    passportSubmitted: participation() === 'joining' && $('passport-submitted').checked};
   if (values.participation === 'not_joining') values.people = 0;
   const errors = {
     name: !values.name ? '請填寫姓名／暱稱。' : Array.from(values.name).length > 40 ?
@@ -309,6 +319,7 @@ function restorePending() {
       if (pendingPayload && pendingAction !== 'delete') {
         if (pendingAction === 'update') editingRow = pendingPayload.expected;
         ['name', 'people', 'date', 'memo'].forEach(key => $(key).value = pendingPayload[key] ?? '');
+        $('passport-submitted').checked = pendingPayload.passportSubmitted === true;
         $('not-joining').checked = pendingPayload.participation === 'not_joining';
         $('joining').checked = !$('not-joining').checked;
       }
@@ -377,7 +388,7 @@ async function sendPending() {
   finally { submitting = false; updateControls(); }
 }
 function resetEditing() {
-  editingRow = null; $('registration-form').reset();
+  editingRow = null; $('registration-form').reset(); $('passport-submitted').checked = false;
   ['name', 'people', 'date', 'memo'].forEach(id => {
     $(id + '-error').textContent = ''; $(id).setAttribute('aria-invalid', 'false');
   });
@@ -387,6 +398,7 @@ function startEditing(row) {
   if (!connected || submitting || confirmationBusy || pendingId) return;
   resetEditing(); editingRow = {...row};
   ['name', 'people', 'date', 'memo'].forEach(key => $(key).value = row[key]);
+  $('passport-submitted').checked = row.passportSubmitted === true;
   if (row.participation === 'not_joining') $('people').value = '1';
   $('not-joining').checked = row.participation === 'not_joining';
   $('joining').checked = !$('not-joining').checked;
