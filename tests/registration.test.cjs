@@ -72,7 +72,7 @@ function page() {
   };
   const timers = new Map(); let nextTimer = 0;
   const ctx = {
-    URL, URLSearchParams, console, crypto: webcrypto, Uint8Array,
+    URL, URLSearchParams, console, AbortController, crypto: webcrypto, Uint8Array,
     localStorage: storage(), sessionStorage: storage(),
     location: {href: 'https://example.test/registration.html?api=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2Fevil%2Fexec'},
     history: {replaceState(_state, _title, url) { ctx.location.href = url; }},
@@ -82,7 +82,7 @@ function page() {
     document: {getElementById: get, createElement: tag => new Element(tag), hidden: false,
       head: new Element('head'),
       querySelectorAll(selector) {
-        if (selector === '.delete-button' || selector === '.edit-button') return all.filter(el => el.className === selector.slice(1) && !el.removed);
+        if (selector === '.delete-button' || selector === '.edit-button' || selector === '.passport-toggle') return all.filter(el => el.className === selector.slice(1) && !el.removed);
         return [];
       }},
     fetch: () => { throw new Error('Unexpected live network call'); }
@@ -348,4 +348,34 @@ test('passport checkbox is restored from pending updates and reset when editing 
  p.run('pendingId=_row.id;pendingAction="update";pendingPayload=_update;savePending();pendingPayload=null;restorePending()');
  assert.equal(p.get('passport-submitted').checked,true);
  p.run('clearPending();resetEditing()');assert.equal(p.get('passport-submitted').checked,false);
+});
+
+test('inline passport check saves immediately without resetting a form draft or opening editing',async()=>{
+ const p=page();p.ctx._row=row();p.run('renderRows([_row])');p.get('name').value='填到一半的名字';p.get('memo').value='保留這份草稿';
+ let payload;p.ctx.fetch=async(_url,options)=>{payload=JSON.parse(options.body);return{ok:true,json:async()=>({ok:true,registration:{...row(),passportSubmitted:true}})}};
+ p.rpc(()=>new Promise(()=>{}));
+ await p.run('setPassportStatus(_row,true)');
+ assert.equal(payload.action,'update');assert.equal(payload.expected.passportSubmitted,false);assert.equal(payload.passportSubmitted,true);
+ assert.equal(p.get('name').value,'填到一半的名字');assert.equal(p.get('memo').value,'保留這份草稿');
+ assert.equal(p.run('editingRow'),null);assert.equal(p.get('group-count').textContent,'1');
+ assert.equal(p.run('lastRows[0].passportSubmitted'),true);assert.match(p.get('registrations').textContent,/已交給大姐/);
+ assert.equal(p.run('passportBusy'),false);assert.equal(p.get('submit-button').disabled,false);
+});
+test('inline passport uncheck preserves edited fields and updates the edit snapshot',async()=>{
+ const p=page();p.ctx._row=row({passportSubmitted:true});p.run('renderRows([_row]);startEditing(_row)');p.get('memo').value='尚未儲存的 memo';
+ p.ctx.fetch=async()=>({ok:true,json:async()=>({ok:true,registration:row({passportSubmitted:false})})});p.rpc(()=>new Promise(()=>{}));
+ await p.run('setPassportStatus(_row,false)');assert.equal(p.run('editingRow.passportSubmitted'),false);
+ assert.equal(p.get('passport-submitted').checked,false);assert.equal(p.get('memo').value,'尚未儲存的 memo');
+});
+test('inline passport conflicts restore the old state and show an error instead of a false success',async()=>{
+ const p=page();p.ctx._row=row();p.run('renderRows([_row])');
+ p.ctx.fetch=async()=>({ok:false,json:async()=>({ok:false,message:'這筆回覆剛被修改，請重新整理後再試。'})});p.rpc(()=>new Promise(()=>{}));
+ await p.run('setPassportStatus(_row,true)');assert.equal(p.run('lastRows[0].passportSubmitted'),false);
+ assert.match(p.get('registrations').textContent,/剛被修改/);assert.match(p.get('registrations').textContent,/待交給大姐/);
+ assert.equal(p.run('passportBusy'),false);
+});
+test('a lost inline write response can be confirmed from the saved status',async()=>{
+ const p=page();p.ctx._row=row();p.run('renderRows([_row])');p.ctx.fetch=async()=>{throw new Error('連線中斷')};
+ p.rpc(action=>action==='status'?Promise.resolve({ok:true,found:true,registration:row({passportSubmitted:true})}):new Promise(()=>{}));
+ await p.run('setPassportStatus(_row,true)');assert.equal(p.run('lastRows[0].passportSubmitted'),true);assert.equal(p.run('passportError'),null);
 });

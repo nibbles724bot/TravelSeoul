@@ -13,7 +13,7 @@
 .participation{border:0;padding:0;margin:0 0 23px}.participation legend{font-size:15px;font-weight:600;margin-bottom:8px}.choice-group{display:flex;gap:12px}.choice-group label{display:flex;align-items:center;gap:7px;border:1px solid #e2ced7;border-radius:8px;padding:9px 17px;cursor:pointer;background:white;font-size:14px}.choice-group label:has(input:checked){background:#f9e8ee;border-color:#ad637e}.choice-group input{accent-color:#a64767;width:16px;height:16px;margin:0}.field input:disabled{background:#f7f3f4;color:#aaa}
 #delete-dialog{width:min(420px,calc(100% - 40px));padding:32px;border:1px solid #dfc7d2;border-radius:20px;background:#fffaf8;color:var(--ink);box-shadow:6px 6px 0 #f0dce5}#delete-dialog::backdrop{background:rgba(65,45,54,.28);backdrop-filter:blur(4px)}#delete-dialog h2{font-size:24px;line-height:1.4;margin:8px 0 12px;letter-spacing:-.5px}.dialog-copy{font-size:14px;color:var(--muted);margin:0 0 28px;overflow-wrap:anywhere}.dialog-bunny{display:grid;place-items:center;width:43px;height:43px;border:1px solid #d5adbd;border-radius:50%;color:#a64767;background:#f9e8ee;font-size:27px;margin-bottom:20px}.dialog-actions{display:flex;gap:12px}.dialog-actions button{flex:1;padding:11px 12px}.dialog-actions .primary{box-shadow:2px 2px 0 #704253}.dialog-actions .secondary{background:white}#delete-dialog .eyebrow{font-size:10px}
 #delete-dialog{width:min(360px,calc(100% - 40px));padding:28px;border:1px solid #eadde2;border-radius:16px;background:#fffdfc;box-shadow:0 12px 44px rgba(65,45,54,.12);text-align:center}#delete-dialog::backdrop{background:rgba(65,45,54,.18);backdrop-filter:blur(2px)}#delete-dialog h2{font-size:21px;margin:0 0 10px}.dialog-copy{margin:0 0 24px;line-height:1.7}.dialog-actions{gap:10px}.dialog-actions button{font-size:14px;border-radius:8px;padding:10px}.dialog-actions .primary{box-shadow:none;border:1px solid #a64767;background:#a64767}.dialog-actions .secondary{border-color:#e1d4da;background:#fff;color:#74646d}
-.person-tools{gap:8px}.edit-button{font-size:12px;color:#61745b;background:#f5f8f0;border:1px solid #d7e0d0;border-radius:6px;padding:5px 10px}.edit-button:hover:not(:disabled){background:#eaf0e3}#cancel-edit{width:100%;margin-top:12px}.passport-field{margin:0 0 20px;padding:15px 16px;border:1px solid #dce3d5;background:#f2f5ed;border-radius:10px}.passport-field>p:first-child{font-size:14px;color:#61745b;margin:0 0 10px}.passport-field label{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:600}.passport-field input{width:18px;height:18px;flex-shrink:0;margin-top:4px;accent-color:#71856b}.passport-field .hint{margin-top:9px}.passport-status{display:table;margin-top:7px;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:500;line-height:1.6}.passport-status.is-submitted{background:#eef2e8;color:#516e48}.passport-status.is-pending{background:#fcf0dc;color:#8a6533}</style>
+.person-tools{gap:8px}.edit-button{font-size:12px;color:#61745b;background:#f5f8f0;border:1px solid #d7e0d0;border-radius:6px;padding:5px 10px}.edit-button:hover:not(:disabled){background:#eaf0e3}#cancel-edit{width:100%;margin-top:12px}.passport-field{margin:0 0 20px;padding:15px 16px;border:1px solid #dce3d5;background:#f2f5ed;border-radius:10px}.passport-field>p:first-child{font-size:14px;color:#61745b;margin:0 0 10px}.passport-field label{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:600}.passport-field input{width:18px;height:18px;flex-shrink:0;margin-top:4px;accent-color:#71856b}.passport-field .hint{margin-top:9px}.passport-status{display:table;margin-top:7px;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:500;line-height:1.6}.passport-status.is-submitted{background:#eef2e8;color:#516e48}.passport-status.is-pending{background:#fcf0dc;color:#8a6533}.passport-status{display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:7px 9px;font-size:13px;min-height:36px}.passport-toggle{width:17px;height:17px;margin:0;accent-color:#71856b;flex-shrink:0}.passport-toggle:disabled{cursor:wait}.passport-error{font-size:13px;color:#a22d43;margin:6px 0 0;font-weight:400;line-height:1.6}</style>
 </head>
 <body>
 <header><a class="brand" href="index.html"><svg viewBox="0 0 40 55" aria-hidden="true"><path d="M11 25C5 12 7 2 12 3c5 0 5 15 7 18 3-10 6-20 10-17 5 3-1 17-3 21 18 7 12 28-6 28S-6 33 11 25Z" fill="#fffdf8" stroke="#41383c" stroke-width="2.4"/><circle cx="14" cy="35" r="1.4"/><circle cx="25" cy="35" r="1.4"/><path d="m17 42 6 5m0-5-6 5" fill="none" stroke="#41383c" stroke-width="2"/></svg>bunny days</a><nav aria-label="旅行連結"><a class="back" href="wishlist.html">行程許願池</a> <span aria-hidden="true"> · </span> <a class="back" href="index.html">回到首爾旅行手帳</a></nav></header>
@@ -53,6 +53,7 @@ let apiUrl = '', connected = false, connecting = false, refreshing = false, subm
 let pendingId = '', pendingAction = 'register', pendingRequestId = '', confirmationBusy = false;
 let lastRows = [], lastSynced = '', callbackSequence = 0, pendingPayload = null;
 let listGeneration = 0, refreshQueued = false, editingRow = null;
+let passportBusy = false, passportPending = null, passportError = null;
 const rowFields = ['id', 'name', 'people', 'date', 'memo', 'participation', 'passportSubmitted'];
 function sameReply(a, b) { return Boolean(a && b) && rowFields.every(key => key === 'passportSubmitted' ? Boolean(a[key]) === Boolean(b[key]) : a[key] === b[key]); }
 
@@ -107,19 +108,20 @@ function setMessage(message, kind = '') {
 }
 function participation() { return $('not-joining').checked ? 'not_joining' : 'joining'; }
 function updateControls() {
-  const busy = submitting || confirmationBusy;
+  const busy = submitting || confirmationBusy || passportBusy;
   ['name', 'memo', 'joining', 'not-joining'].forEach(id => $(id).disabled = busy || Boolean(pendingId));
   $('passport-field').hidden = participation() === 'not_joining';
   $('passport-submitted').disabled = busy || Boolean(pendingId) || participation() === 'not_joining';
   ['people', 'date'].forEach(id => $(id).disabled = busy || Boolean(pendingId) || participation() === 'not_joining');
   $('submit-button').disabled = !connected || busy || Boolean(pendingId);
-  $('submit-button').textContent = busy ?
+  $('submit-button').textContent = (submitting || confirmationBusy) ?
     (pendingAction === 'delete' ? '正在刪除…' : pendingAction === 'update' ? '正在儲存…' : '正在送出…') : editingRow ? '儲存修改' : '送出回覆';
   $('signup-title').textContent = editingRow ? '編輯回覆' : '回覆參加意願';
   $('cancel-edit').hidden = !editingRow;
   $('cancel-edit').disabled = busy || Boolean(pendingId);
   $('refresh-button').disabled = !connected || refreshing || connecting;
   $('share-button').disabled = !connected;
+  document.querySelectorAll('.passport-toggle').forEach(input => input.disabled = !connected || busy || Boolean(pendingId));
   $('confirm-button').hidden = !pendingId || busy;
   $('retry-button').hidden = !pendingId || busy || !pendingPayload;
   [...document.querySelectorAll('.delete-button'), ...document.querySelectorAll('.edit-button')].forEach(button => {
@@ -182,10 +184,20 @@ function renderRows(rows) {
       memo.textContent = row.memo; body.append(memo);
     }
     if (row.participation !== 'not_joining') {
-      const passport = document.createElement('span');
+      const saving = passportPending?.id === row.id;
+      const passport = document.createElement('label');
       passport.className = 'passport-status ' + (row.passportSubmitted ? 'is-submitted' : 'is-pending');
-      passport.textContent = row.passportSubmitted ? '護照資料：已交給大姐' : '護照資料：待交給大姐';
-      body.append(passport);
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.className = 'passport-toggle';
+      checkbox.checked = saving ? passportPending.value : row.passportSubmitted === true;
+      checkbox.setAttribute('aria-label', row.name + '：護照資料已交給大姐');
+      checkbox.addEventListener('change', () => setPassportStatus(row, checkbox.checked));
+      const text = document.createElement('span');
+      text.textContent = saving ? '護照資料：儲存中…' : row.passportSubmitted ? '護照資料：已交給大姐' : '護照資料：待交給大姐';
+      passport.append(checkbox, text); body.append(passport);
+      if (passportError?.id === row.id) {
+        const error = document.createElement('p'); error.className = 'passport-error';
+        error.setAttribute('role', 'alert'); error.textContent = passportError.message; body.append(error);
+      }
     }
     name.append(avatar, body);
     const people = document.createElement('div'); people.className = 'people'; people.textContent = row.participation === 'not_joining' ? '不參加' : row.people + ' 人';
@@ -212,6 +224,46 @@ function renderRows(rows) {
     }));
   updateControls();
 }
+async function setPassportStatus(row, submitted) {
+  if (!connected || submitting || confirmationBusy || passportBusy || pendingId || row.participation === 'not_joining') return;
+  const current = lastRows.find(item => item.id === row.id);
+  if (!current || current.participation === 'not_joining') return;
+  passportBusy = true; passportPending = {id: row.id, value: submitted}; passportError = null;
+  listGeneration++; renderRows(lastRows);
+  const payload = {...current, action: 'update', passportSubmitted: submitted, expected: {...current}, website: ''};
+  const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    let saved;
+    try {
+      const response = await fetch(apiUrl, {method: 'POST', mode: 'cors', credentials: 'omit',
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'}, body: JSON.stringify(payload), signal: controller.signal});
+      const data = await response.json();
+      if (!response.ok || data.ok !== true) {
+        const error = new Error(data.message || '註記未完成，請稍後再試。'); error.confirmed = true; throw error;
+      }
+      saved = parseRows({registrations: [data.registration]})[0];
+    } catch (error) {
+      if (error.confirmed) throw error;
+      const status = await jsonp('status', {id: row.id}, apiUrl, 6000);
+      const confirmed = status.found ? parseRows({registrations: [status.registration]})[0] : null;
+      if (!confirmed || confirmed.passportSubmitted !== submitted) throw new Error('未能確認儲存結果，請重新整理後再試。');
+      saved = confirmed;
+    }
+    if (!saved || saved.passportSubmitted !== submitted) throw new Error('交件註記未能儲存，請重試。');
+    listGeneration++;
+    lastRows = lastRows.map(item => item.id === saved.id ? saved : item);
+    if (editingRow?.id === saved.id) {
+      editingRow = {...editingRow, passportSubmitted: saved.passportSubmitted};
+      $('passport-submitted').checked = saved.passportSubmitted;
+    }
+    markSynced();
+  } catch (error) {
+    passportError = {id: row.id, message: error.message || '儲存失敗，請重試。'};
+  } finally {
+    clearTimeout(timer); passportBusy = false; passportPending = null;
+    renderRows(lastRows); void refreshList();
+  }
+}
 function syncedText() { return '已同步 ' + lastSynced; }
 function cacheRows() {
   storageSet('bunny-registration-snapshot-v1', JSON.stringify({endpoint: DEFAULT_API_URL, savedAt: Date.now(), registrations: lastRows}));
@@ -222,7 +274,7 @@ function markSynced() {
   $('sync-status').textContent = syncedText();
 }
 async function refreshList() {
-  if (!connected || connecting) return;
+  if (!connected || connecting || passportBusy) return;
   if (refreshing) { refreshQueued = true; return; }
   const generation = listGeneration;
   refreshing = true; updateControls();
@@ -395,7 +447,7 @@ function resetEditing() {
   setMessage(''); updateControls();
 }
 function startEditing(row) {
-  if (!connected || submitting || confirmationBusy || pendingId) return;
+  if (!connected || submitting || confirmationBusy || passportBusy || pendingId) return;
   resetEditing(); editingRow = {...row};
   ['name', 'people', 'date', 'memo'].forEach(key => $(key).value = row[key]);
   $('passport-submitted').checked = row.passportSubmitted === true;
@@ -417,7 +469,7 @@ function confirmDeletion(name) {
   });
 }
 async function deleteRegistration(row) {
-  if (!connected || submitting || confirmationBusy || pendingId) return;
+  if (!connected || submitting || confirmationBusy || passportBusy || pendingId) return;
   if (!await confirmDeletion(row.name)) return;
   pendingId = row.id; pendingAction = 'delete'; pendingRequestId = crypto.randomUUID();
   pendingPayload = {action: 'delete', id: row.id, requestId: pendingRequestId};
@@ -425,7 +477,7 @@ async function deleteRegistration(row) {
 }
 $('registration-form').addEventListener('submit', async event => {
   event.preventDefault();
-  if (!connected || submitting || pendingId) return;
+  if (!connected || submitting || passportBusy || pendingId) return;
   const values = validateForm();
   if (!values || $('website').value) return;
   if (!window.crypto || typeof crypto.randomUUID !== 'function') {
