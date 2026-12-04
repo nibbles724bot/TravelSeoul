@@ -917,7 +917,7 @@ flightButtons.forEach(button=>button.addEventListener('click',()=>{
  document.getElementById('flight-status').textContent='已套用方案 '+button.dataset.flight+'：每人來回 NT$'+Number(button.dataset.fare).toLocaleString('en-US')+'；下方預算合計已更新。';
 }));
 document.getElementById('airfare').addEventListener('input',()=>{
- clearFlightChoice();document.getElementById('flight-status').textContent='機票預算已手動調整，兩組航班票價仍可重新套用。';
+ clearFlightChoice();document.getElementById('flight-status').textContent='機票預算已手動調整，航班票價仍可重新套用。';
 });
 
 let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packingOpenBeforePrint=[...list.querySelectorAll('details')].map(d=>d.open);list.querySelectorAll('details').forEach(d=>d.open=true);panel.innerHTML=days.map((d,i)=>dayHTML(d,i)).join('')});window.addEventListener('afterprint',()=>{list.querySelectorAll('details').forEach((d,i)=>d.open=packingOpenBeforePrint[i]);selectDay(active);});
