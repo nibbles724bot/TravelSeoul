@@ -29,3 +29,5 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
 .flight-options:has(>.flight-option:only-child){grid-template-columns:1fr}
 
 .flight-leg p.flight-date{color:#61745b;font-weight:600}.flight-leg p.flight-fare{color:#9b5e78;font-size:13px}
+
+.flight-carrier{display:inline-flex;align-items:center;gap:8px}.airline-icon{width:30px;height:30px;object-fit:contain;flex-shrink:0}.flight-availability{color:#a64767;font-size:14px;font-weight:700}.flight-top{flex-wrap:wrap;gap:10px}.flight-options>.flight-option:last-child:nth-child(odd){grid-column:1/-1}
