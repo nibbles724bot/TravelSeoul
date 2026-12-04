@@ -338,7 +338,7 @@ test('passport handoff is editable, visible on joining replies, and hidden for n
  p.run('renderRows(parseRows({registrations:_rows}))');
  assert.equal(p.all.filter(el=>el.className.startsWith('passport-status')).length,2);
  assert.match(p.get('registrations').textContent,/已交給大姐/);assert.match(p.get('registrations').textContent,/待交給大姐/);
- p.run('startEditing(lastRows[0])');assert.equal(p.get('passport-submitted').checked,true);
+ p.run("startEditing(lastRows.find(row => row.id === '"+ID+"'))");assert.equal(p.get('passport-submitted').checked,true);
  p.get('not-joining').checked=true;p.get('joining').checked=false;p.run('updateControls()');
  assert.equal(p.get('passport-field').hidden,true);assert.equal(p.get('passport-submitted').disabled,true);
  assert.equal(p.run('validateForm()').passportSubmitted,false);
