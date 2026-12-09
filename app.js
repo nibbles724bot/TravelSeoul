@@ -446,25 +446,25 @@ const days = [
   },
   {
     "name": "醫美與島山",
-    "area": "江南・新沙・島山・狎鷗亭",
+    "area": "江南・新論峴・島山・狎鷗亭",
     "title": "醫美與江南精品生活",
-    "desc": "上午集中醫美與新沙附近午餐，下午集中 Alo、島山與狎鷗亭一帶，跨區優先短程計程車。COEX 仍為選配，不勉強跑滿商圈。",
+    "desc": "上午安排麗芬聚國際江南店與新論峴附近午餐，下午集中 Alo、島山與狎鷗亭一帶，跨區優先短程計程車。COEX 仍為選配。",
     "tags": [
       "半天醫美",
       "Alo 主要目標"
     ],
     "stops": [
       [
-        "09:00",
-        "醫美諮詢及評估",
-        "預留半天；是否施作由醫師評估。告知第 5 天返程，確認恢復、搭機與回診安排；診所地址確認後再以 NAVER 導航。",
-        ""
+        "10:00",
+        "麗芬聚國際（江南店）醫美諮詢",
+        "上午預留半天，時間依預約確認。諮詢重點：音波＋電波、下顎線與雙下巴，療程及同日施作由醫師評估。地址：서울 서초구 서초대로77길 55, 에이프로 스퀘어 2층（A-Pro Square 2 樓）；預約時確認中文窗口。",
+        "쁨글로벌의원 강남 서울 서초구 서초대로77길 55"
       ],
       [
         "12:30",
         "午餐",
-        "以診所附近或新沙為午餐區，就近短走即可；若診所不在新沙，不必為午餐繞路。",
-        "Sinsa Station"
+        "在麗芬聚江南店附近、新論峴站周邊用餐，餐後搭短程計程車前往 Alo 島山旗艦店。",
+        "Sinnonhyeon Station"
       ],
       [
         "14:30",
@@ -493,12 +493,12 @@ const days = [
     ],
     "coords": [
       [
-        null,
-        null
+        37.5021,
+        127.0245
       ],
       [
-        37.516,
-        127.02
+        37.5045,
+        127.0254
       ],
       [
         37.522,
@@ -518,9 +518,9 @@ const days = [
       ]
     ],
     "transport": [
-      "明洞到江南約 45–60 分鐘｜診所及地鐵出口待預約確認",
-      "診所附近步行約 5–15 分鐘｜新沙站 3 號線／新盆唐線，依診所調整",
-      "新沙轉往島山約 15–30 分鐘｜狎鷗亭羅德奧站 水仁盆唐線，出口以 NAVER 為準",
+      "PJ／明洞出發約 45–60 分鐘｜忠武路站 3 號線 → 新沙站轉新盆唐線 → 新論峴站 7 號出口，步行約 3 分鐘",
+      "診所至新論峴站周邊步行約 5–10 分鐘｜就近午餐",
+      "新論峴至 Alo 島山店計程車約 15–30 分鐘｜目的地：서울 강남구 도산대로45길 11",
       "步行約 5–15 分鐘｜狎鷗亭羅德奧站周邊",
       "計程車／公共交通約 25–40 分鐘｜三成站 2 號線，出口以 NAVER 為準",
       "約 15–30 分鐘用餐；返明洞再留 45–60 分鐘｜江南站 2 號線／新盆唐線"
@@ -654,7 +654,7 @@ const days = [
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。診所與飯店地址未定，僅標示已知區域。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
@@ -866,7 +866,7 @@ const packingGroups = [
     [
       [
         "clinic-confirm",
-        "醫美預約確認、中文窗口與診所韓文地址"
+        "麗芬聚國際江南店預約確認、中文窗口與韓文地址"
       ],
       [
         "clinic-questions",
