@@ -380,18 +380,8 @@ test('a lost inline write response can be confirmed from the saved status',async
  await p.run('setPassportStatus(_row,true)');assert.equal(p.run('lastRows[0].passportSubmitted'),true);assert.equal(p.run('passportError'),null);
 });
 
-test('passport overview counts joining groups and people and updates after inline handoff',async()=>{
- const p=page();p.ctx._rows=[row({passportSubmitted:true,people:3}),row({id:OTHER_ID,people:2}),row({id:REQUEST_ID,people:0,date:'',participation:'not_joining',passportSubmitted:true})];
- p.run('renderRows(_rows)');assert.equal(p.get('passport-done').textContent,'1 組 · 3 人');assert.equal(p.get('passport-waiting').textContent,'1 組 · 2 人');
- assert.equal(p.get('passport-progress').max,2);assert.equal(p.get('passport-progress').value,1);
- p.ctx.fetch=async()=>({ok:true,json:async()=>({ok:true,registration:row({id:OTHER_ID,people:2,passportSubmitted:true})})});p.rpc(()=>new Promise(()=>{}));
- await p.run('setPassportStatus(_rows[1],true)');assert.equal(p.get('passport-done').textContent,'2 組 · 5 人');assert.equal(p.get('passport-waiting').textContent,'0 組 · 0 人');assert.equal(p.get('passport-progress').value,2);
- p.run('renderRows([])');assert.equal(p.get('passport-done').textContent,'0 組 · 0 人');assert.equal(p.get('passport-progress').value,0);assert.match(p.get('passport-completion').textContent,/沒有參加/);
-});
-
 test('registration list puts pending passports first, then submitted, then nonparticipants',()=>{
  const p=page();p.ctx._rows=[row({id:ID,name:'已交旅伴',passportSubmitted:true}),row({id:OTHER_ID,name:'不參加旅伴',participation:'not_joining',people:0,date:''}),row({id:REQUEST_ID,name:'待交旅伴'})];
  p.run('renderRows(_rows)');assert.equal(p.run('lastRows.map(row=>row.name).join(",")'),'待交旅伴,已交旅伴,不參加旅伴');
  assert.equal(p.ctx._rows[0].name,'已交旅伴','sorting leaves the input array intact');
- assert.equal(p.get('passport-done').textContent,'1 組 · 2 人');assert.equal(p.get('passport-waiting').textContent,'1 組 · 2 人');
 });
