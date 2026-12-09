@@ -4,7 +4,7 @@
   if (!panels.length) return;
   const names = new Set(panels.map(panel => panel.dataset.pageView));
   const defaultView = document.body.dataset.defaultView || panels[0].dataset.pageView;
-  const aliases = defaultView === 'room-plan' ? {'stay': 'room-plan', 'pj-hotel-title': 'hotel', 'pj-access-title': 'transport'} : {};
+  const aliases = defaultView === 'compare' ? Object.fromEntries(['stay','hotel','transport','skypark','lotte','pj-hotel-title','pj-access-title'].map(name => [name, 'compare'])) : defaultView === 'room-plan' ? {'stay': 'room-plan', 'pj-hotel-title': 'hotel', 'pj-access-title': 'transport'} : {};
   const originalTitle = document.title;
   function hashName() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   function selectedView() { const hash = hashName(); return names.has(hash) ? hash : aliases[hash] || defaultView; }

@@ -4,7 +4,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../page-views.js'),'utf8');
 function page(url='https://example.test/index.html',defaultView='home'){
- const names=defaultView==='home'?['home','home','journey','flights','packing']:['room-plan','hotel','transport'];
+ const names=defaultView==='home'?['home','home','journey','flights','packing']:defaultView==='compare'?['compare','room-plan']:['room-plan','hotel','transport'];
  const panels=names.map(name=>({dataset:{pageView:name,pageLabel:name},hidden:false,querySelector(){return {setAttribute(){},focus(){}}}}));
  const events={},windowEvents={},changes=[];
  const links=[...new Set(names)].map(name=>({href:new URL('#'+name,url).href,attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]}}));
@@ -20,3 +20,5 @@ test('back navigation restores matching view',()=>{const p=page();p.click('#pack
 test('external pages and modified clicks retain native navigation',()=>{const p=page();assert.equal(p.click('rooms.html'),false);assert.equal(p.click('#flights',{ctrlKey:true}),false);assert.deepEqual(p.visible(),['home','home'])});
 test('rooms expose one selected tab including old shared hotel anchors',()=>{const p=page('https://example.test/rooms.html#pj-hotel-title','room-plan');assert.deepEqual(p.visible(),['hotel']);p.click('#transport');assert.deepEqual(p.visible(),['transport'])});
 test('legacy main lodging links redirect to dedicated rooms page',()=>{const p=page('https://example.test/index.html#stay');assert.equal(p.ctx.redirect,'rooms.html#stay')});
+
+test('old hotel links now open the unified comparison and room allocation remains separate',()=>{for(const hash of ['hotel','transport','skypark','lotte']){const p=page('https://example.test/rooms.html#'+hash,'compare');assert.deepEqual(p.visible(),['compare']);p.click('#room-plan');assert.deepEqual(p.visible(),['room-plan'])}});
