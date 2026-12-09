@@ -660,6 +660,7 @@ let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
 function spreadRouteLabels(points){const placed=[];return points.map(point=>{let chosen=point;for(let ring=0;ring<100;ring++){const count=ring?ring*8:1;let found=false;for(let slot=0;slot<count;slot++){const angle=slot/count*Math.PI*2;const candidate={x:point.x+Math.cos(angle)*ring*38,y:point.y+Math.sin(angle)*ring*38};if(placed.every(p=>Math.hypot(candidate.x-p.x,candidate.y-p.y)>=36)){chosen=candidate;found=true;break;}}if(found)break;}placed.push(chosen);return {x:chosen.x-point.x,y:chosen.y-point.y};});}
 function renderMap(d){
+ if(document.getElementById('journey')?.hidden)return;
  if(routeMap){routeMap.remove();routeMap=null;}
  if(!window.L){document.getElementById('route-map').innerHTML='<p class="map-fallback">地圖暫時無法載入，請使用「開啟整日路線」或各站 NAVER 連結。</p>';return;}
  const map=routeMap=L.map('route-map',{scrollWheelZoom:false}).setView([37.55,126.99],12);
@@ -914,7 +915,7 @@ flightButtons.forEach(button=>button.addEventListener('click',()=>{
  clearFlightChoice();
  document.getElementById('airfare').value=button.dataset.fare;budget();
  button.setAttribute('aria-pressed','true');button.textContent='已套用';
- document.getElementById('flight-status').textContent='已套用方案 '+button.dataset.flight+'：每人來回 NT$'+Number(button.dataset.fare).toLocaleString('en-US')+'；下方預算合計已更新。';
+ document.getElementById('flight-status').textContent='已套用方案 '+button.dataset.flight+'：每人來回 NT$'+Number(button.dataset.fare).toLocaleString('en-US')+'；預算合計已更新。';
 }));
 document.getElementById('airfare').addEventListener('input',()=>{
  clearFlightChoice();document.getElementById('flight-status').textContent='機票預算已手動調整，航班票價仍可重新套用。';
@@ -925,3 +926,5 @@ let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packing
 const departureDate='2027-04-02';
 function updateDates(){const base=new Date(departureDate+'T00:00:00Z');tabs.querySelectorAll('button').forEach((button,i)=>{const date=new Date(base.getTime()+i*86400000);button.querySelector('span').textContent=`DAY 0${i+1} · ${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;});}
 selectDay(0);
+
+document.addEventListener('pageviewchange',event=>{if(event.detail.view==='journey')selectDay(active);});
