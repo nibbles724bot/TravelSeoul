@@ -330,53 +330,18 @@ test('conflicting edits show an error and retain entered values for review',asyn
  assert.equal(p.get('submit-message').dataset.kind,'error');assert.equal(p.get('submit-button').disabled,false);
 });
 
-test('passport handoff is editable, visible on joining replies, and hidden for nonparticipants',()=>{
- const p=page();p.get('name').value='旅伴';p.get('passport-submitted').checked=true;
- assert.equal(p.run('validateForm()').passportSubmitted,true);
- p.ctx._rows=[row({passportSubmitted:true}),row({id:OTHER_ID,passportSubmitted:false}),row({id:REQUEST_ID,name:'不參加旅伴',participation:'not_joining',people:0,date:'',passportSubmitted:true})];
- p.run('renderRows(parseRows({registrations:_rows}))');
- assert.equal(p.all.filter(el=>el.className.startsWith('passport-status')).length,2);
- assert.match(p.get('registrations').textContent,/已交給大姐/);assert.match(p.get('registrations').textContent,/待交給大姐/);
- p.run("startEditing(lastRows.find(row => row.id === '"+ID+"'))");assert.equal(p.get('passport-submitted').checked,true);
- p.get('not-joining').checked=true;p.get('joining').checked=false;p.run('updateControls()');
- assert.equal(p.get('passport-field').hidden,true);assert.equal(p.get('passport-submitted').disabled,true);
- assert.equal(p.run('validateForm()').passportSubmitted,false);
+test('roster omits all passport labels and checkboxes while preserving replies',()=>{
+ const p=page();p.ctx._rows=[row({passportSubmitted:true}),row({id:OTHER_ID,name:'另一位',passportSubmitted:false})];
+ p.run('renderRows(_rows)');
+ assert.equal(p.all.filter(el=>el.className.startsWith('passport-status')||el.className==='passport-toggle').length,0);
+ assert.doesNotMatch(p.get('registrations').textContent,/護照|已交給大姐|待交給大姐/);
+ assert.equal(p.get('group-count').textContent,'2');assert.equal(p.get('people-count').textContent,'4');
 });
 test('passport checkbox is restored from pending updates and reset when editing is cancelled',()=>{
  const p=page();p.ctx._row=row();p.ctx._update={...row(),passportSubmitted:true,action:'update',expected:row()};
  p.run('pendingId=_row.id;pendingAction="update";pendingPayload=_update;savePending();pendingPayload=null;restorePending()');
  assert.equal(p.get('passport-submitted').checked,true);
  p.run('clearPending();resetEditing()');assert.equal(p.get('passport-submitted').checked,false);
-});
-
-test('inline passport check saves immediately without resetting a form draft or opening editing',async()=>{
- const p=page();p.ctx._row=row();p.run('renderRows([_row])');p.get('name').value='填到一半的名字';p.get('memo').value='保留這份草稿';
- let payload;p.ctx.fetch=async(_url,options)=>{payload=JSON.parse(options.body);return{ok:true,json:async()=>({ok:true,registration:{...row(),passportSubmitted:true}})}};
- p.rpc(()=>new Promise(()=>{}));
- await p.run('setPassportStatus(_row,true)');
- assert.equal(payload.action,'update');assert.equal(payload.expected.passportSubmitted,false);assert.equal(payload.passportSubmitted,true);
- assert.equal(p.get('name').value,'填到一半的名字');assert.equal(p.get('memo').value,'保留這份草稿');
- assert.equal(p.run('editingRow'),null);assert.equal(p.get('group-count').textContent,'1');
- assert.equal(p.run('lastRows[0].passportSubmitted'),true);assert.match(p.get('registrations').textContent,/已交給大姐/);
- assert.equal(p.run('passportBusy'),false);assert.equal(p.get('submit-button').disabled,false);
-});
-test('inline passport uncheck preserves edited fields and updates the edit snapshot',async()=>{
- const p=page();p.ctx._row=row({passportSubmitted:true});p.run('renderRows([_row]);startEditing(_row)');p.get('memo').value='尚未儲存的 memo';
- p.ctx.fetch=async()=>({ok:true,json:async()=>({ok:true,registration:row({passportSubmitted:false})})});p.rpc(()=>new Promise(()=>{}));
- await p.run('setPassportStatus(_row,false)');assert.equal(p.run('editingRow.passportSubmitted'),false);
- assert.equal(p.get('passport-submitted').checked,false);assert.equal(p.get('memo').value,'尚未儲存的 memo');
-});
-test('inline passport conflicts restore the old state and show an error instead of a false success',async()=>{
- const p=page();p.ctx._row=row();p.run('renderRows([_row])');
- p.ctx.fetch=async()=>({ok:false,json:async()=>({ok:false,message:'這筆回覆剛被修改，請重新整理後再試。'})});p.rpc(()=>new Promise(()=>{}));
- await p.run('setPassportStatus(_row,true)');assert.equal(p.run('lastRows[0].passportSubmitted'),false);
- assert.match(p.get('registrations').textContent,/剛被修改/);assert.match(p.get('registrations').textContent,/待交給大姐/);
- assert.equal(p.run('passportBusy'),false);
-});
-test('a lost inline write response can be confirmed from the saved status',async()=>{
- const p=page();p.ctx._row=row();p.run('renderRows([_row])');p.ctx.fetch=async()=>{throw new Error('連線中斷')};
- p.rpc(action=>action==='status'?Promise.resolve({ok:true,found:true,registration:row({passportSubmitted:true})}):new Promise(()=>{}));
- await p.run('setPassportStatus(_row,true)');assert.equal(p.run('lastRows[0].passportSubmitted'),true);assert.equal(p.run('passportError'),null);
 });
 
 test('registration list puts pending passports first, then submitted, then nonparticipants',()=>{

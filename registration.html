@@ -194,30 +194,11 @@ function renderRows(rows) {
       const memo = document.createElement('p'); memo.className = 'person-memo';
       memo.textContent = row.memo; body.append(memo);
     }
-    const bottom = document.createElement('div'); bottom.className = 'person-bottom';
-    const handoff = document.createElement('div'); handoff.className = 'person-handoff';
-    if (row.participation !== 'not_joining') {
-      const saving = passportPending?.id === row.id;
-      const passport = document.createElement('label');
-      passport.className = 'passport-status ' + (row.passportSubmitted ? 'is-submitted' : 'is-pending');
-      const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.className = 'passport-toggle';
-      checkbox.checked = saving ? passportPending.value : row.passportSubmitted === true;
-      checkbox.setAttribute('aria-label', row.name + '：護照資料已交給大姐');
-      checkbox.addEventListener('change', () => setPassportStatus(row, checkbox.checked));
-      const text = document.createElement('span');
-      text.textContent = saving ? '護照資料：儲存中…' : row.passportSubmitted ? '護照資料：已交給大姐' : '護照資料：待交給大姐';
-      passport.append(checkbox, text); handoff.append(passport);
-      if (passportError?.id === row.id) {
-        const error = document.createElement('p'); error.className = 'passport-error';
-        error.setAttribute('role', 'alert'); error.textContent = passportError.message; handoff.append(error);
-      }
-    }
-    bottom.append(handoff);
     name.append(avatar, body);
     const people = document.createElement('div'); people.className = 'people'; people.textContent = row.participation === 'not_joining' ? '不參加' : row.people + ' 人';
     const date = document.createElement('div'); date.className = 'date'; date.textContent = row.participation === 'not_joining' ? '—' : row.date ? formatDate(row.date) : '日期未定';
     item.append(name, people, date);
-    item.append(bottom); target.append(item);
+    target.append(item);
   });
   $('date-chips').replaceChildren(...[...grouped.entries()].sort((a, b) => a[0].localeCompare(b[0]))
     .map(([date, people]) => {
