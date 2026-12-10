@@ -59,3 +59,38 @@
 @media print{.hotel-compare-table thead{position:static;display:table-header-group}}
 
 .line-1{background:#0052a4}.compare-line-chips{display:flex;flex-wrap:wrap;gap:5px}.hotel-compare-table .compare-line-chips .line-chip{white-space:nowrap;padding:2px 7px;font-size:13px;line-height:1.7}
+
+/* Compact, label/value comparison rows on phones. */
+.compare-cell-value{min-width:0}
+@media screen and (max-width:600px){
+ .rooms-page .rooms-intro{padding:26px 20px 12px}
+ .rooms-page .rooms-intro h1{font-size:28px;margin-bottom:8px}
+ .rooms-page .rooms-intro .section-head{gap:12px}
+ .rooms-page .rooms-intro .section-head>p{font-size:14px}
+ .rooms-page .room-view-nav{margin-bottom:20px}
+ .rooms-page .hotel-comparison{width:calc(100% - 24px);padding-left:0;padding-right:0}
+ .compare-context{font-size:14px;margin-bottom:14px}
+ .stay-cost-chart{margin:14px 0 20px;padding:18px 14px}
+ .stay-cost-chart figcaption{font-size:18px;margin-bottom:16px}
+ .stay-cost-item+.stay-cost-item{margin-top:14px}
+ .stay-cost-label{font-size:14px;line-height:1.45}
+ .stay-cost-track{height:7px;margin-top:6px}
+ .compare-scroll-hint{font-size:14px;margin-bottom:12px}
+ .hotel-compare-table thead th{padding:14px;font-size:15px;line-height:1.5}
+ .hotel-compare-table thead small{margin-top:3px;line-height:1.4}
+ .hotel-compare-table .compare-booking-link{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+ .hotel-compare-table .compare-booking-link a{display:flex;align-items:center;justify-content:center;margin:0;min-height:44px;padding:6px 4px;font-size:12px;line-height:1.35}
+ .hotel-compare-table tbody tr{display:block}
+ .hotel-compare-table tbody tr:not(.compare-group)>th{position:sticky!important;top:0;z-index:2;width:100%!important;padding:11px 14px;font-size:15px;line-height:1.5;background:#f7eaf0;box-shadow:0 1px 0 #eadde2}
+ .hotel-compare-table tbody td{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);column-gap:14px;align-items:start;padding:12px 14px;min-height:54px;font-size:14px;line-height:1.5}
+ .hotel-compare-table tbody td::before{margin:0;color:#775166;font-size:14px;font-weight:500;line-height:1.5;text-wrap:pretty}
+ .hotel-compare-table .compare-cell-value{grid-column:2;font-size:14px;line-height:1.55}
+ .hotel-compare-table .compare-cell-value small{font-size:12px;line-height:1.5;margin-top:4px}
+ .hotel-compare-table .compare-money-row td{align-items:center}
+ .hotel-compare-table .compare-money-row .compare-cell-value{text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .hotel-compare-table .compare-group th{padding:12px 14px;font-size:15px;letter-spacing:0;line-height:1.5}
+ .hotel-compare-table .compare-line-chips{gap:4px}
+ .hotel-compare-table .compare-line-chips .line-chip{font-size:12px;padding:2px 6px}
+ .hotel-traffic-sources{font-size:13px;padding:0 4px}
+}
+@media screen and (max-width:600px){.hotel-compare-table .compare-booking-link a{grid-column:auto;grid-row:auto;width:100%;justify-self:stretch}}
