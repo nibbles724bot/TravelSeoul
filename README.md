@@ -63,3 +63,5 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 檢查：`node --test tests/registration.test.cjs`；在 `registration-api/` 執行 `node --test tests/api.test.mjs`。舊 Apps Script 測試僅供封存版本參考。
 
 住宿比較依使用者提供的 2026/12/10 Agoda 查詢摘要更新為七間飯店，16 大＋2 位 14 歲小孩、五晚；拆房估算、售完與未成年人入住條件分別標示。PJ 預算採 NT$286,483 ÷ 18＝每人五晚約 NT$15,916。
+
+住宿訂房條件改為 18 位成人。PJ 採三人房成人價 NT$42,650，五晚團費 NT$262,967，每人五晚約 NT$14,609；其餘價格尚未重查成人條件。已補齊 Stay Classic、相鐵、Stanford 交通路線與官網，路程時間為規劃估算。

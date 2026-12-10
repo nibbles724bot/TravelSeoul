@@ -54,3 +54,6 @@
 }
 .rooms-page .room-view-nav{width:calc(100% - 48px);max-width:1142px;margin-left:auto;margin-right:auto;min-width:0}
 @media(max-width:600px){.rooms-page .room-view-nav{width:calc(100% - 32px)}}
+/* Keep hotel identities visible while comparing long desktop tables. */
+@media screen and (min-width:1101px){.hotel-compare-table thead{position:sticky;top:0;z-index:10}.hotel-compare-table thead th{box-shadow:0 2px 0 #dfcbd5}}
+@media print{.hotel-compare-table thead{position:static;display:table-header-group}}
