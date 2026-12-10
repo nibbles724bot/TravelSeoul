@@ -67,3 +67,5 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 住宿訂房條件改為 18 位成人。PJ 採三人房成人價 NT$42,650，五晚團費 NT$262,967，每人五晚約 NT$14,609；其餘價格尚未重查成人條件。已補齊 Stay Classic、相鐵、Stanford 交通路線與官網，路程時間為規劃估算。
 
 住宿頁新增費用／交通快速表、房間面積圖、PJ 與 Stanford 房間實景、住宿評選及主觀分數（非平台評價）。Stay Classic Royal Twin 與樂天 Premier Family Triple 可住四人，原八間方案僅代表本次未取得四人房報價。PJ 優先洽詢方案為 18 人、6 間、五晚 NT$262,967。
+
+新增[韓國 App 建議](https://nibbles724bot.github.io/TravelSeoul/index.html#apps)：NAVER Map、Papago、k.ride 優先安裝；CATCHTABLE Global、WOWPASS 依需求使用，附官方 App Store／Google Play 及使用說明連結。
