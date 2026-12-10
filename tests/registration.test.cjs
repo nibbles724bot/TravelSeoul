@@ -153,13 +153,13 @@ for (const mutation of ['register', 'delete']) {
   });
 }
 
-test('all replies have deletion controls, with memo rendered as literal text', () => {
+test('replies omit edit and delete controls, with memo rendered as literal text', () => {
   const p = page(); const memo = '<img src=x onerror="steal()">';
   p.ctx._rows = [row({memo}), row({id: OTHER_ID, name: '另一位旅伴'})];
   p.run(`saveOwnership('${ID}', '${TOKEN}'); renderRows(_rows);`);
   const buttons = p.all.filter(el => el.className === 'delete-button');
-  assert.equal(buttons.length, 2);
-  assert.match(buttons[0].getAttribute('aria-label'), /測試旅伴/);
+  assert.equal(buttons.length, 0);
+  assert.equal(p.all.filter(el=>el.className==='edit-button').length,0);
   const content = p.get('registrations').textContent;
   assert.ok(content.includes(memo));
   assert.equal(content.includes(TOKEN), false);
@@ -270,13 +270,13 @@ test('readable POST confirmation completes without waiting for status or list re
   assert.equal(p.get('submit-button').disabled, false);
 });
 
-test('initial spreadsheet loading does not block filling or submitting a response', async () => {
+test('initial loading displays list progress', async () => {
   const p = page(); const list = deferred();
   p.rpc(() => list.promise);
   const loading = p.run('connect()');
   assert.equal(p.get('name').disabled, false);
   assert.equal(p.get('submit-button').disabled, false);
-  assert.match(p.get('sync-status').textContent, /先填寫/);
+  assert.match(p.get('sync-status').textContent, /名單載入中/);
   list.resolve({registrations: []}); await loading;
 });
 
@@ -290,10 +290,9 @@ test('a return visit shows a labelled cached list before the network returns', a
   assert.equal(p.get('people-count').textContent, '0');
 });
 
-test('edit controls prefill the form and cancellation leaves the list unchanged', () => {
+test('legacy edit helper preserves values without exposing edit buttons', () => {
   const p=page(); p.ctx._row=row(); p.run('renderRows([_row])');
-  const edit=p.all.find(el=>el.className==='edit-button');
-  assert.ok(edit); edit.listeners.click();
+  assert.equal(p.all.find(el=>el.className==='edit-button'),undefined); p.run('startEditing(_row)');
   assert.equal(p.get('name').value,row().name);
   assert.equal(p.get('memo').value,row().memo);
   assert.equal(p.get('submit-button').textContent,'儲存修改');
@@ -386,10 +385,12 @@ test('registration list puts pending passports first, then submitted, then nonpa
  assert.equal(p.ctx._rows[0].name,'已交旅伴','sorting leaves the input array intact');
 });
 
-test('closed signup hides creation form, prevents new submissions and retains editing',async()=>{
+test('closed signup keeps forms hidden and prevents new submissions',async()=>{
  const p=page();p.run('updateControls()');assert.equal(p.get('signup-panel').hidden,true);
  let requests=0;p.ctx.fetch=async()=>{requests++;throw new Error('must not create')};
  await p.get('registration-form').listeners.submit({preventDefault(){}});assert.equal(requests,0);
- p.ctx._row=row();p.run('startEditing(_row)');assert.equal(p.get('signup-panel').hidden,false);
+ p.ctx._row=row();p.run('startEditing(_row)');assert.equal(p.get('signup-panel').hidden,true);
  p.get('cancel-edit').listeners.click();assert.equal(p.get('signup-panel').hidden,true);
 });
+
+test('successful synchronization omits timestamp text',()=>{const p=page();p.run('markSynced()');assert.equal(p.get('sync-status').textContent,'');});

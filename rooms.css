@@ -20,3 +20,7 @@
 .hotel-compare-table{min-width:1100px}.hotel-compare-table .compare-label{width:14%}.ibis-quote-note{font-size:13px;color:#81737b;line-height:1.7;margin:0 0 18px}.hotel-compare-table thead th{font-size:16px}.hotel-compare-table th,.hotel-compare-table td{padding-left:15px;padding-right:15px}.compare-booking-link a{display:inline-block;margin-top:8px}@media print{.hotel-compare-table{min-width:0}.hotel-compare-table thead th{font-size:10px}.hotel-compare-table th,.hotel-compare-table td{padding:5px}}
 
 .compare-booking-link{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}.compare-booking-link a{margin-top:0;min-height:30px;padding:4px 9px;font-size:12px;line-height:1.6}@media print{.compare-booking-link{gap:3px}.compare-booking-link a{font-size:9px;padding:2px 5px;min-height:0}}
+
+.hotel-compare-table{min-width:2100px}.hotel-compare-table th,.hotel-compare-table td{min-width:245px}.hotel-compare-table th:first-child{min-width:150px}.compare-table-scroll{overflow-x:auto;border:1px solid #eadde2;border-radius:12px}.lodging-notes{margin-top:24px;padding:20px 24px;background:#eef2e8;border-radius:12px}.lodging-notes h3{margin-top:0}.lodging-notes p:last-child{margin-bottom:0}
+
+@media print{.hotel-compare-table{min-width:0;width:100%}.hotel-compare-table th,.hotel-compare-table td{min-width:0;font-size:8px;padding:4px}.compare-table-scroll{overflow:visible;border:0}}

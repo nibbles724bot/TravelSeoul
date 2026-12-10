@@ -54,10 +54,12 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 支援參加／不參加、姓名、人數、希望日期（選填）與 Memo；不參加不計入旅行人數。所有人可刪除任一回覆，刪除前顯示頁面內確認視窗。姓名欄位停用自動完成。
 
-前端直接以 JSON API 讀寫，沒有 Google Apps Script 或試算表請求。目前已停止新增報名，保留名單、編輯、刪除與護照繳交勾選；表單僅於編輯既有回覆時出現。回訪先顯示註明的本機快照，再背景更新。寫入必須收到後端確認才顯示成功。
+前端直接以 JSON API 讀寫，沒有 Google Apps Script 或試算表請求。目前已停止新增報名，保留名單與護照繳交勾選，頁面不提供編輯、刪除或新增報名入口，也不顯示同步時間。回訪先顯示註明的本機快照，再背景更新。寫入必須收到後端確認才顯示成功。
 
 正式 API：https://seoul-registration-api.jky95k8szm.chatgpt.site/api/registrations
 
 後端原始碼與資料庫遷移位於 [registration-api](registration-api/README.md)。已匯入並逐欄核對舊資料。Google 試算表保留為唯讀備份，舊 POST 已停用並提示重新開啟新版；`registration-backend/` 僅保留舊程式歷史，禁止重新當成正式後端發布。遷移快照只保留本機 `migration-backups/`，不提交 Git。
 
 檢查：`node --test tests/registration.test.cjs`；在 `registration-api/` 執行 `node --test tests/api.test.mjs`。舊 Apps Script 測試僅供封存版本參考。
+
+住宿比較依使用者提供的 2026/12/10 Agoda 查詢摘要更新為七間飯店，16 大＋2 位 14 歲小孩、五晚；拆房估算、售完與未成年人入住條件分別標示。PJ 預算採 NT$286,483 ÷ 18＝每人五晚約 NT$15,916。

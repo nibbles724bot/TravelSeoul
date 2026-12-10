@@ -116,7 +116,7 @@ function setMessage(message, kind = '') {
 }
 function participation() { return $('not-joining').checked ? 'not_joining' : 'joining'; }
 function updateControls() {
-  $('signup-panel').hidden = !editingRow;
+  $('signup-panel').hidden = true;
   const busy = submitting || confirmationBusy || passportBusy;
   ['name', 'memo', 'joining', 'not-joining'].forEach(id => $(id).disabled = busy || Boolean(pendingId));
   $('passport-field').hidden = participation() === 'not_joining';
@@ -217,18 +217,6 @@ function renderRows(rows) {
     const people = document.createElement('div'); people.className = 'people'; people.textContent = row.participation === 'not_joining' ? '不參加' : row.people + ' 人';
     const date = document.createElement('div'); date.className = 'date'; date.textContent = row.participation === 'not_joining' ? '—' : row.date ? formatDate(row.date) : '日期未定';
     item.append(name, people, date);
-    {
-      const tools = document.createElement('div'); tools.className = 'person-tools';
-      const button = document.createElement('button'); button.type = 'button';
-      button.className = 'delete-button'; button.textContent = '刪除';
-      button.setAttribute('aria-label', '刪除回覆：' + row.name);
-      button.addEventListener('click', () => deleteRegistration(row));
-      const edit = document.createElement('button'); edit.type = 'button';
-      edit.className = 'edit-button'; edit.textContent = '編輯';
-      edit.setAttribute('aria-label', '編輯回覆：' + row.name);
-      edit.addEventListener('click', () => startEditing(row));
-      tools.append(edit, button); bottom.append(tools);
-    }
     item.append(bottom); target.append(item);
   });
   $('date-chips').replaceChildren(...[...grouped.entries()].sort((a, b) => a[0].localeCompare(b[0]))
@@ -278,7 +266,7 @@ async function setPassportStatus(row, submitted) {
     renderRows(lastRows); void refreshList();
   }
 }
-function syncedText() { return '已同步 ' + lastSynced; }
+function syncedText() { return ''; }
 function cacheRows() {
   storageSet('bunny-registration-snapshot-v1', JSON.stringify({endpoint: DEFAULT_API_URL, savedAt: Date.now(), registrations: lastRows}));
 }
@@ -318,7 +306,7 @@ async function connect() {
     }
   } catch {}
   updateControls();
-  $('sync-status').textContent = cached ? '上次儲存的名單・正在背景更新…' : '名單同步中，你可以先填寫回覆。';
+  $('sync-status').textContent = cached ? '上次儲存的名單・正在背景更新…' : '名單載入中…';
   try {
     const rows = parseRows(await jsonp('list', {}, DEFAULT_API_URL));
     if (generation === listGeneration) { renderRows(rows); markSynced(); }
@@ -327,7 +315,7 @@ async function connect() {
       const u = new URL(location.href); u.searchParams.delete('api'); history.replaceState(null, '', u.href);
     } catch {}
   } catch {
-    $('sync-status').textContent = cached ? '目前顯示上次儲存的名單，稍後可重新整理。' : '名單暫時未能更新；你仍可送出回覆。';
+    $('sync-status').textContent = cached ? '目前顯示上次儲存的名單，稍後可重新整理。' : '名單暫時未能更新，請稍後重新整理。';
   } finally {
     connecting = false; updateControls();
     if (refreshQueued) { refreshQueued = false; void refreshList(); }
