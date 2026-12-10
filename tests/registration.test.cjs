@@ -385,3 +385,11 @@ test('registration list puts pending passports first, then submitted, then nonpa
  p.run('renderRows(_rows)');assert.equal(p.run('lastRows.map(row=>row.name).join(",")'),'待交旅伴,已交旅伴,不參加旅伴');
  assert.equal(p.ctx._rows[0].name,'已交旅伴','sorting leaves the input array intact');
 });
+
+test('closed signup hides creation form, prevents new submissions and retains editing',async()=>{
+ const p=page();p.run('updateControls()');assert.equal(p.get('signup-panel').hidden,true);
+ let requests=0;p.ctx.fetch=async()=>{requests++;throw new Error('must not create')};
+ await p.get('registration-form').listeners.submit({preventDefault(){}});assert.equal(requests,0);
+ p.ctx._row=row();p.run('startEditing(_row)');assert.equal(p.get('signup-panel').hidden,false);
+ p.get('cancel-edit').listeners.click();assert.equal(p.get('signup-panel').hidden,true);
+});

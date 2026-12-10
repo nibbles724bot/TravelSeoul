@@ -51,7 +51,7 @@ async function wishes(request,db){
  const author=textField(input.author,'暱稱',40),createdAt=new Date().toISOString();
  if(input.action==='wish'){
   const title=textField(input.title,'標題',80),body=textField(input.body,'願望內容',1000),day=input.day;
-  if(!Number.isInteger(day)||day<0||day>5)fail('請選擇希望安排的天數。','invalid_day');
+  if(!Number.isInteger(day)||day<0||day>6)fail('請選擇希望安排的天數。','invalid_day');
   await db.prepare('INSERT OR IGNORE INTO trip_wishes(id,author,title,day,body,created_at) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM trip_wishes)<200').bind(id,author,title,day,body,createdAt).run();
   const saved=await db.prepare('SELECT '+WISH_COLUMNS+' FROM trip_wishes WHERE id=?').bind(id).first();
   if(!saved)fail('許願池已滿，請先整理願望。','capacity_reached',409);
@@ -116,6 +116,7 @@ export default {async fetch(request,env){
   return reply({ok:true,registration:saved});
  }
  if(action!=='register')fail('不支援的操作。','invalid_action');
+ if(env.REGISTRATION_OPEN!=='true')fail('報名已截止。','registration_closed',403);
  const row=validate(input),find=()=>db.prepare('SELECT '+COLUMNS+' FROM registrations WHERE id=?').bind(row.id).first();
  const existing=await find();if(existing){if(!equal(existing,row))fail('識別碼已被使用。','id_conflict',409);return reply({ok:true,duplicate:true,registration:existing});}
  row.createdAt=new Date().toISOString();

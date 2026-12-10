@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import{readFileSync,readdirSync}from'node:fs';import worker from '../worker/index.js';
 const ID='12345678-1234-4123-8123-123456789abc',REQUEST='12345678-1234-4123-8123-123456789abd';
-function fixture(){const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')))sql.exec(readFileSync('drizzle/'+f,'utf8'));const db={prepare(query){return{bind(...args){return statement(args)},...statement([])};function statement(args){return{first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>sql.prepare(query).run(...args)}}},batch:async statements=>Promise.all(statements.map(s=>s.run()))};const env={DB:db,MIGRATION_TOKEN:'private-import-key'};return async(method='GET',body,action='list',headers={})=>{const url='https://api.example/'+(action==='import'?'api/import':action==='wishes'?'api/wishes':'api/registrations?action='+action);const response=await worker.fetch(new Request(url,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return{status:response.status,headers:response.headers,data:method==='OPTIONS'?null:await response.json()}};}
+function fixture(registrationOpen=true){const sql=new DatabaseSync(':memory:');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')))sql.exec(readFileSync('drizzle/'+f,'utf8'));const db={prepare(query){return{bind(...args){return statement(args)},...statement([])};function statement(args){return{first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>sql.prepare(query).run(...args)}}},batch:async statements=>Promise.all(statements.map(s=>s.run()))};const env={REGISTRATION_OPEN:registrationOpen?'true':'false',DB:db,MIGRATION_TOKEN:'private-import-key'};return async(method='GET',body,action='list',headers={})=>{const url='https://api.example/'+(action==='import'?'api/import':action==='wishes'?'api/wishes':'api/registrations?action='+action);const response=await worker.fetch(new Request(url,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return{status:response.status,headers:response.headers,data:method==='OPTIONS'?null:await response.json()}};}
 const row={id:ID,name:'旅伴 <花>',people:2,date:'',memo:'=測試\n原文',participation:'joining',passportSubmitted:false};
 test('real SQL preserves data, handles idempotency and conflicts, and allows public deletion',async()=>{const call=fixture();assert.equal((await call('POST',row)).data.registration.memo,row.memo);assert.equal((await call('POST',row)).data.duplicate,true);assert.equal((await call('POST',{...row,name:'不同'})).status,409);assert.equal((await call()).data.total,1);assert.equal((await call('POST',{action:'delete',id:ID,requestId:REQUEST})).data.deleted,true);assert.equal((await call()).data.total,0);assert.equal((await call('POST',{action:'delete',id:ID,requestId:REQUEST})).data.deleted,true);});
 test('validates participation, optional dates, Unicode memo and protects SQL structure',async()=>{const call=fixture();assert.equal((await call('POST',{...row,date:'2027-02-30'})).status,400);assert.equal((await call('POST',{...row,memo:'😀'.repeat(201)})).status,400);assert.equal((await call()).data.total,0);assert.equal((await call('POST',{...row,name:"';DROP TABLE registrations;--",participation:'not_joining',people:0})).data.ok,true);assert.equal((await call()).data.total,1);});
@@ -43,7 +43,7 @@ test('wishes and replies persist, retries do not duplicate, and deleting a wish 
 });
 test('wish validation rejects invalid days, long Unicode, ID collisions and orphan replies; comments delete independently',async()=>{
  const call=fixture(),wish={action:'wish',id:ID,author:'旅伴',title:'<script>alert(1)</script>',day:0,body:'<img src=x>'};
- assert.equal((await call('POST',{...wish,day:6},'wishes')).status,400);
+ assert.equal((await call('POST',{...wish,day:7},'wishes')).status,400);
  assert.equal((await call('POST',{...wish,body:'🌸'.repeat(1001)},'wishes')).status,400);
  assert.equal((await call('POST',wish,'wishes')).data.wish.title,wish.title);
  assert.equal((await call('POST',{...wish,title:'不同內容'},'wishes')).status,409);
@@ -67,3 +67,16 @@ test('passport handoff defaults to pending, can be marked and cleared, and remai
  const no=(await call('POST',{...row,id:REQUEST,people:0,participation:'not_joining',passportSubmitted:true})).data.registration;
  assert.equal(no.passportSubmitted,false);
 });
+
+test('closed registration rejects new entries while existing list remains readable',async()=>{const call=fixture(false);const rejected=await call('POST',row);assert.equal(rejected.status,403);assert.equal(rejected.data.error,'registration_closed');assert.equal((await call()).data.total,0);});
+
+test('closed registration retains existing replies and passport editing',async()=>{
+ const call=fixture(false);const original={...row,createdAt:'2026-12-03T01:02:03.000Z'};
+ await call('POST',{registrations:[original]},'import',{Authorization:'Bearer private-import-key'});
+ assert.equal((await call()).data.total,1);
+ const saved=await call('POST',{...original,action:'update',expected:original,passportSubmitted:true});
+ assert.equal(saved.data.registration.passportSubmitted,true);assert.equal((await call()).data.total,1);
+ assert.equal((await call('POST',{...row,id:REQUEST})).status,403);
+ assert.equal((await call()).data.total,1);
+});
+test('sixth itinerary day accepts wishes',async()=>{const call=fixture(false);assert.equal((await call('POST',{action:'wish',id:ID,author:'旅伴',title:'金浦回程前午餐',body:'一起吃飯',day:6},'wishes')).status,200);});

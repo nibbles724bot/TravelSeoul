@@ -17,9 +17,11 @@
 
 ## 行程許願池
 
-`GET /api/wishes` 讀取願望與留言。`POST /api/wishes` 支援 wish、comment、delete_wish、delete_comment。任何訪客都能提出願望、回覆與刪除；刪除願望會一併移除其留言。願望可標註 Day 1–5 或都可以。相同識別碼重送相同內容不會重複新增。前端為 `wishlist.html`，每 60 秒更新一次，填寫時暫停自動更新以保留草稿。
+`GET /api/wishes` 讀取願望與留言。`POST /api/wishes` 支援 wish、comment、delete_wish、delete_comment。任何訪客都能提出願望、回覆與刪除；刪除願望會一併移除其留言。願望可標註 Day 1–6 或都可以。相同識別碼重送相同內容不會重複新增。前端為 `wishlist.html`，每 60 秒更新一次，填寫時暫停自動更新以保留草稿。
 
 
 ## 護照資料交件註記
 
 報名回覆新增 `passportSubmitted` 布林欄位，資料庫以 `passport_submitted` 0/1 儲存。舊回覆預設待交；參加者可編輯勾選「護照資料已交給大姐」。不參加的回覆固定為 false，名單不顯示此註記。只儲存交件狀態，不收集護照號碼或影本。
+
+目前正式服務停止新增報名（`REGISTRATION_OPEN` 未設為 `true` 時回傳 `registration_closed`）；保留名單讀取、既有回覆更新／刪除與許願池。

@@ -1,7 +1,7 @@
 const days = [
   {
     "name": "初見首爾",
-    "area": "仁川・明洞",
+    "area": "金浦・明洞",
     "title": "你好，我的首爾假期",
     "desc": "第一天不跨區，先熟悉飯店周邊環境，採買基本用品即可。清溪川夜景依體力選配。",
     "tags": [
@@ -10,15 +10,15 @@ const days = [
     ],
     "stops": [
       [
-        "14:00",
-        "抵達仁川，前往市區",
-        "預留入境與領行李時間。依班機選機場鐵路至首爾站，再轉地鐵或計程車到飯店。",
-        "Seoul Station"
+        "12:50",
+        "抵達金浦，前往市區",
+        "長榮 BR156：4/2 松山 09:20 出發、金浦 12:50 抵達（當地時間）。領行李後前往 PJ／明洞飯店。",
+        "Gimpo International Airport"
       ],
       [
         "17:00",
         "明洞入住 ＆ 周邊散步",
-        "建議四晚住同一處：明洞或乙支路，減少搬行李。晚班機抵達就只安排休息。",
+        "建議五晚住同一處：明洞或乙支路，減少搬行李。晚班機抵達就只安排休息。",
         "Myeongdong"
       ],
       [
@@ -42,8 +42,8 @@ const days = [
     ],
     "coords": [
       [
-        37.4602,
-        126.4407
+        37.5583,
+        126.7906
       ],
       [
         37.5636,
@@ -63,7 +63,7 @@ const days = [
       ]
     ],
     "transport": [
-      "AREX＋地鐵／計程車：約 70–100 分鐘｜明洞站 4 號線，出口依飯店位置",
+      "金浦機場至市區約 50–70 分鐘｜機場鐵路至弘大入口轉 2 號線往乙支路三街／四街，依飯店選擇",
       "飯店周邊步行約 5–15 分鐘｜明洞站，出口依住宿",
       "明洞商圈步行約 5–15 分鐘｜明洞站",
       "明洞商圈步行約 5–15 分鐘｜乙支路入口站 2 號線，出口以 NAVER 為準",
@@ -72,8 +72,8 @@ const days = [
     "scenes": [
       {
         "src": "assets/photos/airport.jpg",
-        "alt": "仁川國際機場實景",
-        "caption": "仁川國際機場實景",
+        "alt": "機場實景參考：照片為仁川，行程使用金浦機場",
+        "caption": "機場流程參考照（仁川），實際航班使用金浦",
         "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg"
       },
       {
@@ -294,7 +294,7 @@ const days = [
     "name": "聖水設計",
     "area": "聖水洞・延武場街・首爾林",
     "title": "韓國時尚與創意設計",
-    "desc": "上午逛聖水咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步。這是本趟第一個重點賞櫻機會，第 5 天再視花況與航班到汝矣島。",
+    "desc": "上午逛聖水咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步。這是本趟第一個重點賞櫻機會，第 5 天再視花況到汝矣島。",
     "tags": [
       "聖水設計",
       "首爾林賞櫻"
@@ -565,38 +565,38 @@ const days = [
     ]
   },
   {
-    "name": "櫻花與返程",
-    "area": "明洞・汝矣島輪中路・仁川",
-    "title": "帶著櫻花回憶，慢慢回家",
-    "desc": "清明連假賞櫻安排：4/6 上午到汝矣島輪中路，適用晚班機與恢復狀況適合者；若航班較早、需回診或花況不佳，改在飯店周邊休息。",
+    "name": "汝矣島賞櫻",
+    "area": "明洞・汝矣島輪中路",
+    "title": "留一天，慢慢看櫻花",
+    "desc": "4/6 上午到汝矣島輪中路，下午回明洞自由活動。4/7 晚上才搭機返台，當天不需取行李趕機場。2027 花期與活動待公告。",
     "tags": [
       "櫻花彈性安排",
-      "晚班機適用"
+      "自由活動"
     ],
     "stops": [
       [
         "08:00",
-        "早餐、退房與寄放行李",
-        "在飯店吃早餐、打包退房並寄放行李，先確認返程航廈與往機場時間。",
+        "早餐，準備賞櫻",
+        "在飯店周邊吃早餐，依當天花況與人潮決定是否前往汝矣島。",
         "Myeongdong Station"
       ],
       [
         "09:30",
         "汝矣島輪中路櫻花",
-        "本趟第二個重點賞櫻點：沿國會後方汝矣西路（輪中路／여의서로）散步，約留 1.5 小時。若首爾林已賞到櫻花，可依花況與返程時間彈性決定；2027 花期、活動與交通管制待公告，不保證盛開。",
+        "本趟第二個重點賞櫻點：沿國會後方汝矣西路（輪中路／여의서로）散步。2027 花期、活動與交通管制待公告，不保證盛開。",
         "여의서로 벚꽃길 국회의사당"
       ],
       [
-        "11:30",
-        "回明洞午餐、取行李",
-        "搭車回明洞／乙支路，吃午餐後領行李；若賞櫻人潮多，提早結束，不再加排購物。",
+        "12:00",
+        "回明洞午餐",
+        "搭車回明洞／乙支路午餐，下午自由安排購物或咖啡。",
         "Myeongdong Station"
       ],
       [
-        "依航班",
-        "前往仁川機場",
-        "賞櫻方案建議配合晚班機；市區到機場約 70–100 分鐘，另留轉乘與塞車緩衝，依航空公司要求提前抵達。若時間不足，直接略過賞櫻。",
-        "Incheon International Airport"
+        "14:00",
+        "明洞自由活動",
+        "各自採買、喝咖啡或回飯店，晚餐再依旅伴意願集合。",
+        "Olive Young Myeongdong"
       ]
     ],
     "coords": [
@@ -613,15 +613,15 @@ const days = [
         126.986
       ],
       [
-        37.4602,
-        126.4407
+        37.563,
+        126.985
       ]
     ],
     "transport": [
-      "飯店退房，行李寄放於櫃檯",
+      "飯店周邊早餐，步行約 5–15 分鐘",
       "明洞／乙支路出發約 40–60 分鐘｜國會議事堂站 9 號線，出口及人潮管制以 NAVER／官方公告為準",
-      "汝矣島返明洞／乙支路約 40–60 分鐘｜午餐就近安排",
-      "機場交通約 70–100 分鐘，另留緩衝｜仁川機場 T1／T2 依航班"
+      "汝矣島返明洞／乙支路約 40–60 分鐘",
+      "明洞商圈步行移動"
     ],
     "scenes": [
       {
@@ -643,16 +643,102 @@ const days = [
         "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+      }
+    ]
+  },
+  {
+    "name": "金浦返程",
+    "area": "明洞・乙支路・金浦",
+    "title": "把首爾的喜歡帶回家",
+    "desc": "4/7（三）退房後寄放行李，市區用餐與最後採買，傍晚前往金浦機場。長榮 BR155 20:20 起飛，21:55 抵達松山（當地時間）。",
+    "tags": [
+      "金浦返程",
+      "六天五夜"
+    ],
+    "stops": [
+      [
+        "10:00",
+        "早餐、退房與寄放行李",
+        "整理行李、辦理退房後寄放櫃檯。退房時間依飯店確認。",
+        "Myeongdong Station"
+      ],
+      [
+        "12:00",
+        "午餐與最後採買",
+        "在明洞／乙支路周邊用餐，依時間補買伴手禮。",
+        "Myeongdong Shopping Street"
+      ],
+      [
+        "16:30",
+        "取行李，前往金浦機場",
+        "回飯店取行李後前往金浦國際航廈，預留交通與報到時間；目標約 17:30–18:00 抵達，仍依航空公司要求調整。",
+        "Gimpo International Airport"
+      ],
+      [
+        "20:20",
+        "長榮 BR155，金浦飛松山",
+        "4/7（三）GMP 20:20 → TSA 21:55，經濟艙經典 Standard（H），時間依提供訂位截圖。",
+        "Gimpo International Airport"
+      ]
+    ],
+    "coords": [
+      [
+        37.561,
+        126.986
+      ],
+      [
+        37.563,
+        126.985
+      ],
+      [
+        37.5583,
+        126.7906
+      ],
+      [
+        37.5583,
+        126.7906
+      ]
+    ],
+    "transport": [
+      "飯店退房、寄放行李",
+      "飯店周邊步行約 5–15 分鐘",
+      "PJ／明洞至金浦約 50–70 分鐘，另留緩衝｜2 號線至弘大入口轉機場鐵路，或依實際路況搭計程車",
+      "金浦國際航廈出境；台灣時間 21:55 抵達松山"
+    ],
+    "scenes": [
+      {
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+      },
+      {
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+      },
+      {
         "src": "assets/photos/airport.jpg",
-        "alt": "仁川國際機場實景",
-        "caption": "仁川國際機場實景",
+        "alt": "機場實景參考：照片為仁川，行程使用金浦機場",
+        "caption": "機場流程參考照（仁川），實際航班使用金浦",
+        "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg"
+      },
+      {
+        "src": "assets/photos/airport.jpg",
+        "alt": "機場實景參考：照片為仁川，行程使用金浦機場",
+        "caption": "機場流程參考照（仁川），實際航班使用金浦",
         "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg"
       }
     ]
   }
 ];
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
-function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
+function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川|金浦|BR155/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
 function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p></div>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
@@ -676,7 +762,7 @@ function renderMap(d){
  map.on('zoomend resize',layout);layout();
 }
 let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();if(focus)tabs.children[i].focus()}
-days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%5;if(e.key==='ArrowLeft')n=(active+4)%5;if(e.key==='Home')n=0;if(e.key==='End')n=4;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
+days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
 const packingGroups = [
   [
     "行前與返程待辦",
@@ -692,7 +778,7 @@ const packingGroups = [
       ],
       [
         "prep-booking",
-        "確認來回機票、四晚住宿與機場接送"
+        "確認來回機票、五晚住宿與機場接送"
       ],
       [
         "prep-baggage",
@@ -756,7 +842,7 @@ const packingGroups = [
   ],
   [
     "衣物、鞋履與收納",
-    "以五天四夜為基準，依天氣調整",
+    "以六天五夜為基準，依天氣調整",
     [
       [
         "wear-top",
@@ -862,7 +948,7 @@ const packingGroups = [
   ],
   [
     "醫美當日準備",
-    "第 4 天前確認，第 5 天返程需先告知診所",
+    "第 4 天前確認，第 6 天返程需先告知診所",
     [
       [
         "clinic-confirm",
@@ -928,3 +1014,5 @@ function updateDates(){const base=new Date(departureDate+'T00:00:00Z');tabs.quer
 selectDay(0);
 
 document.addEventListener('pageviewchange',event=>{if(event.detail.view==='journey')selectDay(active);});
+
+const defaultFlight=flightButtons.find(button=>button.dataset.flight==='A');if(defaultFlight){defaultFlight.setAttribute('aria-pressed','true');defaultFlight.textContent='已套用';}
