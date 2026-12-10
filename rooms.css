@@ -57,3 +57,5 @@
 /* Keep hotel identities visible while comparing long desktop tables. */
 @media screen and (min-width:1101px){.hotel-compare-table thead{position:sticky;top:0;z-index:10}.hotel-compare-table thead th{box-shadow:0 2px 0 #dfcbd5}}
 @media print{.hotel-compare-table thead{position:static;display:table-header-group}}
+
+.line-1{background:#0052a4}.compare-line-chips{display:flex;flex-wrap:wrap;gap:5px}.hotel-compare-table .compare-line-chips .line-chip{white-space:nowrap;padding:2px 7px;font-size:13px;line-height:1.7}
