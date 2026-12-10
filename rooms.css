@@ -94,3 +94,5 @@
  .hotel-traffic-sources{font-size:13px;padding:0 4px}
 }
 @media screen and (max-width:600px){.hotel-compare-table .compare-booking-link a{grid-column:auto;grid-row:auto;width:100%;justify-self:stretch}}
+
+.compare-verdict{margin:0 0 20px;padding:12px 16px;border-left:3px solid #829b7a;background:#f0f3ec;color:#4b5546;font-size:15px;line-height:1.8;text-wrap:pretty}.compare-verdict strong{font-weight:700}@media(max-width:600px){.compare-verdict{padding:11px 13px;margin-bottom:16px;font-size:14px}}
