@@ -100,7 +100,12 @@ const days = [
         "caption": "清溪川夜景實拍",
         "source": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_Waterfall_at_Night.jpg"
       }
-    ]
+    ],
+    "meeting": {
+      "place": "金浦國際航廈入境大廳",
+      "when": "出關、領完行李後集合",
+      "query": "김포국제공항 국제선 청사"
+    }
   },
   {
     "name": "韓屋古美術",
@@ -306,13 +311,18 @@ const days = [
         "caption": "明洞街區實景，非住宿房型",
         "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
-    ]
+    ],
+    "meeting": {
+      "place": "PJ 酒店大廳",
+      "when": "當天出發前集合，時間由旅伴確認",
+      "query": "호텔PJ 서울 중구 마른내로 71"
+    }
   },
   {
     "name": "聖水設計",
     "area": "聖水洞・延武場街・首爾林",
     "title": "韓國時尚與創意設計",
-    "desc": "上午逛聖水咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步。這是本趟第一個重點賞櫻機會，第 5 天再視花況到汝矣島。",
+    "desc": "週日聖水洞可能較熱鬧，上午逛咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步，作為第一個賞櫻機會。熱門店家若需長時間排隊，直接自由參觀或分開逛，不必全員等待；第 4 天再視花況到汝矣島。",
     "tags": [
       "聖水設計",
       "首爾林賞櫻"
@@ -460,13 +470,18 @@ const days = [
         "caption": "明洞街區實景，非住宿房型",
         "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
-    ]
+    ],
+    "meeting": {
+      "place": "PJ 酒店大廳",
+      "when": "當天出發前集合，時間由旅伴確認",
+      "query": "호텔PJ 서울 중구 마른내로 71"
+    }
   },
   {
     "name": "汝矣島賞櫻",
     "area": "明洞・汝矣島輪中路",
     "title": "留一天，慢慢看櫻花",
-    "desc": "4/5 上午到汝矣島輪中路，下午回明洞自由活動。4/7 晚上才搭機返台，當天不需取行李趕機場。2027 花期與活動待公告。",
+    "desc": "安排 4/5（週一）上午到汝矣島賞櫻，避開原訂週末時段；下午保留半天明洞室內購物與咖啡。2027 實際花期與櫻花節日期尚未確認，出發前一週依花況、天氣再決定是否交換 D3、D4。",
     "tags": [
       "櫻花彈性安排",
       "自由活動"
@@ -492,8 +507,8 @@ const days = [
       ],
       [
         "14:00",
-        "明洞自由活動",
-        "各自採買、喝咖啡或回飯店，晚餐再依旅伴意願集合。",
+        "明洞室內購物／咖啡、自由活動",
+        "保留半天室內行程，可自由逛百貨、Olive Young 或咖啡店。若上午下雨或花況不如預期，就提早返回明洞，晚餐再依意願集合。",
         "Olive Young Myeongdong"
       ]
     ],
@@ -546,7 +561,18 @@ const days = [
         "caption": "明洞街區實景，非住宿房型",
         "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
-    ]
+    ],
+    "planning": [
+      [
+        "賞櫻備案",
+        "出發前一週確認 2027 花況、櫻花節日期與天氣，再決定是否交換 D3 聖水與 D4 汝矣島；未交換時維持週一賞櫻。"
+      ]
+    ],
+    "meeting": {
+      "place": "PJ 酒店大廳",
+      "when": "當天出發前集合，時間由旅伴確認",
+      "query": "호텔PJ 서울 중구 마른내로 71"
+    }
   },
   {
     "name": "醫美與島山",
@@ -666,13 +692,28 @@ const days = [
         "caption": "明洞街區實景，非住宿房型",
         "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
-    ]
+    ],
+    "planning": [
+      [
+        "A｜醫美組",
+        "4/6 上午依預約前往麗芬聚國際江南店，預留半天諮詢或療程；下午是否參加 Alo／島山活動，依實際狀況與醫囑決定。"
+      ],
+      [
+        "B｜自由活動組",
+        "不做醫美的旅伴，上午可留在明洞購物、喝咖啡；下午自由選擇前往 Alo 島山旗艦店，無須在診所等候。"
+      ]
+    ],
+    "meeting": {
+      "place": "PJ 酒店大廳",
+      "when": "分流前確認各組安排；自選下午活動",
+      "query": "호텔PJ 서울 중구 마른내로 71"
+    }
   },
   {
     "name": "金浦返程",
     "area": "明洞・乙支路・金浦",
     "title": "把首爾的喜歡帶回家",
-    "desc": "4/7（三）退房後寄放行李，市區用餐與最後採買，傍晚前往金浦機場。長榮 BR155 20:20 起飛，21:55 抵達松山（當地時間）。",
+    "desc": "4/7（三）退房後寄放行李，市區用餐與最後採買，15:30 從飯店出發前往金浦機場，預留團體報到、退稅與安檢時間。長榮 BR155 20:20 起飛，21:55 抵達松山（當地時間）。",
     "tags": [
       "金浦返程",
       "六天五夜"
@@ -691,9 +732,9 @@ const days = [
         "Myeongdong Shopping Street"
       ],
       [
-        "16:30",
+        "15:30",
         "取行李，前往金浦機場",
-        "16:30 從 PJ 酒店出發，回程搭 5 號線直達金浦，目標約 18:00 抵達國際航廈。\n① 飯店 → 車站：步行約 5–10 分鐘到「乙支路四街 을지로4가」10 號入口；帶行李可依電梯標示進站。\n② 進站 → 月台：認紫色 5 號線，搭往「傍花 방화／Banghwa」方向，下一站是「鐘路三街 종로3가」。不用轉車。\n③ 搭車 → 下車：約 50–60 分鐘，在「金浦機場 김포공항／Gimpo Int’l Airport」下車，不要坐到終點傍花。\n④ 車站 → 航廈：出閘後跟著「國際線 국제선／International Terminal」標示，步行約 10–20 分鐘到國際航廈，找長榮 EVA Air 報到櫃檯。",
+        "15:30 從 PJ 酒店出發，回程搭 5 號線直達金浦，目標約 17:00 抵達國際航廈，預留 18 人與購物行李的報到、退稅及安檢時間。\n① 飯店 → 車站：步行約 5–10 分鐘到「乙支路四街 을지로4가」10 號入口；帶行李可依電梯標示進站。\n② 進站 → 月台：認紫色 5 號線，搭往「傍花 방화／Banghwa」方向，下一站是「鐘路三街 종로3가」。不用轉車。\n③ 搭車 → 下車：約 50–60 分鐘，在「金浦機場 김포공항／Gimpo Int’l Airport」下車，不要坐到終點傍花。\n④ 車站 → 航廈：出閘後跟著「國際線 국제선／International Terminal」標示，步行約 10–20 分鐘到國際航廈，找長榮 EVA Air 報到櫃檯。",
         "Gimpo International Airport"
       ],
       [
@@ -752,13 +793,18 @@ const days = [
         "caption": "機場流程參考照（仁川），實際航班使用金浦",
         "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg"
       }
-    ]
+    ],
+    "meeting": {
+      "place": "PJ 酒店大廳",
+      "when": "15:15 集合取行李，15:30 出發",
+      "query": "호텔PJ 서울 중구 마른내로 71"
+    }
   }
 ];
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川|金浦|BR155/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure></article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure></article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
@@ -802,8 +848,36 @@ const packingGroups = [
   ],
   [
     "下個月｜2027 年 1 月",
-    "確認景點資訊、行李規格與旅遊 App",
+    "先聯繫醫美與韓服店；預約尚未開放時，記下開放日期再辦理。團體用餐與汗蒸幕先詢問。",
     [
+      [
+        "prep-clinic-reserve",
+        "預約 4/6 麗芬聚國際江南店：醫美人數、中文窗口、音波＋電波諮詢與時段"
+      ],
+      [
+        "prep-hanbok-reserve",
+        "預約 4/3 08:30 韓服租借：確認人數、尺寸、髮型與歸還時間"
+      ],
+      [
+        "prep-hanbok-photo",
+        "韓服拍攝：決定自行互拍，或另約攝影師（選配）"
+      ],
+      [
+        "prep-dior-reserve",
+        "查詢 Dior Seongsu 入店預約與開放日期；未預約可改外觀拍照、自由參觀"
+      ],
+      [
+        "prep-group-meals",
+        "詢問黃生家、一隻雞及韓牛／醬蟹餐廳：18 人能否預約、分桌與集合時間"
+      ],
+      [
+        "prep-sauna-group",
+        "詢問 SPAREX：18 人入場方式、營業時間及是否需團體預約"
+      ],
+      [
+        "prep-palace-guide",
+        "若加景福宮中文導覽，10 人以上團體先預約（選配）"
+      ],
       [
         "prep-palace",
         "確認景福宮休館日與開放時間（通常週二休館，節假日調整查官方公告）"
@@ -1025,17 +1099,19 @@ const packingMigrationKey='bunny-seoul-packing-grouped-v1';
 try{if(!localStorage.getItem(packingMigrationKey)){const previous=new Set(packed);const merged={"prep-passport":["prep-passport","doc-entry"],"prep-booking":["prep-booking","doc-ticket","doc-hotel"],"prep-offline":["prep-offline","doc-contact"],"clinic-confirm":["prep-clinic","clinic-confirm"],"clinic-record":["prep-history","clinic-record"],"care-cleanse":["care-cleanse","care-makeup"]};Object.entries(merged).forEach(([target,sources])=>{if(sources.every(id=>previous.has(id)))packed.add(target);else packed.delete(target);});if(previous.has('prep-connect'))['tech-esim','money-transit','tech-plug','clinic-aftercare'].forEach(id=>packed.add(id));localStorage.setItem(packingKey,JSON.stringify([...packed]));localStorage.setItem(packingMigrationKey,'1');}}catch{}
 const list=document.querySelector('#checklist');
 packingGroups.forEach(([title,note,items],groupIndex)=>{
- const details=document.createElement('details');details.className='packing-group';details.open=groupIndex===0;
+ const details=document.createElement('details');details.className='packing-group';details.open=groupIndex<2;
  const summary=document.createElement('summary');
  const heading=document.createElement('span');heading.textContent=title;
  const count=document.createElement('span');count.className='packing-count';summary.append(heading,count);details.append(summary);
  const hint=document.createElement('p');hint.className='small';hint.textContent=note;details.append(hint);
+ if(groupIndex===1){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['Dior 預約資訊','https://play.google.com/store/apps/details?id=com.Dior.Seongsu'],['景福宮導覽規則','https://royal.khs.go.kr/ENG/contents/E702000000.do']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
+
  items.forEach(([id,text])=>{const label=document.createElement('label');label.className='check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.packingId=id;checkbox.checked=packed.has(id);const span=document.createElement('span');span.textContent=text;label.append(checkbox,span);details.append(label);});list.append(details);
 });
 function progress(){const inputs=[...list.querySelectorAll('input[type="checkbox"]')];const selected=inputs.filter(input=>input.checked).map(input=>input.dataset.packingId);const total=inputs.length;document.querySelector('#progress-bar').style.width=(total?selected.length/total*100:0)+'%';document.querySelector('#progress-text').textContent=`已準備 ${selected.length} / ${total} 項；按個人需求勾選，選配項目可略過。`;list.querySelectorAll('.packing-group').forEach(group=>{const boxes=[...group.querySelectorAll('input')];group.querySelector('.packing-count').textContent=boxes.filter(input=>input.checked).length+' / '+boxes.length;});try{localStorage.setItem(packingKey,JSON.stringify(selected));}catch{}}
 list.addEventListener('change',progress);progress();
 const budgetFields=['airfare','hotel','food-budget','transit'];
-function budget(){const values=budgetFields.map(id=>{const n=Number(document.getElementById(id).value);return Number.isFinite(n)?Math.max(0,n):0});const total=values.reduce((a,b)=>a+b,0);const fmt=n=>'NT$ '+n.toLocaleString('en-US',{maximumFractionDigits:3});document.getElementById('total-twd').value=fmt(total);document.querySelectorAll('.budget-segment').forEach((el,i)=>el.style.width=(total?values[i]/total*100:0)+'%');document.getElementById('budget-bar').setAttribute('aria-label','預算比例：'+budgetFields.map((id,i)=>document.getElementById(id).closest('label').innerText.trim()+' '+fmt(values[i])).join('、'));}
+function budget(){const values=budgetFields.map(id=>{const n=Number(document.getElementById(id).value);return Number.isFinite(n)?Math.max(0,n):0});const total=values.reduce((a,b)=>a+b,0);const fmt=n=>'NT$ '+n.toLocaleString('en-US',{maximumFractionDigits:3});document.getElementById('total-twd').value='NT$ '+Math.round(total).toLocaleString('en-US');document.querySelectorAll('.budget-segment').forEach((el,i)=>el.style.width=(total?values[i]/total*100:0)+'%');document.getElementById('budget-bar').setAttribute('aria-label','預算比例：'+budgetFields.map((id,i)=>document.getElementById(id).closest('label').innerText.trim()+' '+fmt(values[i])).join('、'));}
 document.querySelectorAll('.budget input').forEach(i=>i.addEventListener('input',budget));budget();
 let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packingOpenBeforePrint=[...list.querySelectorAll('details')].map(d=>d.open);list.querySelectorAll('details').forEach(d=>d.open=true);panel.innerHTML=days.map((d,i)=>dayHTML(d,i)).join('')});window.addEventListener('afterprint',()=>{list.querySelectorAll('details').forEach((d,i)=>d.open=packingOpenBeforePrint[i]);selectDay(active);});
 
