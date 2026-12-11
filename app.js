@@ -890,7 +890,7 @@ const packingGroups = [
   ],
   [
     "2027 年 2 月",
-    "確認韓服租借與拍攝方式，依店家開放時程完成預約。",
+    "確認韓服租借與拍攝方式，依店家開放時程完成預約；購買旅遊 eSIM。",
     [
       [
         "prep-hanbok-reserve",
@@ -899,6 +899,10 @@ const packingGroups = [
       [
         "prep-hanbok-photo",
         "韓服拍攝：決定自行互拍，或另約攝影師（選配）"
+      ],
+      [
+        "prep-buy-esim",
+        "購買 eSIM"
       ]
     ]
   ],
