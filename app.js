@@ -788,11 +788,19 @@ const packingGroups = [
     [
       [
         "prep-passport",
-        "確認護照效期與台灣護照適用的入境文件"
+        "確認護照效期（護照到期日至少為 2027/10/2 或之後）"
       ],
       [
         "prep-booking",
-        "確認來回機票、五晚住宿與機場地鐵路線"
+        "確認來回機票"
+      ],
+      [
+        "prep-hotel-booking",
+        "確認五晚住宿"
+      ],
+      [
+        "prep-airport-subway",
+        "確認機場地鐵路線"
       ]
     ]
   ],
