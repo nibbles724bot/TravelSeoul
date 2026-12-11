@@ -463,10 +463,96 @@ const days = [
     ]
   },
   {
+    "name": "汝矣島賞櫻",
+    "area": "明洞・汝矣島輪中路",
+    "title": "留一天，慢慢看櫻花",
+    "desc": "4/5 上午到汝矣島輪中路，下午回明洞自由活動。4/7 晚上才搭機返台，當天不需取行李趕機場。2027 花期與活動待公告。",
+    "tags": [
+      "櫻花彈性安排",
+      "自由活動"
+    ],
+    "stops": [
+      [
+        "08:00",
+        "早餐，準備賞櫻",
+        "在飯店周邊吃早餐，依當天花況與人潮決定是否前往汝矣島。",
+        "Myeongdong Station"
+      ],
+      [
+        "09:30",
+        "汝矣島輪中路櫻花",
+        "本趟第二個重點賞櫻點：沿國會後方汝矣西路（輪中路／여의서로）散步。2027 花期、活動與交通管制待公告，不保證盛開。",
+        "여의서로 벚꽃길 국회의사당"
+      ],
+      [
+        "12:00",
+        "回明洞午餐",
+        "搭車回明洞／乙支路午餐，下午自由安排購物或咖啡。",
+        "Myeongdong Station"
+      ],
+      [
+        "14:00",
+        "明洞自由活動",
+        "各自採買、喝咖啡或回飯店，晚餐再依旅伴意願集合。",
+        "Olive Young Myeongdong"
+      ]
+    ],
+    "coords": [
+      [
+        37.561,
+        126.986
+      ],
+      [
+        37.533,
+        126.914
+      ],
+      [
+        37.561,
+        126.986
+      ],
+      [
+        37.563,
+        126.985
+      ]
+    ],
+    "transport": [
+      "飯店周邊早餐，步行約 5–15 分鐘",
+      "明洞／乙支路出發約 40–60 分鐘｜國會議事堂站 9 號線，出口及人潮管制以 NAVER／官方公告為準",
+      "汝矣島返明洞／乙支路約 40–60 分鐘",
+      "明洞商圈步行移動"
+    ],
+    "scenes": [
+      {
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+      },
+      {
+        "src": "assets/photos/yeouido.jpg",
+        "alt": "汝矣島櫻花實景，歷史照片不代表 2027 花況",
+        "caption": "汝矣島櫻花歷史實拍，非 2027 花況",
+        "source": "https://commons.wikimedia.org/wiki/File:Cherry_Blossom_in_Yeouido_Festival.jpg"
+      },
+      {
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+      },
+      {
+        "src": "assets/photos/myeongdong.jpg",
+        "alt": "明洞街區實景，非住宿房型",
+        "caption": "明洞街區實景，非住宿房型",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+      }
+    ]
+  },
+  {
     "name": "醫美與島山",
     "area": "江南・新論峴・島山・狎鷗亭",
     "title": "醫美與江南精品生活",
-    "desc": "上午安排麗芬聚國際江南店與新論峴附近午餐，下午集中 Alo、島山與狎鷗亭一帶，跨區優先短程計程車。COEX 仍為選配。",
+    "desc": "4/6 上午安排麗芬聚國際江南店與新論峴附近午餐，下午集中 Alo、島山與狎鷗亭一帶，跨區優先短程計程車。COEX 仍為選配。",
     "tags": [
       "半天醫美",
       "Alo 主要目標"
@@ -573,92 +659,6 @@ const days = [
         "alt": "COEX 星空圖書館實景",
         "caption": "COEX 星空圖書館實景",
         "source": "https://unsplash.com/photos/large-library-building-with-a-unique-design-ilaRoQpamu0"
-      },
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
-      }
-    ]
-  },
-  {
-    "name": "汝矣島賞櫻",
-    "area": "明洞・汝矣島輪中路",
-    "title": "留一天，慢慢看櫻花",
-    "desc": "4/6 上午到汝矣島輪中路，下午回明洞自由活動。4/7 晚上才搭機返台，當天不需取行李趕機場。2027 花期與活動待公告。",
-    "tags": [
-      "櫻花彈性安排",
-      "自由活動"
-    ],
-    "stops": [
-      [
-        "08:00",
-        "早餐，準備賞櫻",
-        "在飯店周邊吃早餐，依當天花況與人潮決定是否前往汝矣島。",
-        "Myeongdong Station"
-      ],
-      [
-        "09:30",
-        "汝矣島輪中路櫻花",
-        "本趟第二個重點賞櫻點：沿國會後方汝矣西路（輪中路／여의서로）散步。2027 花期、活動與交通管制待公告，不保證盛開。",
-        "여의서로 벚꽃길 국회의사당"
-      ],
-      [
-        "12:00",
-        "回明洞午餐",
-        "搭車回明洞／乙支路午餐，下午自由安排購物或咖啡。",
-        "Myeongdong Station"
-      ],
-      [
-        "14:00",
-        "明洞自由活動",
-        "各自採買、喝咖啡或回飯店，晚餐再依旅伴意願集合。",
-        "Olive Young Myeongdong"
-      ]
-    ],
-    "coords": [
-      [
-        37.561,
-        126.986
-      ],
-      [
-        37.533,
-        126.914
-      ],
-      [
-        37.561,
-        126.986
-      ],
-      [
-        37.563,
-        126.985
-      ]
-    ],
-    "transport": [
-      "飯店周邊早餐，步行約 5–15 分鐘",
-      "明洞／乙支路出發約 40–60 分鐘｜國會議事堂站 9 號線，出口及人潮管制以 NAVER／官方公告為準",
-      "汝矣島返明洞／乙支路約 40–60 分鐘",
-      "明洞商圈步行移動"
-    ],
-    "scenes": [
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
-      },
-      {
-        "src": "assets/photos/yeouido.jpg",
-        "alt": "汝矣島櫻花實景，歷史照片不代表 2027 花況",
-        "caption": "汝矣島櫻花歷史實拍，非 2027 花況",
-        "source": "https://commons.wikimedia.org/wiki/File:Cherry_Blossom_in_Yeouido_Festival.jpg"
-      },
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       },
       {
         "src": "assets/photos/myeongdong.jpg",
@@ -966,7 +966,7 @@ const packingGroups = [
   ],
   [
     "醫美當日準備",
-    "第 4 天前確認，第 6 天返程需先告知診所",
+    "第 5 天前確認，第 6 天返程需先告知診所",
     [
       [
         "clinic-confirm",
