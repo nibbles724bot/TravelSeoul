@@ -797,10 +797,6 @@ const packingGroups = [
       [
         "prep-hotel-booking",
         "確認五晚住宿"
-      ],
-      [
-        "prep-airport-subway",
-        "確認機場地鐵路線"
       ]
     ]
   ],
@@ -819,6 +815,10 @@ const packingGroups = [
       [
         "tech-app",
         "NAVER Map、翻譯與航空公司 App"
+      ],
+      [
+        "prep-airport-subway",
+        "確認機場地鐵路線"
       ]
     ]
   ],
