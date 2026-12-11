@@ -1,5 +1,21 @@
 'use strict';
 (() => {
+  const menuButton = document.querySelector('.mobile-menu-toggle');
+  const mainNavigation = document.getElementById('main-navigation');
+  if (menuButton && mainNavigation) {
+    const mobile = window.matchMedia('(max-width: 600px)');
+    function setMenu(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.querySelector('span').textContent = open ? '−' : '＋';
+      mainNavigation.hidden = mobile.matches && !open;
+    }
+    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    mainNavigation.addEventListener('click', event => {
+      if (mobile.matches && event.target.closest('a')) setMenu(false);
+    });
+    mobile.addEventListener('change', () => setMenu(false));
+    setMenu(false);
+  }
   const panels = [...document.querySelectorAll('[data-page-view]')];
   if (!panels.length) return;
   const names = new Set(panels.map(panel => panel.dataset.pageView));
