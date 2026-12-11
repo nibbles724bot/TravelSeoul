@@ -1126,3 +1126,18 @@ function updateDates(){const base=new Date(departureDate+'T00:00:00Z');tabs.quer
 selectDay(0);
 
 document.addEventListener('pageviewchange',event=>{if(event.detail.view==='journey')selectDay(active);});
+
+// Calendar-day countdown uses Taiwan time, independent of the viewer's timezone.
+function daysUntilDeparture(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const value=type=>Number(parts.find(part=>part.type===type).value);
+  return Math.round((Date.parse(departureDate+'T00:00:00Z')-Date.UTC(value('year'),value('month')-1,value('day')))/86400000);
+}
+function updateDepartureCountdown(){
+  const remaining=daysUntilDeparture();
+  document.getElementById('countdown-label').textContent=remaining>0?'距離出發':remaining===0?'今天出發':'已出發';
+  document.getElementById('countdown-value').textContent=remaining>0?`${remaining} 天`:remaining===0?'出發日':`${-remaining} 天`;
+}
+updateDepartureCountdown();
+setInterval(updateDepartureCountdown,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDepartureCountdown();});
