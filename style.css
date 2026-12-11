@@ -66,3 +66,5 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
 @media print{.mobile-menu-toggle{display:none!important}#journey .day-layout{display:block}#journey .day-summary{position:static}#journey .stop{grid-template-columns:50px minmax(0,1fr) 125px}#journey .weather-disclosure:not([open]) .weather-body{display:block}#journey .place-scene{grid-column:auto}}
 
 #journey .day-tab>span{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}#journey .day-tab small{font-size:10px;font-weight:600}#journey .day-tab time{font:inherit;font-weight:600;white-space:nowrap}@media(max-width:600px){#journey .day-tab>span{display:flex;flex-direction:column;gap:1px;line-height:1.5}#journey .day-tab small{font-size:9px;letter-spacing:.6px}#journey .day-tab time{font-size:12px}#journey .day-tab{min-height:86px}#journey .day-tab b{font-size:12px}}
+
+.airport-return{margin:32px 0;padding-top:24px;border-top:1px solid #ead7e0}.airport-return ol{padding-left:22px;line-height:1.9}.airport-return li+li{margin-top:12px}

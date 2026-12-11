@@ -693,7 +693,7 @@ const days = [
       [
         "16:30",
         "取行李，前往金浦機場",
-        "回飯店取行李後前往金浦國際航廈，預留交通與報到時間；目標約 17:30–18:00 抵達。",
+        "16:30 從 PJ 酒店出發，回程搭 5 號線直達金浦，目標約 18:00 抵達國際航廈。\n① 飯店 → 車站：步行約 5–10 分鐘到「乙支路四街 을지로4가」10 號入口；帶行李可依電梯標示進站。\n② 進站 → 月台：認紫色 5 號線，搭往「傍花 방화／Banghwa」方向，下一站是「鐘路三街 종로3가」。不用轉車。\n③ 搭車 → 下車：約 50–60 分鐘，在「金浦機場 김포공항／Gimpo Int’l Airport」下車，不要坐到終點傍花。\n④ 車站 → 航廈：出閘後跟著「國際線 국제선／International Terminal」標示，步行約 10–20 分鐘到國際航廈，找長榮 EVA Air 報到櫃檯。",
         "Gimpo International Airport"
       ],
       [
@@ -724,7 +724,7 @@ const days = [
     "transport": [
       "飯店退房、寄放行李",
       "飯店周邊步行約 5–15 分鐘",
-      "PJ／明洞至金浦約 50–70 分鐘，另留緩衝｜2 號線至弘大入口轉機場鐵路",
+      "PJ 步行 5–10 分鐘 → 乙支路四街站 5 號線（傍花方向）→ 金浦機場站 → 步行 10–20 分鐘至國際航廈；全程預留 75–100 分鐘",
       "金浦國際航廈出境；台灣時間 21:55 抵達松山"
     ],
     "scenes": [
@@ -758,7 +758,7 @@ const days = [
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|仁川|金浦|BR155/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4><p>${s[2]}</p><p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure></article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){return `<div class="day-layout"><div class="day-summary"><div class="day-number">0${i+1}</div><h3>${d.title}</h3><p>${d.area}</p><p>${d.desc}</p>${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="timeline">${d.stops.map((s,n)=>`<article class="stop"><time>${s[0]}</time><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div><figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure></article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
