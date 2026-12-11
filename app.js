@@ -12,7 +12,7 @@ const days = [
       [
         "12:50",
         "抵達金浦，前往市區",
-        "長榮 BR156：4/2 松山 09:20 出發、金浦 12:50 抵達（當地時間）。領行李後前往 PJ／明洞飯店。",
+        "長榮 BR156：4/2 松山 09:20 出發、金浦 12:50 抵達（當地時間）。出關領行李後，搭 5 號線直達乙支路四街站，從 10 號出口步行到 PJ 酒店；完整步驟見「機場交通」。",
         "Gimpo International Airport"
       ],
       [
@@ -63,7 +63,7 @@ const days = [
       ]
     ],
     "transport": [
-      "金浦機場至市區約 50–70 分鐘｜機場鐵路至弘大入口轉 2 號線往乙支路三街／四街，依飯店選擇",
+      "金浦機場站搭 5 號線直達乙支路四街｜10 號出口步行約 5–10 分鐘至 PJ；出關後全程先抓 75–100 分鐘",
       "飯店周邊步行約 5–15 分鐘｜明洞站，出口依住宿",
       "明洞商圈步行約 5–15 分鐘｜明洞站",
       "明洞商圈步行約 5–15 分鐘｜乙支路入口站 2 號線，出口以 NAVER 為準",
@@ -1020,4 +1020,3 @@ function updateDates(){const base=new Date(departureDate+'T00:00:00Z');tabs.quer
 selectDay(0);
 
 document.addEventListener('pageviewchange',event=>{if(event.detail.view==='journey')selectDay(active);});
-
