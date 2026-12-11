@@ -783,36 +783,48 @@ let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('b
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
 const packingGroups = [
   [
-    "行前與返程待辦",
-    "先完成預訂與確認，最後核對返程資訊",
+    "這個月｜2026 年 12 月",
+    "先確認證件、機票與住宿安排",
     [
       [
         "prep-passport",
         "確認護照效期與台灣護照適用的入境文件"
       ],
       [
-        "prep-arrival-card",
-        "3/31–4/1 完成韓國電子入境卡（4/2 入境，依適用資格填寫）"
-      ],
+        "prep-booking",
+        "確認來回機票、五晚住宿與機場地鐵路線"
+      ]
+    ]
+  ],
+  [
+    "下個月｜2027 年 1 月",
+    "確認景點資訊、行李規格與旅遊 App",
+    [
       [
         "prep-palace",
         "確認景福宮休館日與開放時間（通常週二休館，節假日調整查官方公告）"
-      ],
-      [
-        "prep-booking",
-        "確認來回機票、五晚住宿與機場接送"
       ],
       [
         "prep-baggage",
         "確認來回托運額度、手提行李與電池攜帶規定"
       ],
       [
-        "prep-offline",
-        "離線備份飯店、診所及緊急聯絡資訊"
-      ],
-      [
         "tech-app",
         "NAVER Map、翻譯與航空公司 App"
+      ]
+    ]
+  ],
+  [
+    "出發前｜2027 年 3 月底–4 月",
+    "電子入境卡留到有效期間內辦理，其餘在出發前完成",
+    [
+      [
+        "prep-arrival-card",
+        "3/31–4/1 完成韓國電子入境卡（4/2 入境，依適用資格填寫）"
+      ],
+      [
+        "prep-offline",
+        "離線備份飯店、診所及緊急聯絡資訊"
       ],
       [
         "tech-backup",
