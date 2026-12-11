@@ -119,3 +119,5 @@
 @media(max-width:600px){.hotel-cost-summary,.hotel-route-summary{font-size:14px}}
 
 .room-assignment{margin-top:32px}.room-assignment h3{margin-bottom:16px}.room-assignment .room-plan-table th:first-child{width:40%}
+
+.room-guests{display:block;margin-top:8px;color:var(--berry,#83556b);font-size:1rem;font-weight:600;line-height:1.6}
