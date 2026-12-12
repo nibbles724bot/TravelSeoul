@@ -833,10 +833,6 @@ const packingGroups = [
         "確認景福宮休館日與開放時間（通常週二休館，節假日調整查官方公告）"
       ],
       [
-        "prep-baggage",
-        "確認來回托運額度、手提行李與電池攜帶規定"
-      ],
-      [
         "tech-app",
         "NAVER Map、翻譯與航空公司 App"
       ]
@@ -1071,7 +1067,7 @@ packingGroups.forEach(([title,note,items],groupIndex)=>{
  if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['Dior 預約資訊','https://play.google.com/store/apps/details?id=com.Dior.Seongsu'],['景福宮導覽規則','https://royal.khs.go.kr/ENG/contents/E702000000.do']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
 
  items.forEach(([id,text])=>{const label=document.createElement('label');label.className='check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.packingId=id;checkbox.checked=packed.has(id);const span=document.createElement('span');span.textContent=text;label.append(checkbox,span);details.append(label);
-   if (id === 'prep-baggage') details.append(document.getElementById('baggage-guide'));
+   if (id === 'prep-palace') details.append(document.getElementById('baggage-guide'));
  });list.append(details);
 });
 function progress(){const inputs=[...list.querySelectorAll('input[type="checkbox"]')];const selected=inputs.filter(input=>input.checked).map(input=>input.dataset.packingId);const total=inputs.length;document.querySelector('#progress-bar').style.width=(total?selected.length/total*100:0)+'%';document.querySelector('#progress-text').textContent=`已準備 ${selected.length} / ${total} 項；按個人需求勾選，選配項目可略過。`;list.querySelectorAll('.packing-group').forEach(group=>{const boxes=[...group.querySelectorAll('input')];group.querySelector('.packing-count').textContent=boxes.filter(input=>input.checked).length+' / '+boxes.length;});try{localStorage.setItem(packingKey,JSON.stringify(selected));}catch{}}
