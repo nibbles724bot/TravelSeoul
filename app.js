@@ -1019,10 +1019,6 @@ const packingGroups = [
         "麗芬聚國際江南店預約確認、中文窗口與韓文地址"
       ],
       [
-        "clinic-questions",
-        "寫下下顎線、雙下巴目標與預算問題"
-      ],
-      [
         "clinic-cover",
         "帽子"
       ],
