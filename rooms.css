@@ -1,123 +1,23 @@
-.room-plan{border-top:1px solid #ead4dd}.room-table-wrap{border:1px solid #e9d7df;border-radius:12px;overflow:hidden;background:#fffdfc}.room-plan-table{width:100%;border-collapse:collapse;font-size:16px}.room-plan-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.room-plan-table th,.room-plan-table td{padding:16px 22px;text-align:left;border-bottom:1px solid #ecdee3}.room-plan-table thead{background:#f7eaf0;color:#775166}.room-plan-table tbody th{font-weight:400}.room-plan-table td,.room-plan-table thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.room-plan-table tfoot{background:#f0f2e9;color:#52684b;font-weight:700}.room-plan-table tfoot th,.room-plan-table tfoot td{border-bottom:0}@media(max-width:600px){.room-plan-table th,.room-plan-table td{padding:14px 16px}.room-plan .section-head>p{line-height:1.8}}
+.room-plan{border-top:1px solid #ead4dd}
+.room-table-wrap{border:1px solid #e9d7df;border-radius:12px;overflow:hidden;background:#fffdfc}
+.room-plan-table{width:100%;border-collapse:collapse;font-size:16px}
+.room-plan-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.room-plan-table th,.room-plan-table td{padding:16px 22px;text-align:left;border-bottom:1px solid #ecdee3}
+.room-plan-table thead{background:#f7eaf0;color:#775166}
+.room-plan-table tbody th{font-weight:400}
+.room-plan-table td,.room-plan-table thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.room-plan-table tfoot{background:#f0f2e9;color:#52684b;font-weight:700}
+.room-plan-table tfoot th,.room-plan-table tfoot td{border-bottom:0}
 
-.hotel-option{margin-top:28px;padding:26px;border:1px solid #e9d7df;border-radius:12px;background:#fffdfc}.hotel-option-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.hotel-option h3{font-size:25px;margin:0;line-height:1.5;color:#704356}.hotel-option-head .eyebrow{margin-bottom:5px}.hotel-option-head p:last-child{margin:6px 0 0;font-size:14px;color:#7b7075}.hotel-booking{padding:10px 18px;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}.hotel-prices{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}.hotel-price{padding:20px;background:#f7eaf0;border-radius:9px}.hotel-price-alternate{background:#f0f2e9}.hotel-price>span{font-size:14px;color:#7b7075}.hotel-total{margin:8px 0 4px;font-size:16px;font-variant-numeric:tabular-nums}.hotel-price>strong{font-size:27px;color:#704356;line-height:1.6;font-variant-numeric:tabular-nums}.hotel-price-alternate>strong{color:#52684b}.hotel-price small{font-size:14px;font-weight:400;margin-left:5px;white-space:nowrap}.hotel-formula{font-size:14px;color:#7b7075;margin:18px 0 10px}.hotel-option>.small{margin:0;color:#8a7a82}@media(max-width:680px){.hotel-option{padding:20px}.hotel-prices{grid-template-columns:1fr;gap:12px}.hotel-price{padding:18px}.hotel-price>strong{font-size:25px}.hotel-option h3{font-size:23px}}
-
-.rooms-page h1{font-size:clamp(29px,3.2vw,42px);line-height:1.4;letter-spacing:-1px;margin:0 0 14px}.rooms-page .room-plan{border-top:0}.rooms-page nav a[aria-current=page]{color:#a64767;font-weight:700}.hotel-access{max-width:1142px;margin:0 auto 60px;padding:0 0 30px}.hotel-access .section-head{padding-top:30px;border-top:1px solid #e9d7df}.hotel-access h2{font-size:30px;line-height:1.4;margin:0;color:#41383c}.access-intro{max-width:800px;color:#75686e}.station-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:25px 0}.station-grid article{padding:22px;background:#f7eef2;border-radius:10px}.station-grid article+article{background:#f0f2e9}.station-grid h3{font-size:20px;margin:0 0 12px}.station-grid strong{font-size:16px}.station-grid article>p:last-child{font-size:14px;color:#75686e;margin-bottom:0}.station-lines{display:flex;gap:8px;margin:0 0 14px}.line-chip{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:3px 9px;color:#fff}.line-2{background:#16834b}.line-3{background:#c8571c}.line-4{background:#1879a4}.line-5{background:#8353a3}.hotel-route-table td{white-space:normal;text-align:left}.hotel-route-table th:first-child{width:23%}.hotel-route-table thead th:last-child{text-align:left}.hotel-address{display:flex;flex-wrap:wrap;gap:60px;padding:10px 0}.hotel-address p{font-size:14px;color:#75686e}.hotel-address strong{color:#775166}.access-sources{color:#8a7a82;line-height:1.8}.route-table-wrap{margin-top:24px}@media(max-width:1210px){.hotel-access{margin-left:34px;margin-right:34px}}@media(max-width:600px){.hotel-access{margin-left:24px;margin-right:24px}.hotel-access h2{font-size:26px}.station-grid{grid-template-columns:1fr;gap:14px}.hotel-route-table th,.hotel-route-table td{font-size:14px;padding:13px 12px}.hotel-route-table th:first-child{width:28%}.hotel-address{gap:16px 35px}}@media print{.rooms-page .room-plan,.hotel-access{break-inside:auto}.hotel-option,.station-grid article{break-inside:avoid}.hotel-access{margin:0}}
-
-.rooms-intro{padding-bottom:20px}.rooms-intro .section-head{margin-bottom:0}.room-view-nav{max-width:1142px;margin:0 auto 28px;display:flex;gap:8px;border-bottom:1px solid #e9d7df;flex-wrap:wrap}.room-view-nav a{padding:12px 20px;color:#7b7075;text-decoration:none;font-size:15px;border-bottom:3px solid transparent}.room-view-nav a[aria-current=page]{color:#a64767;border-bottom-color:#a64767;font-weight:700}.rooms-page [data-page-view]{padding-top:12px}.rooms-page .room-plan{padding-bottom:60px}.room-panel-title{font-size:24px!important;margin-bottom:20px!important}.room-hotel-panel .hotel-option{margin-top:0}.hotel-access .section-head{border-top:0;padding-top:0}.rooms-page main{min-height:65vh}@media(max-width:1210px){.room-view-nav{margin-left:34px;margin-right:34px}}@media(max-width:600px){.room-view-nav{margin-left:24px;margin-right:24px;gap:0}.room-view-nav a{padding:10px 12px;font-size:14px}}
-
-.skypark-panel .hotel-option h2{font-size:25px;margin:0;line-height:1.5;color:#704356}.skypark-lead{font-size:20px;font-weight:700;color:#52684b;margin:24px 0 10px}.skypark-panel>.room-panel-title{margin-top:36px}.skypark-panel .access-intro{margin-bottom:0}@media(max-width:600px){.skypark-panel .hotel-option h2{font-size:23px}.skypark-lead{font-size:18px}}
-
-.hotel-comparison{padding-bottom:45px}.hotel-comparison .room-panel-title{margin-bottom:6px!important}.compare-context{font-size:14px;color:#7b7075;margin:0 0 20px}.comparison-scroll{overflow-x:auto;border:1px solid #e6d4dd;border-radius:12px;background:#fffdfc}.hotel-compare-table{width:100%;min-width:850px;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.65;table-layout:fixed}.hotel-compare-table .compare-label{width:15%}.hotel-compare-table th,.hotel-compare-table td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid #ecdee3;border-right:1px solid #ecdee3;overflow-wrap:anywhere}.hotel-compare-table tr>*:last-child{border-right:0}.hotel-compare-table tbody tr:last-child>*{border-bottom:0}.hotel-compare-table thead th{background:#f7eaf0;color:#704356;font-size:17px;font-weight:700;padding-top:20px;padding-bottom:20px}.hotel-compare-table tbody th{background:#faf3f6;color:#775166;font-weight:600}.hotel-compare-table small{display:block;font-size:12px;font-weight:400;color:#81737b;margin-top:5px}.hotel-compare-table td strong{font-variant-numeric:tabular-nums}.hotel-compare-table .compare-price{font-size:22px;color:#704356}.hotel-compare-table tbody tr:nth-child(2) td{background:#f2f4ed}.hotel-compare-table .line-chip{padding:2px 7px}.compare-booking{display:inline-block;font-size:12px;line-height:1.6;white-space:normal}.compare-notes{color:#8a7a82;line-height:1.8;margin:14px 0 0}.compare-mobile-hint{display:none}.pending-price{color:#877b81}@media(max-width:900px){.compare-mobile-hint{display:block;font-size:12px;color:#8a7a82;margin:0 0 10px}.hotel-compare-table tbody th,.hotel-compare-table thead th:first-child{position:sticky;left:0;z-index:1}.hotel-compare-table th,.hotel-compare-table td{padding:12px 14px}}@media print{.comparison-scroll{overflow:visible}.hotel-compare-table{min-width:0;font-size:10px}.hotel-compare-table th,.hotel-compare-table td{padding:6px}.hotel-compare-table thead th{font-size:12px}.hotel-compare-table .compare-price{font-size:15px}.compare-mobile-hint{display:none}}
-.hotel-compare-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-
-.stay-cost-chart{margin:24px 0 30px;padding:24px 28px;border:1px solid #e6d4dd;border-radius:12px;background:#fffdfc}.stay-cost-chart figcaption{font-size:20px;font-weight:700;color:#704356;margin-bottom:22px}.stay-cost-chart figcaption span{display:block;font-size:13px;font-weight:400;color:#81737b;margin-top:4px}.stay-cost-item+.stay-cost-item{margin-top:18px}.stay-cost-label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:16px}.stay-cost-label>span{font-variant-numeric:tabular-nums;white-space:nowrap}.stay-cost-track{height:10px;border-radius:10px;background:#f1eeef;overflow:hidden;margin:8px 0 5px}.stay-cost-track>span{display:block;height:100%;background:#b4a2ac;border-radius:10px}.stay-cost-item.lowest .stay-cost-track>span{background:#829b7a}.stay-cost-item>p{font-size:12px;color:#81737b;margin:0}.stay-cost-item.lowest>p{color:#52684b}@media(max-width:600px){.stay-cost-chart{padding:20px 16px}.stay-cost-label{font-size:14px;gap:10px}.stay-cost-chart figcaption{font-size:18px}}@media print{.stay-cost-chart{break-inside:avoid}.stay-cost-track{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-
-.pj-recommendation{margin:20px 0 26px;padding:22px 26px;background:#f0f2e9;border:1px solid #dce3d4;border-radius:12px}.pj-recommendation h3{margin:0 0 14px;font-size:21px;color:#52684b}.pj-recommendation ul{display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;list-style:none;margin:0;padding:0}.pj-recommendation li{font-size:15px}.pj-recommendation li:before{content:'✓';display:inline-block;color:#52684b;font-weight:700;margin-right:10px}.room-reference{margin-top:26px;border-top:1px solid #e6d4dd;padding-top:18px}.room-reference summary{cursor:pointer;color:#704356;font-weight:600}.room-reference img,.room-space-reference{display:block;width:100%;height:auto;margin-top:18px;border-radius:12px}.space-photo-title{margin:32px 0 12px;font-size:23px;color:#704356}@media(max-width:600px){.pj-recommendation{padding:20px}.pj-recommendation ul{grid-template-columns:1fr}.pj-recommendation h3{font-size:19px}}
-
-.hotel-compare-table .compare-group th{background:#e9eede;color:#52684b;font-size:14px;letter-spacing:.08em;padding:11px 18px;border-right:0}.hotel-compare-table .compare-group~tr:nth-child(2) td{background:#fffdfc}.hotel-compare-table tbody tr:has(.compare-price) td{background:#f2f4ed}.hotel-comparison>.pj-recommendation{margin-top:28px}
-
-.hotel-compare-table{min-width:1100px}.hotel-compare-table .compare-label{width:14%}.ibis-quote-note{font-size:13px;color:#81737b;line-height:1.7;margin:0 0 18px}.hotel-compare-table thead th{font-size:16px}.hotel-compare-table th,.hotel-compare-table td{padding-left:15px;padding-right:15px}.compare-booking-link a{display:inline-block;margin-top:8px}@media print{.hotel-compare-table{min-width:0}.hotel-compare-table thead th{font-size:10px}.hotel-compare-table th,.hotel-compare-table td{padding:5px}}
-
-.compare-booking-link{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}.compare-booking-link a{margin-top:0;min-height:30px;padding:4px 9px;font-size:12px;line-height:1.6}@media print{.compare-booking-link{gap:3px}.compare-booking-link a{font-size:9px;padding:2px 5px;min-height:0}}
-
-.hotel-compare-table{min-width:2100px}.hotel-compare-table th,.hotel-compare-table td{min-width:245px}.hotel-compare-table th:first-child{min-width:150px}.compare-table-scroll{overflow-x:auto;border:1px solid #eadde2;border-radius:12px}.lodging-notes{margin-top:24px;padding:20px 24px;background:#eef2e8;border-radius:12px}.lodging-notes h3{margin-top:0}.lodging-notes p:last-child{margin-bottom:0}
-
-@media print{.hotel-compare-table{min-width:0;width:100%}.hotel-compare-table th,.hotel-compare-table td{min-width:0;font-size:8px;padding:4px}.compare-table-scroll{overflow:visible;border:0}}
-
-/* Fit every hotel on desktop; show complete labelled values on smaller screens. */
-.rooms-page .hotel-comparison{width:calc(100% - 48px);max-width:1800px;margin-left:auto;margin-right:auto}
-.compare-table-scroll{overflow:visible;min-width:0}
-.hotel-compare-table{width:100%;min-width:0;table-layout:fixed}
-.hotel-compare-table th,.hotel-compare-table td{min-width:0;padding:14px 10px;white-space:normal;overflow-wrap:anywhere}
-.hotel-compare-table thead th{font-size:15px}
-.hotel-compare-table th:first-child{min-width:0;width:120px}
-.hotel-compare-table .compare-booking-link{align-items:stretch}
-.hotel-compare-table .compare-booking-link a{max-width:100%;text-align:center}
-@media screen and (max-width:1100px){
- .hotel-compare-table,.hotel-compare-table thead,.hotel-compare-table tbody{display:block;width:100%}
- .hotel-compare-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .hotel-compare-table thead th:first-child{display:none}
- .hotel-compare-table th,.hotel-compare-table td{display:block;position:static!important;width:auto!important;min-width:0;padding:16px}
- .hotel-compare-table tbody th{grid-column:1/-1;font-size:16px}
- .hotel-compare-table td::before{content:attr(data-hotel);display:block;color:#775166;font-weight:700;font-size:14px;margin-bottom:6px}
- .hotel-compare-table .compare-group{display:block}
- .hotel-compare-table .compare-group th{padding:14px 16px;font-size:16px}
- .hotel-compare-table thead th{border-bottom:1px solid #ecdee3}
- .hotel-compare-table .compare-booking-link{flex-direction:row;flex-wrap:wrap}
+.rooms-page main { max-width: 960px; margin: auto; }
+.rooms-page h1 { font-size: clamp(32px, 6vw, 56px); margin: 0; }
+.stay-details { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; padding: 24px; background: #f7eaf0; border-radius: 16px; }
+.stay-details h2 { font-size: 20px; margin: 0; }
+.stay-details a { color: #775166; text-decoration: underline; }
+.room-guests { display: block; color: #775166; font-size: .9em; }
+@media (max-width: 650px) {
+  .stay-details { grid-template-columns: 1fr; }
+  .room-plan-table { font-size: 14px; }
+  .room-plan-table th, .room-plan-table td { padding: 12px 7px; }
+  .room-plan-table td { white-space: nowrap; }
 }
-@media screen and (max-width:600px){
- .rooms-page .hotel-comparison{width:calc(100% - 32px)}
- .hotel-compare-table tr{grid-template-columns:minmax(0,1fr)}
- .hotel-compare-table th,.hotel-compare-table td{border-right:0}
- .stay-cost-label{flex-wrap:wrap;gap:2px 12px}
-}
-.rooms-page .room-view-nav{width:calc(100% - 48px);max-width:1142px;margin-left:auto;margin-right:auto;min-width:0}
-@media(max-width:600px){.rooms-page .room-view-nav{width:calc(100% - 32px)}}
-/* Keep hotel identities visible while comparing long desktop tables. */
-@media screen and (min-width:1101px){.hotel-compare-table thead{position:sticky;top:0;z-index:10}.hotel-compare-table thead th{box-shadow:0 2px 0 #dfcbd5}}
-@media print{.hotel-compare-table thead{position:static;display:table-header-group}}
-
-.line-1{background:#0052a4}.compare-line-chips{display:flex;flex-wrap:wrap;gap:5px}.hotel-compare-table .compare-line-chips .line-chip{white-space:nowrap;padding:2px 7px;font-size:13px;line-height:1.7}
-
-/* Compact, label/value comparison rows on phones. */
-.compare-cell-value{min-width:0}
-@media screen and (max-width:600px){
- .rooms-page .rooms-intro{padding:26px 20px 12px}
- .rooms-page .rooms-intro h1{font-size:28px;margin-bottom:8px}
- .rooms-page .rooms-intro .section-head{gap:12px}
- .rooms-page .rooms-intro .section-head>p{font-size:14px}
- .rooms-page .room-view-nav{margin-bottom:20px}
- .rooms-page .hotel-comparison{width:calc(100% - 24px);padding-left:0;padding-right:0}
- .compare-context{font-size:14px;margin-bottom:14px}
- .stay-cost-chart{margin:14px 0 20px;padding:18px 14px}
- .stay-cost-chart figcaption{font-size:18px;margin-bottom:16px}
- .stay-cost-item+.stay-cost-item{margin-top:14px}
- .stay-cost-label{font-size:14px;line-height:1.45}
- .stay-cost-track{height:7px;margin-top:6px}
- .compare-scroll-hint{font-size:14px;margin-bottom:12px}
- .hotel-compare-table thead th{padding:14px;font-size:15px;line-height:1.5}
- .hotel-compare-table thead small{margin-top:3px;line-height:1.4}
- .hotel-compare-table .compare-booking-link{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
- .hotel-compare-table .compare-booking-link a{display:flex;align-items:center;justify-content:center;margin:0;min-height:44px;padding:6px 4px;font-size:12px;line-height:1.35}
- .hotel-compare-table tbody tr{display:block}
- .hotel-compare-table tbody tr:not(.compare-group)>th{position:sticky!important;top:0;z-index:2;width:100%!important;padding:11px 14px;font-size:15px;line-height:1.5;background:#f7eaf0;box-shadow:0 1px 0 #eadde2}
- .hotel-compare-table tbody td{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);column-gap:14px;align-items:start;padding:12px 14px;min-height:54px;font-size:14px;line-height:1.5}
- .hotel-compare-table tbody td::before{margin:0;color:#775166;font-size:14px;font-weight:500;line-height:1.5;text-wrap:pretty}
- .hotel-compare-table .compare-cell-value{grid-column:2;font-size:14px;line-height:1.55}
- .hotel-compare-table .compare-cell-value small{font-size:12px;line-height:1.5;margin-top:4px}
- .hotel-compare-table .compare-money-row td{align-items:center}
- .hotel-compare-table .compare-money-row .compare-cell-value{text-align:right;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
- .hotel-compare-table .compare-group th{padding:12px 14px;font-size:15px;letter-spacing:0;line-height:1.5}
- .hotel-compare-table .compare-line-chips{gap:4px}
- .hotel-compare-table .compare-line-chips .line-chip{font-size:12px;padding:2px 6px}
- .hotel-traffic-sources{font-size:13px;padding:0 4px}
-}
-@media screen and (max-width:600px){.hotel-compare-table .compare-booking-link a{grid-column:auto;grid-row:auto;width:100%;justify-self:stretch}}
-
-.compare-verdict{margin:0 0 20px;padding:12px 16px;border-left:3px solid #829b7a;background:#f0f3ec;color:#4b5546;font-size:15px;line-height:1.8;text-wrap:pretty}.compare-verdict strong{font-weight:700}@media(max-width:600px){.compare-verdict{padding:11px 13px;margin-bottom:16px;font-size:14px}}
-/* Recommendation colors remain consistent across cost, space and score graphics. */
-.stay-cost-track>span,.space-bar-track>span,.score-track>span{background:#9eaab9}
-.stay-cost-item.is-value .stay-cost-track>span,.space-bar-row.is-value .space-bar-track>span,.score-item.is-value .score-track>span{background:#138779}
-.stay-cost-item.is-shopping .stay-cost-track>span{background:#5483b1}
-.quick-comparison{margin:28px 0}.quick-comparison h2{font-size:21px;line-height:1.5;margin:0 0 14px}.quick-comparison h2 small{font-size:13px;font-weight:400;color:#81737b;margin-left:8px}
-.hotel-cost-summary,.hotel-route-summary{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;line-height:1.6}
-.hotel-cost-summary th,.hotel-cost-summary td,.hotel-route-summary th,.hotel-route-summary td{padding:12px 10px;border-bottom:1px solid #eadde2;vertical-align:top;text-align:left;overflow-wrap:anywhere}
-.hotel-cost-summary th:first-child{width:36%}.hotel-cost-summary th:last-child{width:16%}.hotel-cost-summary td,.hotel-cost-summary thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.hotel-cost-summary tbody th,.hotel-route-summary tbody th{font-weight:400}.hotel-cost-summary .is-value>*{font-weight:700;background:#eff5f1}.hotel-route-summary th:first-child{width:28%}.hotel-route-summary .is-value>*{font-weight:600;background:#eff5f1}
-.hotel-review{max-width:1142px;width:calc(100% - 48px);margin:auto}.hotel-review>h2,.subjective-score h2{font-size:25px;margin:0 0 20px}.hotel-review-list{margin-bottom:36px}.hotel-review-item{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:36px;padding:26px 0;border-bottom:1px solid #eadde2}.hotel-review-heading .eyebrow{margin:0 0 6px;font-size:13px;color:#81737b;letter-spacing:0}.hotel-review-heading h3{margin:0 0 6px;font-size:23px;color:#704356}.hotel-review-heading p{margin:5px 0;font-size:14px;color:#81737b}.hotel-review-heading .review-total{font-size:25px;font-variant-numeric:tabular-nums;color:#138779}.hotel-review-heading .review-rating{font-size:13px}.hotel-review-item ul{padding-left:20px;margin:6px 0;line-height:1.8}.hotel-review-item li+li{margin-top:6px}
-.score-chart{border:1px solid #eadde2;border-radius:12px;background:#fffdfc;padding:22px}.score-item+.score-item{margin-top:18px}.score-item>div:first-child{display:flex;justify-content:space-between;gap:16px;font-size:15px}.score-item strong{font-weight:600}.score-item>div:first-child>span{font-variant-numeric:tabular-nums}.score-track{height:9px;background:#f0eeee;border-radius:8px;margin-top:7px;overflow:hidden}.score-track>span{display:block;height:100%;border-radius:8px}
-.room-space-chart{padding:24px;border:1px solid #eadde2;border-radius:12px;margin:0 0 24px;background:#fffdfc}.room-space-chart>h2{font-size:24px;margin:0 0 20px}.space-chart-group+.space-chart-group{margin-top:24px;padding-top:20px;border-top:1px solid #eadde2}.space-chart-group h3{font-size:17px;margin:0 0 14px}.space-bar-row{display:grid;grid-template-columns:115px minmax(0,1fr) 60px;align-items:center;gap:10px;margin:10px 0;font-size:14px}.space-bar-row strong{font-weight:500;font-variant-numeric:tabular-nums}.space-bar-track{height:20px;border-radius:5px;background:#f0eeee;overflow:hidden}.space-bar-track>span{height:100%;display:block;border-radius:5px}.room-photo-comparison{margin:24px 0 32px}.room-photo-comparison img{display:block;width:100%;height:auto;border-radius:12px}.room-photo-comparison figcaption{font-size:13px;color:#81737b;margin-top:8px}.preferred-plan{border:1px solid #eadde2;border-radius:14px;padding:24px;background:#fffdfc}.preferred-plan h2{margin:0 0 8px;font-size:25px}.preferred-plan .eyebrow{font-size:13px;color:#81737b;letter-spacing:0;margin:0 0 10px}.preferred-total{color:#138779;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;margin:0}.preferred-plan .room-table-wrap{margin-top:24px;border:0;border-radius:0}.plan-savings{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:22px;margin-top:22px;border-top:1px solid #eadde2}.plan-savings span{display:block;font-size:14px;color:#81737b}.plan-savings strong{display:block;font-size:23px;margin-top:6px;font-variant-numeric:tabular-nums}.plan-savings>div+div strong{color:#138779}.room-detail-sources{max-width:1142px;margin:0 auto 30px;padding:0 24px;color:#81737b;font-size:13px}
-@media screen and (max-width:600px){
- .quick-comparison{margin:24px 0}.quick-comparison h2{font-size:19px;margin-bottom:10px}.quick-comparison h2 small{font-size:12px;display:block;margin:3px 0 0}
- .hotel-cost-summary,.hotel-route-summary{font-size:13px;line-height:1.5}.hotel-cost-summary th,.hotel-cost-summary td,.hotel-route-summary th,.hotel-route-summary td{padding:10px 5px}.hotel-cost-summary td{white-space:nowrap}.hotel-route-summary th:first-child{width:27%}
- .hotel-review{width:calc(100% - 24px);padding-left:0;padding-right:0}.hotel-review-item{grid-template-columns:1fr;gap:10px;padding:22px 12px}.hotel-review-heading h3{font-size:22px}.hotel-review-item ul{font-size:14px;margin:0}.hotel-review>h2,.subjective-score h2{font-size:22px}.subjective-score>p{font-size:14px}.score-chart{padding:16px 14px}.score-item>div:first-child{font-size:14px}
- .room-space-chart{padding:18px 12px}.room-space-chart>h2{font-size:22px}.space-bar-row{grid-template-columns:85px minmax(0,1fr) 46px;gap:6px;font-size:13px}.space-bar-track{height:16px}.room-space-chart>.small{font-size:12px;line-height:1.7}.room-photo-comparison{margin:20px 0 28px}
- .preferred-plan{padding:20px 14px}.preferred-plan h2{font-size:23px}.room-plan-table{font-size:14px}.preferred-plan .room-plan-table th,.preferred-plan .room-plan-table td{padding:12px 6px}.preferred-plan .room-plan-table th:first-child{width:58%}.plan-savings{gap:16px}.plan-savings span{font-size:13px}.plan-savings strong{font-size:20px}.room-detail-sources{padding:0 16px}
- .hotel-compare-table .compare-money-row td.is-unavailable .compare-cell-value{font-size:14px;white-space:normal}
-}
-.rooms-page .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@media(max-width:600px){.hotel-cost-summary,.hotel-route-summary{font-size:14px}}
-
-.room-assignment{margin-top:32px}.room-assignment h3{margin-bottom:16px}.room-assignment .room-plan-table th:first-child{width:40%}
-
-.room-guests{display:block;margin-top:8px;color:var(--berry,#83556b);font-size:1rem;font-weight:600;line-height:1.6}

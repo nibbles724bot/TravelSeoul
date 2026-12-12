@@ -20,10 +20,9 @@
   if (!panels.length) return;
   const names = new Set(panels.map(panel => panel.dataset.pageView));
   const defaultView = document.body.dataset.defaultView || panels[0].dataset.pageView;
-  const aliases = defaultView === 'compare' ? Object.fromEntries(['stay','hotel','transport','skypark','lotte','quality','pj-hotel-title','pj-access-title'].map(name => [name, 'compare'])) : defaultView === 'room-plan' ? {'stay': 'room-plan', 'pj-hotel-title': 'hotel', 'pj-access-title': 'transport'} : {};
   const originalTitle = document.title;
   function hashName() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
-  function selectedView() { const hash = hashName(); return names.has(hash) ? hash : aliases[hash] || defaultView; }
+  function selectedView() { const hash = hashName(); return names.has(hash) ? hash : defaultView; }
   function display(view, focus = false) {
     panels.forEach(panel => panel.hidden = panel.dataset.pageView !== view);
     document.querySelectorAll('nav a').forEach(link => {
@@ -52,11 +51,10 @@
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin || url.pathname !== location.pathname) return;
     const view = url.hash.slice(1);
-    if (!names.has(view) && !aliases[view]) return;
+    if (!names.has(view)) return;
     event.preventDefault();
-    const chosen = aliases[view] || view;
-    if (location.hash !== '#' + chosen) history.pushState(null, '', '#' + chosen);
-    display(chosen, true);
+    if (location.hash !== '#' + view) history.pushState(null, '', '#' + view);
+    display(view, true);
   });
   window.addEventListener('popstate', () => display(selectedView()));
   window.addEventListener('hashchange', () => display(selectedView()));

@@ -8,7 +8,7 @@ function page(url='https://example.test/index.html',defaultView='home'){
  const panels=names.map(name=>({dataset:{pageView:name,pageLabel:name},hidden:false,querySelector(){return {setAttribute(){},focus(){}}}}));
  const events={},windowEvents={},changes=[];
  const links=[...new Set(names)].map(name=>({href:new URL('#'+name,url).href,attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]}}));
- const ctx={URL,Set,location:new URL(url),history:{pushState(_,__,hash){ctx.location=new URL(hash,ctx.location)}},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail}},document:{title:'Title',body:{dataset:{defaultView}},querySelectorAll(selector){return selector==='nav a'?links:panels},addEventListener(type,fn){events[type]=fn},dispatchEvent(event){changes.push(event.detail.view)}}};
+ const ctx={URL,Set,location:new URL(url),history:{pushState(_,__,hash){ctx.location=new URL(hash,ctx.location)}},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail}},document:{querySelector(){return null},getElementById(){return null},title:'Title',body:{dataset:{defaultView}},querySelectorAll(selector){return selector==='nav a'?links:panels},addEventListener(type,fn){events[type]=fn},dispatchEvent(event){changes.push(event.detail.view)}}};
  ctx.window={scrollTo(){},addEventListener(type,fn){windowEvents[type]=fn}};ctx.location.replace=url=>ctx.redirect=url;
  vm.runInNewContext(source,ctx);
  return {ctx,panels,links,changes,windowEvents,visible:()=>panels.filter(p=>!p.hidden).map(p=>p.dataset.pageView),click(href,extra={}){let prevented=false;const link={href:new URL(href,ctx.location).href,hasAttribute(){return false}};events.click({target:{closest(){return link}},button:0,preventDefault(){prevented=true},...extra});return prevented}};
@@ -18,7 +18,12 @@ test('direct links open requested view and mark navigation',()=>{const p=page('h
 test('switching views hides previous content and emits map refresh event',()=>{const p=page();assert.ok(p.click('#journey'));assert.deepEqual(p.visible(),['journey']);assert.equal(p.changes.at(-1),'journey');p.click('#packing');assert.deepEqual(p.visible(),['packing']);assert.equal(p.links[1].attrs['aria-current'],undefined)});
 test('back navigation restores matching view',()=>{const p=page();p.click('#packing');p.ctx.location=new URL('https://example.test/index.html#flights');p.windowEvents.popstate();assert.deepEqual(p.visible(),['flights'])});
 test('external pages and modified clicks retain native navigation',()=>{const p=page();assert.equal(p.click('rooms.html'),false);assert.equal(p.click('#flights',{ctrlKey:true}),false);assert.deepEqual(p.visible(),['home','home'])});
-test('rooms expose one selected tab including old shared hotel anchors',()=>{const p=page('https://example.test/rooms.html#pj-hotel-title','room-plan');assert.deepEqual(p.visible(),['hotel']);p.click('#transport');assert.deepEqual(p.visible(),['transport'])});
 test('legacy main lodging links redirect to dedicated rooms page',()=>{const p=page('https://example.test/index.html#stay');assert.equal(p.ctx.redirect,'rooms.html#stay')});
 
-test('old hotel links now open the unified comparison and room allocation remains separate',()=>{for(const hash of ['hotel','transport','skypark','lotte']){const p=page('https://example.test/rooms.html#'+hash,'compare');assert.deepEqual(p.visible(),['compare']);p.click('#room-plan');assert.deepEqual(p.visible(),['room-plan'])}});
+test('PJ details and group allocation are visible without comparison tabs',()=>{
+ const html=fs.readFileSync(require('node:path').join(__dirname,'../rooms.html'),'utf8');
+ assert.match(html,/明洞 PJ 酒店/);
+ assert.match(html,/四人房 2 間/);
+ assert.match(html,/<section id="room-plan" class="section room-plan">/);
+ assert.doesNotMatch(html,/住宿評選|住宿比較|Stanford|data-page-view/);
+});
