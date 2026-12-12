@@ -3,6 +3,12 @@
   const menuButton = document.querySelector('.mobile-menu-toggle');
   const mainNavigation = document.getElementById('main-navigation');
   if (menuButton && mainNavigation) {
+    const header = menuButton.closest(".view-header");
+    if (header && window.ResizeObserver) {
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+      }).observe(header);
+    }
     const mobile = window.matchMedia('(max-width: 600px)');
     function setMenu(open) {
       menuButton.setAttribute('aria-expanded', String(open));
