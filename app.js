@@ -1,9 +1,9 @@
 const days = [
   {
     "name": "初見首爾",
-    "area": "金浦・明洞",
+    "area": "金浦・乙支路・明洞",
     "title": "你好，我的首爾假期",
-    "desc": "第一天不跨區，先熟悉飯店周邊環境，採買基本用品即可。清溪川夜景依體力選配。",
+    "desc": "抵達後先到 PJ 酒店放行李，再到乙支路三街吃午餐。若出關較晚，優先吃飯、休息，晚上再看體力。",
     "tags": [
       "抵達日",
       "輕鬆走"
@@ -16,10 +16,22 @@ const days = [
         "Gimpo International Airport"
       ],
       [
+        "14:45",
+        "PJ 酒店寄放行李",
+        "時間依通關進度調整。先詢問櫃檯寄放行李，15:00 後若房間已備妥也可先入住。",
+        "김포국제공항 국제선 청사"
+      ],
+      [
+        "15:15",
+        "乙支路三街午餐",
+        "優先找下午連續營業的湯飯或麵店。先確認午休時間，18 人可分桌；若接近晚餐，改吃小點。",
+        "을지로3가역 국밥"
+      ],
+      [
         "17:00",
-        "明洞入住 ＆ 周邊散步",
-        "建議五晚住同一處：明洞或乙支路，減少搬行李。晚班機抵達就只安排休息。",
-        "Myeongdong"
+        "回 PJ 酒店入住",
+        "領取行李、進房休息。若已辦好入住，直接回房即可。",
+        "김포국제공항 국제선 청사"
       ],
       [
         "18:30",
@@ -46,8 +58,16 @@ const days = [
         126.7906
       ],
       [
-        37.5636,
-        126.9869
+        37.5644,
+        126.9968
+      ],
+      [
+        37.5663,
+        126.9917
+      ],
+      [
+        37.5644,
+        126.9968
       ],
       [
         37.5636,
@@ -64,19 +84,18 @@ const days = [
     ],
     "transport": [
       "金浦機場站搭 5 號線直達乙支路四街｜10 號出口步行約 5–10 分鐘至 PJ；出關後全程先抓 75–100 分鐘",
-      "飯店周邊步行約 5–15 分鐘｜明洞站，出口依住宿",
-      "明洞商圈步行約 5–15 分鐘｜明洞站",
+      "從乙支路四街站 10 號出口步行約 5–10 分鐘。",
+      "從飯店步行約 10–15 分鐘到乙支路三街站附近。",
+      "乙支路三街步行約 10–15 分鐘回飯店。",
+      "從 PJ 酒店步行約 15–25 分鐘到明洞商圈。",
       "明洞商圈步行約 5–15 分鐘｜乙支路入口站 2 號線，出口以 NAVER 為準",
       "選配：由明洞步行約 20–30 分鐘｜鐘閣站 1 號線，出口以 NAVER 為準"
     ],
     "scenes": [
       null,
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
-      },
+      null,
+      null,
+      null,
       {
         "src": "assets/photos/samgyetang.jpg",
         "alt": "韓式湯品餐點參考，非指定餐廳",
@@ -106,78 +125,60 @@ const days = [
     "name": "韓屋古美術",
     "area": "景福宮・三清洞・北村・安國・仁寺洞・東大門",
     "title": "韓屋、古美術與韓式文化",
-    "desc": "先換上韓服，在景福宮拍照留念，再經三清洞於 11:30 到北村。北村部分住宅區限 10:00–17:00 到訪，因此排在景福宮之後。OSULLOC／Onion 安國店擇一，下午留給仁寺洞古美術與工藝品，再前往東大門晚餐。",
+    "desc": "穿韓服逛景福宮、三清洞和北村，午餐後還衣，再慢慢逛仁寺洞。晚餐後可直接回飯店。",
     "tags": [
       "韓服拍攝",
-      "韓屋文化",
-      "醫美前汗蒸幕"
+      "北村韓屋",
+      "仁寺洞工藝"
     ],
     "stops": [
       [
         "08:30",
         "韓服租借與整裝",
-        "先預約景福宮站周邊韓服店，確認營業時間、尺寸、髮型與租借時數；預留約 1 小時換裝，攝影服務另向店家確認。",
+        "預留約 1 小時挑衣、換裝與整理髮型，先確認起租時間和還衣地點。",
         "경복궁 한복대여"
       ],
       [
         "09:30",
         "景福宮韓服拍攝",
-        "預留約 75 分鐘，在光化門、勤政殿與宮牆取景，可互拍或提前預約攝影師。10:45 左右離宮，依租借約定返還韓服後前往三清洞。符合官方韓服穿著規範可免費入宮；週二通常休館。",
+        "穿韓服在光化門、勤政殿與宮牆拍照。約 10:45 離宮，繼續穿韓服往三清洞走。",
         "Gyeongbokgung Palace"
       ],
       [
         "11:00",
         "三清洞街區散步",
-        "從景福宮向東走，沿三清洞街道前往北村，不折回西村。",
+        "穿韓服沿三清洞街道拍照，順路往北村走。",
         "Samcheong-dong"
       ],
       [
         "11:30",
         "北村韓屋村",
-        "住宅紅區觀光時段 10:00–17:00；週日避開住宅巷弄，改走周邊公共文化空間，保持安靜、不進私人住宅。",
+        "穿韓服在公共巷道短暫拍照。住宅紅區觀光時段為 10:00–17:00，請輕聲通行，不進入私人住宅。",
         "Bukchon Hanok Village"
       ],
       [
         "12:30",
         "黃生家刀切麵 황생가칼국수",
-        "午餐改吃牛骨湯刀切麵，可搭配手工餃子。地址：서울 종로구 북촌로5길 78。熱門時段需候位，與晚餐一隻雞錯開菜色。",
+        "牛骨湯刀切麵與手工餃子（북촌로5길 78）。若候位會耽誤還衣，就近換餐廳。",
         "황생가칼국수 78 Bukchon-ro 5-gil"
       ],
       [
-        "13:30",
-        "OSULLOC 北村茶屋／Onion Anguk 擇一",
-        "OSULLOC 北村茶屋與 Onion 安國店只選一間，茶歇約 30 分鐘；候位太久就略過，將時間留給古美術與工藝品。OSULLOC：서울 종로구 북촌로 45；Onion 安國店可由下方備選連結開啟 NAVER。",
-        "Osulloc Tea House Bukchon 45 Bukchon-ro"
+        "13:45",
+        "午餐後歸還韓服",
+        "預留換回便服與取物時間。地圖以安國站示意，若須回原店，午餐後先回店，再搭 3 號線到安國。",
+        "안국역"
       ],
       [
-        "14:15",
-        "安國站、仁寺洞古美術與工藝品",
-        "由北村往南經安國到仁寺洞，預留約 1.5 小時欣賞古美術、畫廊與工藝店；不以多跑咖啡店壓縮這段時間。之後從安國／鐘路三街或仁寺洞一帶搭車前往東大門。",
+        "14:45",
+        "仁寺洞古美術與工藝品",
+        "從安國往鐘路三街方向慢慢逛，預留約 1.5 小時。若還衣較晚，直接逛主街。",
         "Insadong"
-      ],
-      [
-        "16:00",
-        "前往東大門，商圈輕鬆逛",
-        "可從鐘路三街搭 1 號線到鐘路五街，或依實際位置選計程車；不必先繞到 DDP 再折回晚餐。",
-        "Jongno 5-ga Station"
       ],
       [
         "17:30",
         "陳玉華奶奶一隻雞",
-        "老奶奶一隻雞：진옥화할매원조닭한마리，서울 종로구 종로40가길 18。可加點麵，排隊較久時順延汗蒸幕。",
+        "陳玉華奶奶一隻雞（종로40가길 18）。可加點麵，預留候位與分桌時間。",
         "진옥화할매원조닭한마리 18 Jong-ro 40ga-gil"
-      ],
-      [
-        "19:30",
-        "SPAREX 汗蒸幕",
-        "晚餐後體驗，約留 1.5–2 小時；若白天走累或晚餐候位太久，可縮短或略過。Good Morning City 地下 3 樓，서울 중구 장충단로 247。營業與術前限制先確認。",
-        "SPAREX Good Morning City 247 Jangchungdan-ro"
-      ],
-      [
-        "22:00",
-        "返回飯店",
-        "回明洞住宿，早點休息。",
-        "Myeongdong Station"
       ]
     ],
     "coords": [
@@ -202,28 +203,16 @@ const days = [
         126.9801
       ],
       [
-        37.5807,
-        126.985
+        37.5765,
+        126.9854
       ],
       [
         37.574,
         126.985
       ],
       [
-        37.5709,
-        127.0019
-      ],
-      [
         37.5702,
         127.006
-      ],
-      [
-        37.566,
-        127.007
-      ],
-      [
-        37.561,
-        126.986
       ]
     ],
     "transport": [
@@ -232,12 +221,9 @@ const days = [
       "向東步行約 15–25 分鐘｜三清洞街區",
       "步行約 10–20 分鐘｜安國站 3 號線周邊",
       "北村步行約 10–20 分鐘至黃生家｜安國站／景福宮站周邊，入口以 NAVER 為準",
-      "黃生家至 OSULLOC／Onion Anguk 步行約 10–20 分鐘，兩間茶屋擇一",
-      "往南步行約 15–25 分鐘｜安國站／鐘路三街站，出口以 NAVER 為準",
-      "地鐵含步行約 20–35 分鐘／計程車約 15–30 分鐘｜鐘路五街站 1 號線",
-      "步行約 5–15 分鐘｜鐘路五街站，出口以 NAVER 為準",
-      "步行約 15–20 分鐘｜東大門歷史文化公園站 14 號出口",
-      "地鐵／計程車約 15–30 分鐘｜明洞站，出口依飯店"
+      "約 13:25 離開餐廳，步行約 15–20 分鐘至安國站一帶，依實際還衣店址調整。",
+      "安國站步行約 5–10 分鐘至仁寺洞。",
+      "16:30 左右從鐘路三街站搭 1 號線至鐘路五街站，再步行前往餐廳。晚餐後可從東大門站搭 4 號線回忠武路。"
     ],
     "scenes": [
       {
@@ -270,12 +256,7 @@ const days = [
         "caption": "三清洞街區實景，非黃生家店內或餐點",
         "source": "https://commons.wikimedia.org/wiki/File:Samcheong-dong_-_14725001157.jpg"
       },
-      {
-        "src": "assets/photos/bukchon.jpg",
-        "alt": "北村街區實景，非茶屋店內",
-        "caption": "北村街區實景，非茶屋店內",
-        "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg"
-      },
+      null,
       {
         "src": "assets/photos/insadong.jpg",
         "alt": "仁寺洞街區實景",
@@ -283,35 +264,27 @@ const days = [
         "source": "https://commons.wikimedia.org/wiki/File:Insadong-gil_Mar_2025_05.jpg"
       },
       {
-        "src": "assets/photos/dongdaemun.jpg",
-        "alt": "東大門 DDP 街區實景",
-        "caption": "東大門 DDP 街區實景",
-        "source": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg"
-      },
-      {
         "src": "assets/photos/chicken.jpg",
         "alt": "一隻雞餐點參考，非店內實拍",
         "caption": "一隻雞餐點參考，非店內實拍",
         "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dak_hanmari-02.jpg"
-      },
-      {
-        "src": "assets/photos/sauna.jpg",
-        "alt": "韓式汗蒸幕空間參考，非 SPAREX 店內",
-        "caption": "韓式汗蒸幕空間參考，非 SPAREX 店內",
-        "source": "https://commons.wikimedia.org/wiki/File:Jjimjilbang-room.jpg"
-      },
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
       }
     ],
     "meeting": {
       "place": "PJ 酒店大廳",
       "when": "當天出發前集合，時間由旅伴確認",
       "query": "호텔PJ 서울 중구 마른내로 71"
-    }
+    },
+    "planning": [
+      [
+        "韓服預約與保暖",
+        "先問能否 08:30 換裝、在安國站附近還衣，以及兩位 12 歲旅伴的童裝尺寸。租 5–6 小時，若從 08:30 起算請選 6 小時（14:30 前還）。清晨若約 8°C，穿保暖內搭、帶暖暖包。"
+      ],
+      [
+        "晚餐後選配｜SPAREX 汗蒸幕",
+        "想去的人先向診所確認 4/6 療程前能否汗蒸，未確認就略過。另問兩位 12 歲旅伴的入場時段與監護人陪同規定。晚餐後步行約 15–20 分鐘至 Good Morning City B3（장충단로 247）。"
+      ]
+    ]
   },
   {
     "name": "聖水設計",
@@ -360,9 +333,9 @@ const days = [
         "Seoul Forest"
       ],
       [
-        "18:00",
-        "聖水晚餐",
-        "在延武場街附近吃韓式烤肉，建議事先訂位，餐後步行到 Dior。",
+        "18:15",
+        "聖水烤肉晚餐",
+        "提前預訂延武場街附近可接待 18 人的烤肉店，分桌用餐。若用餐較久，順延 Dior 夜景拍照。",
         "연무장길 성수동"
       ],
       [
@@ -413,7 +386,7 @@ const days = [
       "步行約 15–25 分鐘｜聖水站／纛島站，出口以 NAVER 為準",
       "HAUS NOWHERE 往聖水採買區步行約 15–25 分鐘｜聖水站",
       "採買區往首爾林步行約 20–30 分鐘／短程計程車｜首爾林站",
-      "17:30 左右從首爾林出發，步行預留約 25–30 分鐘，依餐廳位置調整。",
+      "17:30 從首爾林出發，步行約 25–30 分鐘，另留 15 分鐘集合、入座。",
       "從延武場街餐廳步行約 5–15 分鐘。拍完後從聖水站搭 2 號線至乙支路四街站，步行回 PJ 酒店。"
     ],
     "scenes": [
@@ -465,16 +438,23 @@ const days = [
       "place": "PJ 酒店大廳",
       "when": "當天出發前集合，時間由旅伴確認",
       "query": "호텔PJ 서울 중구 마른내로 71"
-    }
+    },
+    "planning": [
+      [
+        "聖水交通與訂位",
+        "先查約 9 座的大型計程車，確認乘客座位與上車點。若含司機每車 9 座，18 人至少需 3 台。 先訂 18:15 的烤肉，確認分桌與最晚保留時間。"
+      ]
+    ]
   },
   {
     "name": "汝矣島賞櫻",
-    "area": "汝矣島輪中路・明洞",
-    "title": "上午沿櫻花路散步，午後逛明洞",
-    "desc": "4/5（週一）早上到國會後方看櫻花，午餐留在汝矣島。下午從乙支路入口站一路往明洞站逛，想早點休息也能直接回飯店。",
+    "area": "汝矣島・鐘路三街・益善洞・清溪川",
+    "title": "上午看櫻花，午後走進益善洞",
+    "desc": "汝矣島午餐後搭地鐵到鐘路三街。逛益善洞韓屋巷弄，沿清溪川散步，傍晚步行回明洞吃飯。",
     "tags": [
       "輪中路賞櫻",
-      "明洞自由活動"
+      "益善洞茶歇",
+      "溪畔散步"
     ],
     "stops": [
       [
@@ -497,20 +477,20 @@ const days = [
       ],
       [
         "13:45",
-        "乙支路入口站・百貨與咖啡",
-        "從樂天百貨總店附近開始，先喝杯咖啡、休息一下。若百貨當天休店，可直接走進明洞商圈。",
-        "롯데백화점 본점"
+        "鐘路三街・益善洞韓屋街",
+        "鐘路三街站 4 號出口集合，分組逛韓屋小店、喝茶。15:30 回到同一出口，往清溪川走。",
+        "익선동 한옥거리"
       ],
       [
-        "15:30",
-        "明洞商圈・自由採買",
-        "沿明洞街區往南逛，到 Olive Young 明洞店補貨。想先回飯店的人，可從明洞站搭 4 號線一站到忠武路站。",
-        "올리브영 명동타운"
+        "16:00",
+        "清溪川・水標橋散步",
+        "從水標橋沿溪往西走到廣通橋，沿途可停下拍照。若想少走一點，在三一橋上街即可。",
+        "청계천 수표교"
       ],
       [
         "17:30",
         "明洞晚餐・回飯店",
-        "想一起吃晚餐的人在明洞站 6 號出口集合，就近找烤肉或韓式料理。餐後回飯店放好戰利品。",
+        "從廣通橋往南走回明洞，17:30 在明洞站 6 號出口集合吃晚餐。想先休息可直接回飯店。",
         "명동역 6번출구"
       ]
     ],
@@ -528,12 +508,12 @@ const days = [
         126.9179
       ],
       [
-        37.565,
-        126.9817
+        37.5737,
+        126.9898
       ],
       [
-        37.5643,
-        126.9859
+        37.5686,
+        126.9894
       ],
       [
         37.561,
@@ -544,9 +524,9 @@ const days = [
       "步行至乙支路四街站 → 5 號線往傍花方向 → 汝矣島站轉 9 號線普通車往開花方向 → 國會議事堂站（1 站）。含步行與轉乘預留約 45–60 分鐘。",
       "步行約 10–20 分鐘抵達賞櫻路段，出口與通行方向依當天管制。",
       "從櫻花路步行回國會議事堂站，依人潮預留約 20–30 分鐘。",
-      "國會議事堂站搭 9 號線普通車往開花方向 → 堂山站轉 2 號線，經弘大入口、市廳到乙支路入口站。含轉乘與步行約 45–60 分鐘。",
-      "從百貨經地下道往明洞商圈，步行約 10–15 分鐘。",
-      "從 Olive Young 步行約 10 分鐘到明洞站。餐後搭 4 號線到忠武路站，再步行回 PJ 酒店。"
+      "國會議事堂站搭 9 號線普通車往中央報勳醫院方向，1 站到汝矣島站，轉 5 號線往市區直達鐘路三街。含轉乘、步行預留約 45–60 分鐘。",
+      "從鐘路三街站向南步行約 15–25 分鐘，到水標橋附近下到溪畔。",
+      "廣通橋經乙支路入口站步行回明洞約 20–30 分鐘。晚餐後搭 4 號線至忠武路站，再步行回 PJ 酒店。"
     ],
     "scenes": [
       null,
@@ -558,18 +538,17 @@ const days = [
       },
       null,
       null,
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
-      },
+      null,
       null
     ],
     "planning": [
       [
-        "花況與雨天備案",
-        "出發前一週查花況、天氣與交通管制。2027 年花期及活動日期尚未確定。小雨可縮短散步路段，大雨則直接到汝矣島站連通的 IFC Mall 逛街、午餐，再回明洞。"
+        "出發前一週看花況",
+        "4/4–4/5 可能接近花季尾聲，請查首爾林和汝矣島實際花況。若輪中路花況不佳，上午改走南山或首爾路 7017，就近午餐，13:45 在鐘路三街站集合。"
+      ],
+      [
+        "雨天備案",
+        "大雨可在汝矣島站連通的 IFC Mall 逛街吃飯，直接搭 5 號線去鐘路三街。若溪畔步道封閉，改走地面道路。"
       ]
     ],
     "meeting": {
@@ -580,9 +559,9 @@ const days = [
   },
   {
     "name": "醫美與島山",
-    "area": "江南・新論峴・島山・狎鷗亭",
-    "title": "醫美與江南精品生活",
-    "desc": "4/6 上午安排麗芬聚國際江南店與新論峴附近午餐，下午集中 Alo、島山與狎鷗亭一帶，跨區優先短程計程車。COEX 仍為選配。",
+    "area": "新論峴・島山公園・狎鷗亭／新沙",
+    "title": "新論峴諮詢，午後逛島山",
+    "desc": "午餐後到 Alo 島山店，慢慢逛島山公園周邊。晚餐在狎鷗亭或新沙擇一，搭 3 號線直達忠武路。",
     "tags": [
       "半天醫美",
       "Alo 主要目標"
@@ -613,16 +592,10 @@ const days = [
         "Dosan Park"
       ],
       [
-        "17:00",
-        "COEX 星空圖書館（選配）",
-        "體力與恢復狀況適合再轉往 COEX；若 Alo 或島山逛得久，直接略過。",
-        "Starfield Library COEX"
-      ],
-      [
         "18:30",
-        "晚餐、返回飯店",
-        "韓牛或醬蟹擇一餐廳即可，不同餐綁定兩種。",
-        "Gangnam Station"
+        "新沙醬蟹或狎鷗亭韓牛",
+        "地圖以新沙站為主。想少移動可留在狎鷗亭吃韓牛，從狎鷗亭站返程。不吃生海鮮可選熟食。",
+        "신사역 간장게장"
       ]
     ],
     "coords": [
@@ -643,12 +616,8 @@ const days = [
         127.035
       ],
       [
-        37.512,
-        127.059
-      ],
-      [
-        37.498,
-        127.028
+        37.5163,
+        127.0203
       ]
     ],
     "transport": [
@@ -656,8 +625,7 @@ const days = [
       "診所至新論峴站周邊步行約 5–10 分鐘｜就近午餐",
       "新論峴至 Alo 島山店計程車約 15–30 分鐘｜目的地：서울 강남구 도산대로45길 11",
       "步行約 5–15 分鐘｜狎鷗亭羅德奧站周邊",
-      "計程車／公共交通約 25–40 分鐘｜三成站 2 號線，出口以 NAVER 為準",
-      "約 15–30 分鐘用餐；返明洞再留 45–60 分鐘｜江南站 2 號線／新盆唐線"
+      "島山公園前往新沙可搭計程車，預留約 15–30 分鐘。餐後從新沙站或狎鷗亭站搭 3 號線往大化方向直達忠武路站，再步行回 PJ 酒店。"
     ],
     "scenes": [
       {
@@ -684,18 +652,7 @@ const days = [
         "caption": "島山公園實景",
         "source": "https://commons.wikimedia.org/wiki/File:Dosan_Memorial_Park_-_Seoul,_South_Korea_-_DSC00412.JPG"
       },
-      {
-        "src": "assets/photos/coex.jpg",
-        "alt": "COEX 星空圖書館實景",
-        "caption": "COEX 星空圖書館實景",
-        "source": "https://unsplash.com/photos/large-library-building-with-a-unique-design-ilaRoQpamu0"
-      },
-      {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
-      }
+      null
     ],
     "planning": [
       [
@@ -705,6 +662,10 @@ const days = [
       [
         "B｜自由活動組",
         "不做醫美的旅伴，上午可留在明洞購物、喝咖啡；下午自由選擇前往 Alo 島山旗艦店，無須在診所等候。"
+      ],
+      [
+        "分車前往島山",
+        "先查約 9 座的大型計程車，確認乘客座位與上車點。若含司機每車 9 座，18 人至少需 3 台。"
       ]
     ],
     "meeting": {
@@ -798,7 +759,7 @@ const days = [
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|金浦|BR155/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){const date=new Date(Date.UTC(2027,3,2+i));const dateLabel=`${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;return `<div class="day-layout"><div class="day-summary"><div class="day-heading"><div><span class="day-route-label">DAY 0${i+1} · SEOUL</span><h3>${d.title}</h3><p class="day-area">${d.area}</p></div><div class="day-date"><span>2027 年 4 月</span><strong>${dateLabel}</strong><small>${d.stops.length} 個停靠點</small></div></div><p class="day-intro">${d.desc}</p><div class="day-tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><div class="stop-marker"><span aria-hidden="true">${String(n+1).padStart(2,'0')}</span><time>${s[0]}</time></div><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div>${d.scenes[n] ? `<figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure>` : ''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){const date=new Date(Date.UTC(2027,3,2+i));const dateLabel=`${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;return `<div class="day-layout"><div class="day-summary"><div class="day-heading"><div><span class="day-route-label">DAY 0${i+1} · SEOUL</span><h3>${d.title}</h3><p class="day-area">${d.area}</p></div><div class="day-date"><span>2027 年 4 月</span><strong>${dateLabel}</strong><small>${d.stops.length} 個停靠點</small></div></div><p class="day-intro">${d.desc}</p><div class="day-tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><div class="stop-marker" data-day="DAY 0${i+1}"><span aria-hidden="true">${String(n+1).padStart(2,'0')}</span><time>${s[0]}</time></div><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div>${d.scenes[n] ? `<figure class="place-scene"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption} · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a></figcaption></figure>` : ''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">開啟整日路線 ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
@@ -842,7 +803,7 @@ dayLinks.forEach(button => {
 });
 let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);
   const dayPDF = document.getElementById('print-day');
-  dayPDF.href = 'print/day-' + (i + 1) + '.pdf';
+  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=spring2';
   dayPDF.textContent = 'DAY ' + String(i + 1).padStart(2, '0') + ' 行程';
   if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
@@ -861,11 +822,11 @@ const packingGroups = [
       ],
       [
         "prep-group-meals",
-        "詢問黃生家、一隻雞及韓牛／醬蟹餐廳：18 人能否預約、分桌與集合時間"
+        "預訂 4/4 18:15 聖水烤肉，並詢問黃生家、一隻雞及韓牛／醬蟹餐廳：18 人能否預約、分桌與集合時間"
       ],
       [
         "prep-sauna-group",
-        "詢問 SPAREX：18 人入場方式、營業時間及是否需團體預約"
+        "選配 SPAREX：先問診所術前能否汗蒸，再確認兩位 12 歲旅伴的入場、陪同與時段限制"
       ],
       [
         "prep-palace",
@@ -879,7 +840,7 @@ const packingGroups = [
     [
       [
         "prep-hanbok-reserve",
-        "預約 4/3 08:30 韓服租借：確認人數、尺寸、髮型與歸還時間"
+        "預約 4/3 08:30 韓服租借：租 5–6 小時，確認起租時間、髮型、兩位 12 歲旅伴的童裝尺寸及安國站附近還衣方式"
       ],
       [
         "prep-hanbok-photo",
@@ -891,6 +852,10 @@ const packingGroups = [
     "出發前｜2027 年 3 月底–4 月",
     "電子入境卡留到有效期間內辦理，其餘在出發前完成",
     [
+      [
+        "spring-check",
+        "出發前一週確認首爾林、汝矣島花況與交通管制，並查 4/4、4/6 大型計程車的可載人數與預約方式"
+      ],
       [
         "prep-buy-esim",
         "購買 eSIM"

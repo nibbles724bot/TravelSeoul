@@ -252,5 +252,18 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
 }
 @media print {
   body:not(.print-one-day) main > [data-page-view][hidden]:not(.ribbon):not(#sources) { display: block !important; }
-  body:not(.print-one-day) #journey .day-layout + .day-layout { break-before: page; }
+  body:not(.print-one-day) #journey .day-layout ~ .day-layout { break-before: page; }
+  #journey .day-summary, #journey .day-meeting, #journey .day-planning { break-inside: avoid; break-after: avoid; }
+  #journey .stop { break-inside: avoid; }
+}
+@media print {
+  #journey .stop-marker::before {
+    content: attr(data-day);
+    font-size: 9pt;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #794059;
+  }
+  #journey .stop-marker > span, #journey .stop .map, #journey .day-meeting .map { display: none; }
+  #journey .stop-marker { gap: 3px; }
 }
