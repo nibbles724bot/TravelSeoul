@@ -64,3 +64,20 @@
   .stay-details { padding: 12px 10px 2px; }
   .actions a { font-size: 13px; }
 }
+.room-plan-table td { white-space: nowrap; }
+.stay-cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8e9ee;
+  color: #794059;
+  font-size: 14px;
+}
+.stay-cost div { flex: 1 0 145px; }
+.stay-cost strong { display: block; font-size: 16px; color: #382d32; }
+@media (max-width: 390px) {
+  .room-plan-table th, .room-plan-table td { padding: 10px 5px; font-size: 14px; }
+}
