@@ -317,7 +317,7 @@ const days = [
     "name": "聖水設計",
     "area": "聖水洞・延武場街・首爾林",
     "title": "韓國時尚與創意設計",
-    "desc": "週日聖水洞可能較熱鬧，上午逛咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步，作為第一個賞櫻機會。熱門店家若需長時間排隊，直接自由參觀或分開逛，不必全員等待；第 4 天再視花況到汝矣島。",
+    "desc": "週日聖水洞可能較熱鬧，上午逛咖啡與品牌空間，下午採買適度縮短，16:00 優先到首爾林散步，作為第一個賞櫻機會。晚餐留在聖水，19:30 到 Dior Seongsu 拍亮燈夜景。熱門店家若需長時間排隊，直接自由參觀或分開逛，不必全員等待；第 4 天再視花況到汝矣島。",
     "tags": [
       "聖水設計",
       "首爾林賞櫻"
@@ -328,12 +328,6 @@ const days = [
         "Onion 聖水咖啡",
         "咖啡與早餐開場；地址：8, Achasan-ro 9-gil。若排隊太久，可換附近咖啡店。",
         "Cafe Onion Seongsu 8 Achasan-ro 9-gil"
-      ],
-      [
-        "11:00",
-        "Dior Seongsu",
-        "欣賞店面建築與品牌設計；地址：7 Yeonmujang 5-gil。入店、咖啡與展覽預約依官方公告。",
-        "DIOR Seongsu 7 Yeonmujang 5-gil"
       ],
       [
         "11:30",
@@ -366,20 +360,22 @@ const days = [
         "Seoul Forest"
       ],
       [
-        "18:30",
-        "晚餐：聖水就近／回飯店放袋後再吃",
-        "買得少可留在聖水吃烤肉；大包小包時，先回明洞／乙支路飯店放購物袋，再就近晚餐。兩種方案擇一。",
-        "Myeongdong Station"
+        "18:00",
+        "聖水晚餐",
+        "在延武場街附近吃韓式烤肉，建議事先訂位，餐後步行到 Dior。",
+        "연무장길 성수동"
+      ],
+      [
+        "19:30",
+        "Dior Seongsu 夜景",
+        "從街對面拍下亮燈後的建築外觀，再走近拍櫥窗細節。預留約 20–30 分鐘，以戶外拍照為主，亮燈依現場安排。地址：7 Yeonmujang 5-gil。",
+        "DIOR Seongsu 7 Yeonmujang 5-gil"
       ]
     ],
     "coords": [
       [
         37.545,
         127.058
-      ],
-      [
-        37.5447,
-        127.052
       ],
       [
         37.543,
@@ -402,19 +398,23 @@ const days = [
         127.0375
       ],
       [
-        37.561,
-        126.986
+        37.543,
+        127.052
+      ],
+      [
+        37.5447,
+        127.052
       ]
     ],
     "transport": [
       "明洞出發約 35–50 分鐘｜聖水站 2 號線，出口以 NAVER 為準",
-      "步行約 10–20 分鐘｜聖水站，出口以 NAVER 為準",
-      "步行約 5–15 分鐘｜聖水站，實際門市以 NAVER 確認",
+      "從 Onion 步行約 10–20 分鐘到延武場街，實際門市以 NAVER 確認",
       "步行約 5–15 分鐘｜聖水站周邊",
       "步行約 15–25 分鐘｜聖水站／纛島站，出口以 NAVER 為準",
       "HAUS NOWHERE 往聖水採買區步行約 15–25 分鐘｜聖水站",
       "採買區往首爾林步行約 20–30 分鐘／短程計程車｜首爾林站",
-      "首爾林往聖水餐廳約 15–25 分鐘；返明洞／乙支路約 35–50 分鐘｜依選定餐廳導航"
+      "17:30 左右從首爾林出發，步行預留約 25–30 分鐘，依餐廳位置調整。",
+      "從延武場街餐廳步行約 5–15 分鐘。拍完後從聖水站搭 2 號線至乙支路四街站，步行回 PJ 酒店。"
     ],
     "scenes": [
       {
@@ -422,12 +422,6 @@ const days = [
         "alt": "聖水街區實景，非指定店內",
         "caption": "聖水街區實景，非指定店內",
         "source": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_20220521.jpg"
-      },
-      {
-        "src": "assets/photos/dior.jpg",
-        "alt": "Dior Seongsu 外觀實景",
-        "caption": "Dior Seongsu 外觀實景",
-        "source": "https://commons.wikimedia.org/wiki/File:KakaoTalk_Photo_2023-04-24-16-53-05.jpg"
       },
       {
         "src": "assets/photos/seongsu.jpg",
@@ -459,11 +453,12 @@ const days = [
         "caption": "首爾林歷史實景，非 2027 櫻花花況",
         "source": "https://commons.wikimedia.org/wiki/File:Seoulforest_path01.jpg"
       },
+      null,
       {
-        "src": "assets/photos/myeongdong.jpg",
-        "alt": "明洞街區實景，非住宿房型",
-        "caption": "明洞街區實景，非住宿房型",
-        "source": "https://commons.wikimedia.org/wiki/File:Seoul-Myeongdong-02.jpg"
+        "src": "assets/photos/dior.jpg",
+        "alt": "Dior Seongsu 外觀實景",
+        "caption": "Dior Seongsu 外觀實景",
+        "source": "https://commons.wikimedia.org/wiki/File:KakaoTalk_Photo_2023-04-24-16-53-05.jpg"
       }
     ],
     "meeting": {
@@ -823,7 +818,7 @@ const packingGroups = [
       ],
       [
         "prep-dior-reserve",
-        "查詢 Dior Seongsu 入店預約與開放日期；未預約可改外觀拍照、自由參觀"
+        "確認 Dior Seongsu 夜間亮燈資訊；若想入店，另查開放時間與預約方式"
       ],
       [
         "prep-group-meals",
