@@ -81,3 +81,22 @@
 @media (max-width: 390px) {
   .room-plan-table th, .room-plan-table td { padding: 10px 5px; font-size: 14px; }
 }
+.address-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#hotel-address { -webkit-user-select: all; user-select: all; }
+#copy-address {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: var(--rose);
+  background: #fff5f8;
+  border: 1px solid #d9adbd;
+  border-radius: 10px;
+}
+#copy-status { font-size: 14px; color: var(--rose); }
+@media print { #copy-address, #copy-status { display: none; } }

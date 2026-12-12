@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf8"><title>住宿方案｜bunny days 首爾旅行</title><meta name="description" content="明洞 PJ 酒店入住時間、地址、交通與分房與住宿費用。"><link rel="icon" href="favicon.svg?v=sakura-1" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=page-views-1"><link rel="stylesheet" href="rooms.css?v=pj-prices-1"></head><body class="rooms-page"><header><a class="brand" href="index.html"><span class="bunny-mark">×</span> bunny days<span class="brand-small">首爾旅行手帳</span></a><nav aria-label="主選單"><a href="index.html#journey">六日行程</a><a href="rooms.html" aria-current="page">住宿方案</a><a href="index.html#apps">韓國 App</a><a href="wishlist.html">行程許願池</a><a href="index.html#emergency">緊急救援</a></nav><button class="print secondary" onclick="window.print()">列印住宿方案</button></header>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf8"><title>住宿方案｜bunny days 首爾旅行</title><meta name="description" content="明洞 PJ 酒店入住時間、地址、交通與分房與住宿費用。"><link rel="icon" href="favicon.svg?v=sakura-1" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=page-views-1"><link rel="stylesheet" href="rooms.css?v=pj-copy-1"></head><body class="rooms-page"><header><a class="brand" href="index.html"><span class="bunny-mark">×</span> bunny days<span class="brand-small">首爾旅行手帳</span></a><nav aria-label="主選單"><a href="index.html#journey">六日行程</a><a href="rooms.html" aria-current="page">住宿方案</a><a href="index.html#apps">韓國 App</a><a href="wishlist.html">行程許願池</a><a href="index.html#emergency">緊急救援</a></nav><button class="print secondary" onclick="window.print()">列印住宿方案</button></header>
 <main>
   <section class="section rooms-intro" id="compare">
     <h1>明洞 PJ 酒店</h1>
@@ -11,7 +11,11 @@
     </div>
     <div class="stay-details">
       <h2>飯店位置</h2>
-      <p lang="ko">서울 중구 마른내로 71</p>
+      <div class="address-row">
+        <p id="hotel-address" lang="ko">서울 중구 마른내로 71</p>
+        <button type="button" id="copy-address">複製地址</button>
+      </div>
+      <div role="status" id="copy-status"></div>
       <p>乙支路四街站 10 號出口 · 步行約 5–10 分鐘</p>
       <div class="actions">
         <a href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94PJ%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%2071" target="_blank" rel="noopener">NAVER 地圖 ↗</a>
@@ -37,4 +41,21 @@
     </div>
   </section>
 </main>
-<footer><a class="brand" href="index.html">bunny days <span>×</span></a><p>一起住，慢慢玩。</p></footer></body></html>
+<footer><a class="brand" href="index.html">bunny days <span>×</span></a><p>一起住，慢慢玩。</p></footer>
+<script>
+  const address = document.getElementById('hotel-address');
+  const message = document.getElementById('copy-status');
+  let resetCopy;
+  document.getElementById('copy-address').addEventListener('click', async () => {
+    clearTimeout(resetCopy);
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      message.textContent = '已複製飯店地址';
+      resetCopy = setTimeout(() => { message.textContent = ''; }, 2500);
+    } catch {
+      message.textContent = '無法自動複製，請長按或選取上方地址複製。';
+      window.getSelection()?.selectAllChildren(address);
+    }
+  });
+</script>
+</body></html>
