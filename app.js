@@ -840,7 +840,9 @@ dayLinks.forEach(button => {
     tabs.children[target].scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
   });
 });
-let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);if(focus)tabs.children[i].focus()}
+let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);
+  document.getElementById('print-day').textContent = '列印 DAY ' + String(i + 1).padStart(2, '0') + ' 行程';
+  if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
 const packingGroups = [
   [
@@ -1093,7 +1095,27 @@ list.addEventListener('change',progress);progress();
 const budgetFields=['airfare','hotel','food-budget','transit'];
 function budget(){const values=budgetFields.map(id=>{const n=Number(document.getElementById(id).value);return Number.isFinite(n)?Math.max(0,n):0});const total=values.reduce((a,b)=>a+b,0);const fmt=n=>'NT$ '+n.toLocaleString('en-US',{maximumFractionDigits:3});document.getElementById('total-twd').value='NT$ '+Math.round(total).toLocaleString('en-US');document.querySelectorAll('.budget-segment').forEach((el,i)=>el.style.width=(total?values[i]/total*100:0)+'%');document.getElementById('budget-bar').setAttribute('aria-label','預算比例：'+budgetFields.map((id,i)=>document.getElementById(id).closest('label').innerText.trim()+' '+fmt(values[i])).join('、'));}
 document.querySelectorAll('.budget input').forEach(i=>i.addEventListener('input',budget));budget();
-let packingOpenBeforePrint=[];window.addEventListener('beforeprint',()=>{packingOpenBeforePrint=[...list.querySelectorAll('details')].map(d=>d.open);list.querySelectorAll('details').forEach(d=>d.open=true);panel.innerHTML=days.map((d,i)=>dayHTML(d,i)).join('')});window.addEventListener('afterprint',()=>{list.querySelectorAll('details').forEach((d,i)=>d.open=packingOpenBeforePrint[i]);selectDay(active);});
+const printMode = 'print-one-day';
+document.getElementById('print-day').addEventListener('click', () => {
+  document.body.classList.add(printMode);
+  window.print();
+});
+
+let packingOpenBeforePrint = [];
+window.addEventListener('beforeprint', () => {
+  if (document.body.classList.contains(printMode)) return;
+  packingOpenBeforePrint = [...list.querySelectorAll('details')].map(d => d.open);
+  list.querySelectorAll('details').forEach(d => d.open = true);
+  panel.innerHTML = days.map((d,i) => dayHTML(d,i)).join('');
+});
+window.addEventListener('afterprint', () => {
+  if (document.body.classList.contains(printMode)) {
+    document.body.classList.remove(printMode);
+    return;
+  }
+  list.querySelectorAll('details').forEach((d,i) => d.open = packingOpenBeforePrint[i]);
+  selectDay(active);
+});
 
 const departureDate='2027-04-02';
 function updateDates(){const base=new Date(departureDate+'T00:00:00Z');tabs.querySelectorAll('button').forEach((button,i)=>{const date=new Date(base.getTime()+i*86400000);button.querySelector('span').innerHTML=`<small>DAY 0${i+1}</small> <time>${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）</time>`;});}

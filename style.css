@@ -206,3 +206,47 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
 .day-links small { display: block; font-size: 13px; font-weight: 400; }
 .day-links button:hover { filter: brightness(.96); }
 @media print { .day-links { display: none; } }
+
+.journey-print { display: flex; gap: 8px; justify-content: flex-end; margin: 12px 0 16px; }
+.journey-print button {
+  display: block;
+  margin: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: #883956;
+  border: 1px solid #d9adbd;
+  border-radius: 10px;
+  background: #fff6f8;
+  font-size: 15px;
+  font-weight: 700;
+}
+@media print {
+  .journey-print,
+  body.print-one-day > :not(main),
+  body.print-one-day main > :not(#journey),
+  body.print-one-day #journey > :not(#day-panel),
+  body.print-one-day #journey :is(.place-scene,.route-section,.map,.day-tags) { display: none !important; }
+  body.print-one-day #journey, body.print-one-day #journey .day-layout {
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: none;
+    break-inside: auto;
+  }
+  body.print-one-day #journey .stop {
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    break-inside: avoid;
+  }
+  body.print-one-day #journey .stop-content { grid-column: 2; }
+  body.print-one-day #journey :is(.day-summary,.day-meeting,.day-planning) { break-inside: avoid; }
+  body.print-one-day #journey :is(p,.transport) { font-size: 10pt; line-height: 1.5; margin: 4px 0; }
+}
+@media screen and (max-width: 600px) {
+  .journey-print button { flex: 1; padding: 8px 3px; font-size: 14px; }
+}
+@media print {
+  body:not(.print-one-day) main > [data-page-view][hidden]:not(.ribbon):not(#sources) { display: block !important; }
+  body:not(.print-one-day) #journey .day-layout + .day-layout { break-before: page; }
+}
