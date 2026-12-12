@@ -36,7 +36,7 @@
 
 照片來自 Wikimedia Commons 與 Unsplash，作者、授權及原始來源收錄於 `photo-credits.html` 和 `assets/photos/credits.json`。照片以 CSS 縮圖裁切，未宣稱呈現即時季節、店內裝潢或目前營業狀態。
 
-## 地鐵路線圖
+## 地鐵路線
 
 收錄使用者提供的首爾市政府繁體中文地鐵路線圖，提供頁內縮圖、完整大圖及官方來源連結。原圖：https://tchinese.seoul.go.kr/wp-content/uploads/2025/12/subway-map-tc-2500.jpg 。
 
