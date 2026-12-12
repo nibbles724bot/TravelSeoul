@@ -191,3 +191,18 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
 #baggage-guide ul { padding-left: 1.3em; }
 #baggage-guide li { margin-bottom: 8px; }
 #baggage-guide .booking-links { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; }
+
+.day-links { display: flex; gap: 12px; margin: 22px 0; }
+.day-links button {
+  flex: 1;
+  padding: 12px 6px;
+  background: #fffaf8;
+  border: 1px solid #d9adbd;
+  border-radius: 12px;
+  color: #883956;
+  font-weight: 700;
+}
+.day-links [data-step="1"] { background: #92415f; color: white; border-color: #92415f; }
+.day-links small { display: block; font-size: 13px; font-weight: 400; }
+.day-links button:hover { filter: brightness(.96); }
+@media print { .day-links { display: none; } }

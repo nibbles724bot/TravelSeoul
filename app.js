@@ -805,7 +805,27 @@ function renderMap(d){
  function layout(){leaders.clearLayers();const projected=points.map(p=>map.latLngToLayerPoint(p));const offsets=spreadRouteLabels(projected);markers.forEach((marker,i)=>{const o=offsets[i];marker.setIcon(L.divIcon({className:'route-pin',html:`<span>${stops[i].index+1}</span>`,iconSize:[28,28],iconAnchor:[14-o.x,14-o.y],popupAnchor:[o.x,o.y-14]}));if(Math.hypot(o.x,o.y)>1){const end=map.layerPointToLatLng([projected[i].x+o.x,projected[i].y+o.y]);L.polyline([points[i],end],{color:'#665b4d',weight:1.5,opacity:.8,interactive:false}).addTo(leaders);}});}
  map.on('zoomend resize',layout);layout();
 }
-let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();if(focus)tabs.children[i].focus()}
+const dayLinks = document.querySelectorAll('.day-links button');
+function updateDayLinks(index) {
+  dayLinks.forEach(button => {
+    const target = index + Number(button.dataset.step);
+    button.hidden = !days[target];
+    if (!button.hidden) {
+      const date = tabs.children[target].querySelector('time').textContent;
+      button.querySelector('small').textContent = date + ' ' + days[target].name;
+    }
+  });
+}
+dayLinks.forEach(button => {
+  button.addEventListener('click', () => {
+    const target = active + Number(button.dataset.step);
+    if (!days[target]) return;
+    selectDay(target);
+    tabs.children[target].focus({preventScroll: true});
+    tabs.children[target].scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+  });
+});
+let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
 const packingGroups = [
   [
