@@ -836,7 +836,7 @@ const packingGroups = [
   ],
   [
     "2027 年 2 月",
-    "確認韓服租借與拍攝方式，依店家開放時程完成預約；購買旅遊 eSIM。",
+    "確認韓服租借與拍攝方式，依店家開放時程完成預約。",
     [
       [
         "prep-hanbok-reserve",
@@ -845,10 +845,6 @@ const packingGroups = [
       [
         "prep-hanbok-photo",
         "韓服拍攝：決定自行互拍，或另約攝影師（選配）"
-      ],
-      [
-        "prep-buy-esim",
-        "購買 eSIM"
       ]
     ]
   ],
@@ -856,6 +852,10 @@ const packingGroups = [
     "出發前｜2027 年 3 月底–4 月",
     "電子入境卡留到有效期間內辦理，其餘在出發前完成",
     [
+      [
+        "prep-buy-esim",
+        "購買 eSIM"
+      ],
       [
         "prep-arrival-card",
         "3/31–4/1 完成韓國電子入境卡（4/2 入境，依適用資格填寫）"
