@@ -867,10 +867,6 @@ const packingGroups = [
       [
         "tech-backup",
         "備份相片，確認手機儲存空間"
-      ],
-      [
-        "return-flight",
-        "確認返程航廈、報到時間與機場交通"
       ]
     ]
   ],
