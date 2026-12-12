@@ -207,19 +207,26 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
 .day-links button:hover { filter: brightness(.96); }
 @media print { .day-links { display: none; } }
 
-.journey-print { display: flex; gap: 8px; justify-content: flex-end; margin: 12px 0 16px; }
-.journey-print button {
-  display: block;
-  margin: 0;
-  min-height: 44px;
-  padding: 8px 16px;
-  color: #883956;
-  border: 1px solid #d9adbd;
-  border-radius: 10px;
-  background: #fff6f8;
-  font-size: 15px;
-  font-weight: 700;
+.journey-print { margin: 4px 0 8px; color: #883956; }
+.journey-print summary {
+  display: flex; align-items: center; gap: 7px; width: fit-content;
+  margin-left: auto; min-height: 44px; padding: 0 5px;
+  font-size: 14px; font-weight: 700; cursor: pointer; list-style: none;
 }
+.journey-print summary::-webkit-details-marker { display: none; }
+.journey-print summary::after {
+  content: ""; width: 6px; height: 6px; margin: 0 3px 3px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.journey-print[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
+.pdf-options { padding: 0 16px 12px; border: 1px solid #ead5dd; background: white; border-radius: 14px; }
+.pdf-options a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 50px; text-decoration: none; font-weight: 700;
+  font-size: 15px; border-bottom: 1px solid #f2e5e9;
+}
+.pdf-options a::after { content: "PDF  ›"; font-size: 13px; }
+#journey .pdf-options p { font-size: 13px; color: #695b60; margin: 10px 0 0; }
 @media print {
   .journey-print,
   body.print-one-day > :not(main),
@@ -242,9 +249,6 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   body.print-one-day #journey .stop-content { grid-column: 2; }
   body.print-one-day #journey :is(.day-summary,.day-meeting,.day-planning) { break-inside: avoid; }
   body.print-one-day #journey :is(p,.transport) { font-size: 10pt; line-height: 1.5; margin: 4px 0; }
-}
-@media screen and (max-width: 600px) {
-  .journey-print button { flex: 1; padding: 8px 3px; font-size: 14px; }
 }
 @media print {
   body:not(.print-one-day) main > [data-page-view][hidden]:not(.ribbon):not(#sources) { display: block !important; }
