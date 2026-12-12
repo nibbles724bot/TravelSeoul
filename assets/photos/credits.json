@@ -1,14 +1,4 @@
 {
-  "airport": {
-    "title": "File:Incheon International Airport Terminal 1 Departure.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Incheon_International_Airport_Terminal_1_Departure.jpg/960px-Incheon_International_Airport_Terminal_1_Departure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg",
-    "license": "CC BY-SA 3.0 de",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-    "artist": "<bdi><a href=\"https://www.wikidata.org/wiki/Q78209280\" class=\"extiw\" title=\"d:Q78209280\"><span title=\"Photographer\">Arne Müseler</span></a></bdi>",
-    "description": "Interior of Terminal 1, Incheon International Airport, South Korea",
-    "local": "assets/photos/airport.jpg"
-  },
   "bukchon": {
     "title": "File:Bukchon-ro 11-gil street with hanok houses in Bukchon Hanok Village Seoul.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg/960px-Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
