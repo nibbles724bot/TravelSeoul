@@ -4,7 +4,7 @@
 
 ## 線上網站
 
-[開啟首爾旅行手帳](https://nibbles724bot.github.io/TravelSeoul/) · [住宿方案](https://nibbles724bot.github.io/TravelSeoul/rooms.html)
+[開啟首爾旅行手帳](https://nibbles724bot.github.io/TravelSeoul/) · [住宿資訊](https://nibbles724bot.github.io/TravelSeoul/rooms.html)
 
 ## 開啟
 
