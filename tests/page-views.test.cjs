@@ -20,10 +20,10 @@ test('back navigation restores matching view',()=>{const p=page();p.click('#pack
 test('external pages and modified clicks retain native navigation',()=>{const p=page();assert.equal(p.click('rooms.html'),false);assert.equal(p.click('#flights',{ctrlKey:true}),false);assert.deepEqual(p.visible(),['home','home'])});
 test('legacy main lodging links redirect to dedicated rooms page',()=>{const p=page('https://example.test/index.html#stay');assert.equal(p.ctx.redirect,'rooms.html#stay')});
 
-test('PJ details and group allocation are visible without comparison tabs',()=>{
+test('PJ details remain without room allocations or prices',()=>{
  const html=fs.readFileSync(require('node:path').join(__dirname,'../rooms.html'),'utf8');
  assert.match(html,/明洞 PJ 酒店/);
- assert.match(html,/四人房 2 間/);
- assert.match(html,/<section id="room-plan" class="section room-plan">/);
+ assert.match(html,/id="copy-address"/);
+ assert.doesNotMatch(html,/room-plan|room-guests|stay-cost|訂單總價/);
  assert.doesNotMatch(html,/住宿評選|住宿比較|Stanford|data-page-view/);
 });

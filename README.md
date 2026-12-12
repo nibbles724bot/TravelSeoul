@@ -62,6 +62,6 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 檢查：`node --test tests/registration.test.cjs`；在 `registration-api/` 執行 `node --test tests/api.test.mjs`。舊 Apps Script 測試僅供封存版本參考。
 
-住宿頁列出明洞 PJ 酒店的入住與退房時間、交通及團體分房規劃。
+住宿頁列出明洞 PJ 酒店的入住與退房時間、地址及交通。
 
 新增[韓國 App 建議](https://nibbles724bot.github.io/TravelSeoul/index.html#apps)：NAVER Map、Papago、k.ride 優先安裝；CATCHTABLE Global、WOWPASS 依需求使用，附官方 App Store／Google Play 及使用說明連結。

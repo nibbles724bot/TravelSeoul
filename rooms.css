@@ -1,14 +1,3 @@
-.room-plan{border-top:1px solid #ead4dd}
-.room-table-wrap{border:1px solid #e9d7df;border-radius:12px;overflow:hidden;background:#fffdfc}
-.room-plan-table{width:100%;border-collapse:collapse;font-size:16px}
-.room-plan-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.room-plan-table th,.room-plan-table td{padding:16px 22px;text-align:left;border-bottom:1px solid #ecdee3}
-.room-plan-table thead{background:#f7eaf0;color:#775166}
-.room-plan-table tbody th{font-weight:400}
-.room-plan-table td,.room-plan-table thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.room-plan-table tfoot{background:#f0f2e9;color:#52684b;font-weight:700}
-.room-plan-table tfoot th,.room-plan-table tfoot td{border-bottom:0}
-
 .rooms-page { --rose: #91415f; }
 @media screen {
   .rooms-page header {
@@ -46,40 +35,15 @@
 .actions a:first-child { background: var(--rose); color: white; border-color: var(--rose); }
 .stay-details .phone { justify-content: space-between; border-top: 1px solid #efe4e8; flex-wrap: wrap; }
 .stay-details a:hover { text-decoration: underline; }
-.rooms-page .room-plan .eyebrow { font-size: 13px; color: var(--rose); }
-.room-table-wrap { margin-top: 16px; }
-.room-plan-table tbody th { font-weight: bold; }
-.room-plan-table small,.room-guests { display: block; font-weight: normal; color: #725f68; }
-.room-guests { color: var(--rose); font-size: 14px; }
 @media screen and (max-width: 650px) {
   .rooms-page header { padding: 14px 16px 4px; gap: 6px; }
   .rooms-page header nav { gap: 4px; justify-content: space-between; }
   .rooms-page header nav a { font-size: clamp(10px,3.15vw,14px); line-height: 44px; padding: 0; }
   .rooms-page .print { min-height: 44px; padding: 5px 10px; }
-  .room-plan-table { font-size: 15px; }
-  .room-plan-table th,.room-plan-table td { padding: 12px 10px; }
-  .room-plan-table td { white-space: nowrap; }
 }
 @media (max-width: 360px) {
   .stay-details { padding: 12px 10px 2px; }
   .actions a { font-size: 13px; }
-}
-.room-plan-table td { white-space: nowrap; }
-.stay-cost {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 16px;
-  border-radius: 14px;
-  background: #f8e9ee;
-  color: #794059;
-  font-size: 14px;
-}
-.stay-cost div { flex: 1 0 145px; }
-.stay-cost strong { display: block; font-size: 16px; color: #382d32; }
-@media (max-width: 390px) {
-  .room-plan-table th, .room-plan-table td { padding: 10px 5px; font-size: 14px; }
 }
 .address-row {
   display: flex;
