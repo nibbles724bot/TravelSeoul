@@ -994,7 +994,7 @@ const packingGroups = [
   ],
   [
     "電子與網路",
-    "手機、充電、轉接頭與上網資料",
+    "手機、充電與轉接頭",
     [
       [
         "tech-phone",
@@ -1007,10 +1007,6 @@ const packingGroups = [
       [
         "tech-plug",
         "韓國適用轉接頭，確認電器輸入電壓"
-      ],
-      [
-        "tech-esim",
-        "eSIM／SIM 開通資料與網路備案"
       ]
     ]
   ],
