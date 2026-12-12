@@ -185,7 +185,7 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
-#baggage-guide summary { padding: 12px 0; color: #405943; font-size: 15px; }
+#baggage-guide summary { cursor: pointer; font-weight: 700; padding: 12px 0; color: #405943; font-size: 15px; }
 #baggage-guide dt, #baggage-guide h4 { font-weight: 700; color: #405943; margin: 14px 0 4px; }
 #baggage-guide dd { margin: 0; }
 #baggage-guide ul { padding-left: 1.3em; }
