@@ -839,10 +839,6 @@ const packingGroups = [
       [
         "tech-app",
         "NAVER Map、翻譯與航空公司 App"
-      ],
-      [
-        "prep-airport-subway",
-        "確認機場地鐵路線"
       ]
     ]
   ],
