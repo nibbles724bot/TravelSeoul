@@ -812,6 +812,7 @@ function updateDayLinks(index) {
     button.hidden = !days[target];
     if (!button.hidden) {
       const date = tabs.children[target].querySelector('time').textContent;
+      button.querySelector('span').textContent = tabs.children[target].querySelector('small').textContent;
       button.querySelector('small').textContent = date + ' ' + days[target].name;
     }
   });
