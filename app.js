@@ -831,10 +831,6 @@ const packingGroups = [
       [
         "prep-palace",
         "確認景福宮休館日與開放時間（通常週二休館，節假日調整查官方公告）"
-      ],
-      [
-        "tech-app",
-        "NAVER Map、翻譯與航空公司 App"
       ]
     ]
   ],
