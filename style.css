@@ -267,3 +267,10 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   #journey .stop-marker > span, #journey .stop .map, #journey .day-meeting .map { display: none; }
   #journey .stop-marker { gap: 3px; }
 }
+@media print {
+  #journey .stop h4 { font-size: 12pt; margin: 0 0 3px; line-height: 1.35; }
+  #journey .stop p, #journey .stop .transit-note { font-size: 10pt; line-height: 1.45; margin: 3px 0; }
+  #journey .day-summary { padding-bottom: 8px; }
+  #journey .day-meeting, #journey .day-planning { margin: 8px 0; padding: 8px 12px; }
+  #journey .day-planning article + article { margin-top: 6px; }
+}
