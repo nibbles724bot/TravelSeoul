@@ -303,10 +303,6 @@ const days = [
       [
         "韓服預約與保暖",
         "先問能否 08:30 換裝、在安國站附近還衣，以及兩位 12 歲旅伴的童裝尺寸。租 5–6 小時，若從 08:30 起算請選 6 小時（14:30 前還）。清晨若約 8°C，穿保暖內搭、帶暖暖包。"
-      ],
-      [
-        "汗蒸前確認",
-        "兩位 12 歲旅伴請先確認夜間入場時段及監護人陪同規定。4/6 有療程的旅伴請先問診所能否汗蒸，未確認前先略過。"
       ]
     ]
   },
@@ -874,7 +870,7 @@ dayLinks.forEach(button => {
 });
 let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);
   const dayPDF = document.getElementById('print-day');
-  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=sparex2';
+  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=sparex3';
   dayPDF.textContent = 'DAY ' + String(i + 1).padStart(2, '0') + ' 行程';
   if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
@@ -894,10 +890,6 @@ const packingGroups = [
       [
         "prep-dior-reserve",
         "確認 Dior Seongsu 夜間亮燈資訊；若想入店，另查開放時間與預約方式"
-      ],
-      [
-        "prep-sauna-group",
-        "Day 2 SPAREX：先問診所術前能否汗蒸，再確認兩位 12 歲旅伴的入場、陪同與時段限制"
       ],
       [
         "prep-palace",
