@@ -125,7 +125,7 @@ const days = [
     "name": "韓屋古美術",
     "area": "景福宮・三清洞・北村・安國・仁寺洞・東大門",
     "title": "韓屋、古美術與韓式文化",
-    "desc": "穿韓服逛景福宮、三清洞與北村。中午看黃生家候位情況決定先吃或先還衣，下午逛仁寺洞，16:30 到東大門吃一隻雞。",
+    "desc": "穿韓服逛景福宮、三清洞與北村。中午看黃生家候位情況決定先吃或先還衣，下午逛仁寺洞，16:30 到東大門吃一隻雞。晚餐後逛 DDP，19:00 到 SPAREX 汗蒸幕。",
     "tags": [
       "韓服拍攝",
       "北村韓屋",
@@ -179,6 +179,18 @@ const days = [
         "東大門一隻雞｜提早晚餐",
         "先到陳玉華奶奶一隻雞（종로40가길 18）。若候位久或座位不足，改問孔陵一隻雞或元祖奶奶一隻雞。各組先確認能否分桌，選好店再通知大家。",
         "진옥화할매원조닭한마리 18 Jong-ro 40ga-gil"
+      ],
+      [
+        "18:00",
+        "東大門設計廣場 DDP",
+        "沿廣場散步、拍照，逛逛東大門商圈。不參加汗蒸的旅伴可繼續逛街或先回飯店。",
+        "동대문디자인플라자"
+      ],
+      [
+        "19:00",
+        "SPAREX 東大門汗蒸幕",
+        "到 Good Morning City 地下 3 樓（서울 중구 장충단로 247）。預留換洗時間，21:30 在汗蒸幕入口集合回 PJ 酒店。",
+        "스파렉스 동대문 굿모닝시티"
       ]
     ],
     "coords": [
@@ -213,6 +225,14 @@ const days = [
       [
         37.5702,
         127.006
+      ],
+      [
+        37.5665,
+        127.0095
+      ],
+      [
+        37.5659,
+        127.0074
       ]
     ],
     "transport": [
@@ -223,7 +243,9 @@ const days = [
       "北村步行約 10–20 分鐘至黃生家｜安國站／景福宮站周邊，入口以 NAVER 為準",
       "黃生家步行至安國站約 15–20 分鐘。若不提供異地還衣，提前回原店，再搭 3 號線到安國。",
       "安國站步行約 5–10 分鐘至仁寺洞。",
-      "15:45 往鐘路三街站走，搭 1 號線至鐘路五街站，步行到一隻雞街。晚餐後可從東大門站搭 4 號線回忠武路。"
+      "15:45 往鐘路三街站走，搭 1 號線至鐘路五街站，步行到一隻雞街。",
+      "從一隻雞街步行到 DDP，預留約 15–20 分鐘。",
+      "從 DDP 步行約 5–10 分鐘到 Good Morning City。回程從東大門歷史文化公園站搭 5 號線往傍花方向，1 站到乙支路四街站，從 10 號出口步行回飯店。"
     ],
     "scenes": [
       {
@@ -268,7 +290,9 @@ const days = [
         "alt": "一隻雞餐點參考，非店內實拍",
         "caption": "一隻雞餐點參考，非店內實拍",
         "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dak_hanmari-02.jpg"
-      }
+      },
+      null,
+      null
     ],
     "meeting": {
       "place": "PJ 酒店大廳",
@@ -281,8 +305,8 @@ const days = [
         "先問能否 08:30 換裝、在安國站附近還衣，以及兩位 12 歲旅伴的童裝尺寸。租 5–6 小時，若從 08:30 起算請選 6 小時（14:30 前還）。清晨若約 8°C，穿保暖內搭、帶暖暖包。"
       ],
       [
-        "晚餐後選配｜SPAREX 汗蒸幕",
-        "想去的人先向診所確認 4/6 療程前能否汗蒸，未確認就略過。另問兩位 12 歲旅伴的入場時段與監護人陪同規定。晚餐後步行約 15–20 分鐘至 Good Morning City B3（장충단로 247）。"
+        "汗蒸前確認",
+        "兩位 12 歲旅伴請先確認夜間入場時段及監護人陪同規定。4/6 有療程的旅伴請先問診所能否汗蒸，未確認前先略過。"
       ]
     ]
   },
@@ -850,7 +874,7 @@ dayLinks.forEach(button => {
 });
 let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);
   const dayPDF = document.getElementById('print-day');
-  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=lobsterFB';
+  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=sparex2';
   dayPDF.textContent = 'DAY ' + String(i + 1).padStart(2, '0') + ' 行程';
   if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
@@ -873,7 +897,7 @@ const packingGroups = [
       ],
       [
         "prep-sauna-group",
-        "選配 SPAREX：先問診所術前能否汗蒸，再確認兩位 12 歲旅伴的入場、陪同與時段限制"
+        "Day 2 SPAREX：先問診所術前能否汗蒸，再確認兩位 12 歲旅伴的入場、陪同與時段限制"
       ],
       [
         "prep-palace",
