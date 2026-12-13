@@ -274,3 +274,8 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   #journey .day-meeting, #journey .day-planning { margin: 8px 0; padding: 8px 12px; }
   #journey .day-planning article + article { margin-top: 6px; }
 }
+
+@media screen {
+  .place-scene.group-photo { float: none; width: 100%; max-width: 720px; margin: 16px auto; }
+  #journey .place-scene.group-photo img { max-height: none; aspect-ratio: 4 / 3; object-fit: contain; }
+}
