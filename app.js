@@ -463,7 +463,7 @@ const days = [
     "name": "汝矣島賞櫻",
     "area": "汝矣島・鐘路三街・益善洞・清溪川",
     "title": "上午看櫻花，午後走進益善洞",
-    "desc": "汝矣島午餐後搭地鐵到鐘路三街。逛益善洞韓屋巷弄，沿清溪川散步，傍晚步行回明洞吃飯。",
+    "desc": "汝矣島賞櫻後到益善洞吃海天漁夫龍蝦午餐。下午分組逛韓屋巷弄，再沿清溪川散步回明洞。",
     "tags": [
       "輪中路賞櫻",
       "益善洞茶歇",
@@ -479,14 +479,14 @@ const days = [
       [
         "09:30",
         "輪中路賞櫻散步",
-        "從國會議事堂站往國會後方的汝矣西路（여의서로）走。預留約 90 分鐘拍照，10:30 左右依人潮往車站方向走，11:15 在事先約好的站口集合。",
+        "從國會議事堂站往國會後方的汝矣西路（여의서로）走。10:30 左右開始往回走，11:15 在國會議事堂站集合搭車。",
         "국회의사당 여의서로 벚꽃길"
       ],
       [
-        "11:30",
-        "汝矣島午餐",
-        "趁附近上班族午休前，在國會議事堂站附近吃韓式定食或湯飯。建議先確認團體座位，若無大桌就按小組用餐。12:45 在上午的站口集合。",
-        "국회의사당역"
+        "12:15",
+        "海天漁夫（해천어부）龍蝦午餐",
+        "推薦龍蝦拉麵、奶油烤龍蝦。地址：서울 종로구 수표로28길 11。出發前確認週一午餐營業時間及 18 人能否分三桌。若客滿，分組在益善洞附近用餐。",
+        "해천어부 서울 종로구 수표로28길 11"
       ],
       [
         "13:45",
@@ -517,8 +517,8 @@ const days = [
         126.914
       ],
       [
-        37.5281,
-        126.9179
+        37.5728,
+        126.9897
       ],
       [
         37.5737,
@@ -536,8 +536,8 @@ const days = [
     "transport": [
       "步行至乙支路四街站 → 5 號線往傍花方向 → 汝矣島站轉 9 號線普通車往開花方向 → 國會議事堂站（1 站）。含步行與轉乘預留約 45–60 分鐘。",
       "步行約 10–20 分鐘抵達賞櫻路段，出口與通行方向依當天管制。",
-      "從櫻花路步行回國會議事堂站，依人潮預留約 20–30 分鐘。",
-      "國會議事堂站搭 9 號線普通車往中央報勳醫院方向，1 站到汝矣島站，轉 5 號線往市區直達鐘路三街。含轉乘、步行預留約 45–60 分鐘。",
+      "11:15 從國會議事堂站搭 9 號線普通車往中央報勳醫院方向，1 站到汝矣島站，轉 5 號線往市區直達鐘路三街，從 4 號出口步行約 1 分鐘到店。含轉乘、步行預留約 45–60 分鐘。",
+      "餐後步行回鐘路三街站 4 號出口，再往北進入韓屋街。",
       "從鐘路三街站向南步行約 15–25 分鐘，到水標橋附近下到溪畔。",
       "廣通橋經乙支路入口站步行回明洞約 20–30 分鐘。晚餐後搭 4 號線至忠武路站，再步行回 PJ 酒店。"
     ],
@@ -557,11 +557,11 @@ const days = [
     "planning": [
       [
         "出發前一週看花況",
-        "4/4–4/5 可能接近花季尾聲，請查首爾林和汝矣島實際花況。若輪中路花況不佳，上午改走南山或首爾路 7017，就近午餐，13:45 在鐘路三街站集合。"
+        "4/4–4/5 可能接近花季尾聲，請查首爾林和汝矣島實際花況。若輪中路花況不佳，上午改走南山或首爾路 7017，12:15 到海天漁夫會合。"
       ],
       [
         "雨天備案",
-        "大雨可在汝矣島站連通的 IFC Mall 逛街吃飯，直接搭 5 號線去鐘路三街。若溪畔步道封閉，改走地面道路。"
+        "大雨可在汝矣島站連通的 IFC Mall 逛街，11:15 直接搭 5 號線去鐘路三街吃龍蝦。若溪畔步道封閉，改走地面道路。"
       ],
       [
         "15:30｜回飯店休息組",
@@ -850,7 +850,7 @@ dayLinks.forEach(button => {
 });
 let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);
   const dayPDF = document.getElementById('print-day');
-  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=coex5';
+  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=lobster4';
   dayPDF.textContent = 'DAY ' + String(i + 1).padStart(2, '0') + ' 行程';
   if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
