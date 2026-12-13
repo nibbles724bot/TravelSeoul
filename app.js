@@ -485,7 +485,7 @@ const days = [
       [
         "12:15",
         "海天漁夫（해천어부）龍蝦午餐",
-        "推薦龍蝦拉麵、奶油烤龍蝦。地址：서울 종로구 수표로28길 11。出發前確認週一午餐營業時間及 18 人能否分三桌。若客滿，分組在益善洞附近用餐。",
+        "推薦龍蝦拉麵、奶油烤龍蝦。地址：서울 종로구 수표로28길 11。出發前確認週一午餐營業時間及 18 人能否分三桌。若客滿，分組在益善洞附近用餐。 <a href=\"https://www.facebook.com/share/r/1CVS4W6VUk/?mibextid=wwXIfr\" target=\"_blank\" rel=\"noopener noreferrer\">Facebook 原始影片 ↗</a>",
         "해천어부 서울 종로구 수표로28길 11"
       ],
       [
@@ -850,7 +850,7 @@ dayLinks.forEach(button => {
 });
 let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});if(routeMap){routeMap.stop();routeMap.remove();routeMap=null;}panel.innerHTML=dayHTML(days[i],i);panel.setAttribute('aria-labelledby',`tab-${i}`);renderMap(days[i]);updateDates();updateDayLinks(i);
   const dayPDF = document.getElementById('print-day');
-  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=lobster4';
+  dayPDF.href = 'print/day-' + (i + 1) + '.pdf?v=lobsterFB';
   dayPDF.textContent = 'DAY ' + String(i + 1).padStart(2, '0') + ' 行程';
   if(focus)tabs.children[i].focus()}
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
