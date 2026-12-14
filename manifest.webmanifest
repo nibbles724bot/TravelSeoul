@@ -1,0 +1,11 @@
+{
+  "name": "bunny days｜小兔的首爾假期",
+  "short_name": "bunny days",
+  "lang": "zh-Hant",
+  "start_url": "index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf8",
+  "theme_color": "#fffaf8",
+  "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

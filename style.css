@@ -324,3 +324,45 @@ footer{border-top:2px dashed #f1cfda}
 body.rooms-page header nav a{padding:0 6px;border-radius:999px}
 }
 @media screen and (prefers-reduced-motion:reduce){nav a,.button,.day-tab,.food-grid article,.secondary,.map{transition:none}.day-tab:hover,.food-grid article:hover,.button:hover{transform:none}}
+
+/* App-style phone layout: sticky compact top bar, bottom tab bar, menu as a bottom sheet, swipeable day tabs. */
+.tab-bar{display:none}
+@media screen and (max-width:600px){
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+a,button,summary,label{-webkit-tap-highlight-color:transparent}
+header,.view-header{position:sticky;top:0;z-index:40;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;min-height:0;background:rgba(255,250,248,.9);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid #f1d9e1}
+header .brand,.view-header .brand{font-size:19px;gap:10px}
+header .brand-small{display:none}
+header .bunny-mark{transform:scale(.85);margin-top:6px}
+.view-header>.mobile-menu-toggle{display:none}
+body.rooms-page header>nav,body.rooms-page header>.print{display:none}
+/* The page menu opens as a sheet above the tab bar. */
+.view-header #main-navigation{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;margin:0;padding:18px 14px 14px;border:0;border-radius:26px;background:#fffaf8;box-shadow:0 0 0 100vmax rgba(74,46,58,.32),0 12px 40px rgba(122,53,80,.25);grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation:sheet-up .26s cubic-bezier(.2,.9,.3,1.2)}
+.view-header #main-navigation:before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:#ecc9d5}
+.view-header #main-navigation a{flex-direction:column;min-height:56px;padding:8px 4px;border-radius:18px;background:#fdf1f5;font-size:13px;text-align:center}
+.view-header #main-navigation a[aria-current=page]{background:var(--cute-pink);color:#5e2f42;box-shadow:none}
+html.menu-open{overflow:hidden}
+html.menu-open .view-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fffaf8}
+@keyframes sheet-up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+/* Bottom tab bar */
+.tab-bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,250,248,.94);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid #f1d9e1;box-shadow:0 -4px 18px rgba(214,120,152,.10)}
+.tab-bar a,.tab-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;margin:0;padding:4px 0;border:0;border-radius:18px;background:none;color:#8a6a77;font:inherit;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif;font-size:11px;line-height:1.2;text-decoration:none;box-shadow:none;transition:color .2s,background .2s,transform .15s}
+.tab-bar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.tab-bar .tab-more svg circle{fill:currentColor;stroke:none}
+.tab-bar a[aria-current=page],.tab-bar .tab-more[aria-expanded=true]{color:var(--cute-berry);background:var(--cute-pink-soft)}
+.tab-bar a[aria-current=page] svg,.tab-bar .tab-more[aria-expanded=true] svg{transform:translateY(-2px) scale(1.08);fill:#f8cfdb}
+.tab-bar .tab-more[aria-expanded=true] svg{fill:none}
+.tab-bar a:active,.tab-bar button:active{transform:scale(.92)}
+/* Swipeable day tabs, like a segmented app strip */
+#journey .day-tabs{display:flex;grid-template-columns:none;gap:8px;margin:0 -20px 20px;padding:4px 20px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#journey .day-tabs::-webkit-scrollbar{display:none}
+#journey .day-tab{flex:0 0 108px;min-height:78px;scroll-snap-align:start}
+/* Press feedback and gentle view transitions */
+.day-tab:active,.food-grid article:active,.button:active,.secondary:active,.map:active,.packing-group summary:active{transform:scale(.97)}
+main>[data-page-view]:not([hidden]){animation:view-in .28s ease-out}
+@keyframes view-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{display:none}
+}
+@media screen and (max-width:600px) and (prefers-reduced-motion:reduce){.view-header #main-navigation,main>[data-page-view]:not([hidden]){animation:none}.tab-bar svg,.tab-bar a,.tab-bar button{transition:none}}
+@media print{.tab-bar{display:none!important}}

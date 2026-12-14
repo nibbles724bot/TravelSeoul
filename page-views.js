@@ -13,14 +13,34 @@
     function setMenu(open) {
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.querySelector('span').textContent = open ? '−' : '＋';
+      // The tab bar sits after this script in the page, so look the button up each time.
+      const moreButton = document.querySelector('.tab-more');
+      if (moreButton) moreButton.setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('menu-open', mobile.matches && open);
       mainNavigation.hidden = mobile.matches && !open;
     }
-    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    const toggleMenu = () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+    menuButton.addEventListener('click', toggleMenu);
     mainNavigation.addEventListener('click', event => {
       if (mobile.matches && event.target.closest('a')) setMenu(false);
     });
+    // On phones the menu is a bottom sheet: a tap outside it or Escape closes it.
+    document.addEventListener('click', event => {
+      if (event.target.closest('button.tab-more')) { toggleMenu(); return; }
+      if (menuButton.getAttribute('aria-expanded') !== 'true' || !mobile.matches) return;
+      if (event.target.closest('#main-navigation, .mobile-menu-toggle, .tab-more')) return;
+      setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') setMenu(false);
+    });
     mobile.addEventListener('change', () => setMenu(false));
     setMenu(false);
+    // rooms.html links its "更多" tab here as #more: show home with the menu sheet open.
+    if (location.hash === '#more') {
+      history.replaceState(null, '', location.pathname + location.search + '#home');
+      if (mobile.matches) setMenu(true);
+    }
   }
   const panels = [...document.querySelectorAll('[data-page-view]')];
   if (!panels.length) return;
@@ -29,8 +49,7 @@
   const originalTitle = document.title;
   function hashName() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   function selectedView() { const hash = hashName(); return names.has(hash) ? hash : defaultView; }
-  function display(view, focus = false) {
-    panels.forEach(panel => panel.hidden = panel.dataset.pageView !== view);
+  function markLinks(view) {
     document.querySelectorAll('nav a').forEach(link => {
       const url = new URL(link.href, location.href);
       const name = url.hash.slice(1);
@@ -38,6 +57,10 @@
         if (name === view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
       }
     });
+  }
+  function display(view, focus = false) {
+    panels.forEach(panel => panel.hidden = panel.dataset.pageView !== view);
+    markLinks(view);
     const panel = panels.find(item => item.dataset.pageView === view);
     document.title = panel?.dataset.pageLabel ? panel.dataset.pageLabel + '｜bunny days' : originalTitle;
     document.dispatchEvent(new CustomEvent('pageviewchange', {detail: {view}}));
@@ -65,4 +88,6 @@
   window.addEventListener('popstate', () => display(selectedView()));
   window.addEventListener('hashchange', () => display(selectedView()));
   display(selectedView());
+  // The bottom tab bar comes after this script, so mark its current tab once the page has loaded.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => markLinks(selectedView()));
 })();
