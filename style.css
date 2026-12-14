@@ -454,3 +454,6 @@ footer{display:none}
 #journey .place-scene.feature-photo img,.place-scene.feature-photo img{aspect-ratio:auto;object-fit:contain;max-height:none;border-radius:18px;border:3px solid #fff;box-shadow:0 8px 22px rgba(214,120,152,.22)}
 @media(max-width:900px){.place-scene.feature-photo{width:100%;max-width:420px}}
 @media print{.place-scene.feature-photo{width:150px}}
+/* Huninn has one weight (400); bold would be synthesized and look blurry, so keep the round-font nav at 400 and lean on colour instead. */
+nav a,nav a[aria-current=page],.view-header nav a[aria-current=page],.view-header #main-navigation a[aria-current=page],.tab-bar a,.tab-bar button{font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+nav a[aria-current=page],.view-header #main-navigation a[aria-current=page]{color:#4a2333}
