@@ -544,3 +544,4 @@ h3 .flag{margin-left:4px;vertical-align:-3px}
 .won-shops li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13.5px;color:#6e5f65}
 .won-shops a{color:#245c41;font-weight:700;text-decoration:none;border-bottom:1px dashed #8fcca9}
 @media(max-width:600px){.won-steps>li{grid-template-columns:minmax(0,1fr);gap:6px}}
+.won-layout{grid-template-columns:minmax(0,1fr)}
