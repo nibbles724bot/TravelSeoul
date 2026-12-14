@@ -500,3 +500,33 @@ h3 .flag{margin-left:4px;vertical-align:-3px}
 #entry-guide>p,#entry-guide li{font-size:14.5px;line-height:1.85}
 #entry-guide>.map{display:inline-flex;align-items:center;min-height:44px;white-space:normal;padding:10px 12px;margin-bottom:10px}
 #entry-guide .small{font-size:12.5px;color:#6c7567;margin:4px 0 14px}
+/* KRW quick converter */
+.won-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.won-card{padding:20px;border:2px solid #f0d6df;border-radius:24px;background:#fff;box-shadow:0 6px 18px rgba(214,120,152,.12)}
+.won-field{display:grid;gap:6px}
+.won-field>span:first-child{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#6e5f65}
+.won-input{display:flex;align-items:center;gap:8px;padding:6px 14px;border:2px solid #f0d6df;border-radius:18px;background:#fff8fa}
+.won-input:focus-within{border-color:#a64563;box-shadow:0 0 0 3px rgba(166,69,99,.15)}
+.won-input b{color:#a64563;font-size:18px}
+.won-input input{flex:1;min-width:0;border:0;background:none;padding:8px 0;font-size:28px;font-weight:700;color:#3c3436;font-variant-numeric:tabular-nums;outline:none}
+.won-swap{margin:6px 0;text-align:center;color:#c2879b;font-size:18px}
+.won-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.won-chip{padding:8px 12px;border:2px solid #f3cfdb;border-radius:999px;background:#fff4f7;color:#5a3442;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.won-chip:hover{background:#fde7ee}
+.won-clear{background:#fff;color:#6e5f65}
+.won-rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:#6e5f65}
+.won-rate input{width:80px;padding:6px 10px;border:2px solid #f0d6df;border-radius:12px;font-size:16px;text-align:center}
+.won-reset{padding:6px 10px;border:0;border-radius:999px;background:none;color:#a64563;text-decoration:underline;font-size:13px;cursor:pointer}
+.won-tips h3{margin:0 0 8px;font-size:17px;color:#a64563;font-weight:400;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
+.won-rule{margin:0 0 6px;font-size:22px;color:#3c3436}
+.won-rule b{color:#a64563}
+.won-tips p{font-size:14px;line-height:1.8}
+.won-table{width:100%;margin:10px 0;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.won-table th,.won-table td{padding:8px 6px;border-bottom:1px dashed #f0d6df;text-align:left}
+.won-table thead th{font-size:12px;color:#8a7880;font-weight:400}
+.won-table td:last-child{text-align:right;color:#a64563;font-weight:700}
+.won .small{font-size:12.5px;color:#7a6b71;margin:8px 0 0}
+@media(max-width:800px){.won-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.won-card{padding:16px}.won-input input{font-size:24px}}
+@media print{.won-chips,.won-reset{display:none}}
+.won-input input{width:100%}.won-card{min-width:0}
