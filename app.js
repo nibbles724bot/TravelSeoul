@@ -607,7 +607,7 @@ const days = [
       [
         "10:00",
         "麗芬聚國際（江南店）醫美諮詢",
-        "上午預留半天，時間依預約確認。諮詢重點：音波＋電波、下顎線與雙下巴，療程及同日施作由醫師評估。地址：서울 서초구 서초대로77길 55, 에이프로 스퀘어 2층（A-Pro Square 2 樓）；預約時確認中文窗口。",
+        "上午預留半天，時間依預約確認。諮詢重點：音波＋電波、下顎線與雙下巴，療程及同日施作由醫師評估。地址：서울 서초구 서초대로77길 55, 에이프로 스퀘어 2층（A-Pro Square 2 樓），新論峴站 7 號出口步行約 3 分鐘。\n預約：官網「商談&預約」可選 LINE、WhatsApp（+82 10-6591-3730）或 WeChat 服務號，用中文直接諮詢；客服時間 10:00–19:00（韓國時間）。4/6 是週二，診所營業 10:00–19:00。",
         "쁨글로벌의원 강남 서울 서초구 서초대로77길 55"
       ],
       [
@@ -1110,7 +1110,7 @@ packingGroups.forEach(([title,note,items],groupIndex)=>{
  const heading=document.createElement('span');heading.textContent=title;
  const count=document.createElement('span');count.className='packing-count';summary.append(heading,count);details.append(summary);
  const hint=document.createElement('p');hint.className='small';hint.textContent=note;details.append(hint);
- if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['Dior 預約資訊','https://play.google.com/store/apps/details?id=com.Dior.Seongsu'],['景福宮導覽規則','https://royal.khs.go.kr/ENG/contents/E702000000.do']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
+ if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['麗芬聚 LINE 預約','https://lin.ee/wS2krpbV'],['麗芬聚 WhatsApp','https://wa.me/821065913730'],['Dior 預約資訊','https://play.google.com/store/apps/details?id=com.Dior.Seongsu'],['景福宮導覽規則','https://royal.khs.go.kr/ENG/contents/E702000000.do']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
 
  items.forEach(([id,text])=>{const label=document.createElement('label');label.className='check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.packingId=id;checkbox.checked=packed.has(id);const span=document.createElement('span');span.textContent=text;label.append(checkbox,span);details.append(label);
  });list.append(details);
