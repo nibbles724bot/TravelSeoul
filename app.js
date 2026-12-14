@@ -886,10 +886,6 @@ const packingGroups = [
       [
         "prep-group-meals",
         "優先 2｜預訂 4/4 18:15 聖水烤肉，確認 18 人分桌、訂金與保留時間"
-      ],
-      [
-        "prep-dior-reserve",
-        "確認 Dior Seongsu 夜間亮燈資訊；若想入店，另查開放時間與預約方式"
       ]
     ]
   ],
