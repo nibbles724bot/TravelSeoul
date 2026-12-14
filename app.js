@@ -618,7 +618,7 @@ const days = [
       ],
       [
         "14:00",
-        "COEX 星空圖書館（選配）",
+        "COEX 星空圖書館",
         "到商場 B1 欣賞挑高書牆、拍照。先約好叫車上車點，15:30 出發前往島山。",
         "스타필드 코엑스몰 별마당도서관"
       ],
@@ -688,7 +688,14 @@ const days = [
         "caption": "江南街區實景，非指定店家",
         "source": "https://commons.wikimedia.org/wiki/File:Gangnam-daero,_Seoul.jpg"
       },
-      null,
+      {
+        "src": "assets/photos/starfield-library.webp",
+        "alt": "COEX 星空圖書館挑高書牆、白色階梯與懸掛的地球儀裝置",
+        "caption": "COEX 星空圖書館・挑高書牆",
+        "feature": true,
+        "w": 456,
+        "h": 446
+      },
       {
         "src": "assets/photos/dosan.jpg",
         "alt": "島山公園周邊環境參考，非 Alo 店面",
@@ -706,15 +713,11 @@ const days = [
     "planning": [
       [
         "A｜醫美組",
-        "4/6 上午依預約前往麗芬聚國際江南店，預留半天諮詢或療程；下午是否參加 Alo／島山活動，依實際狀況與醫囑決定。"
+        "4/6 上午依預約前往麗芬聚國際江南店，預留半天諮詢或療程。"
       ],
       [
         "B｜自由活動組",
         "不做醫美的旅伴可上午先逛 COEX，在商場午餐，下午直接到島山會合。"
-      ],
-      [
-        "分車前往島山",
-        "先查約 9 座的大型計程車，確認乘客座位與上車點。若含司機每車 9 座，18 人至少需 3 台。"
       ]
     ],
     "meeting": {
@@ -826,7 +829,7 @@ const days = [
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/輕食|韓牛|正餐|一隻雞|刀切麵|咖啡分流/.test(title))return '🍽️';if(/地鐵或計程車/.test(title))return '🚇';if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|金浦|BR155/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){const date=new Date(Date.UTC(2027,3,2+i));const dateLabel=`${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;return `<div class="day-layout"><div class="day-summary"><div class="day-heading"><div><span class="day-route-label">DAY 0${i+1} · SEOUL</span><h3>${d.title}</h3><p class="day-area">${d.area}</p></div><div class="day-date"><span>2027 年 4 月</span><strong>${dateLabel}</strong><small>${d.stops.length} 個停靠點</small></div></div><p class="day-intro">${d.desc}</p><div class="day-tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><div class="stop-marker" data-day="DAY 0${i+1}"><span aria-hidden="true">${String(n+1).padStart(2,'0')}</span><time>${s[0]}</time></div><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div>${d.scenes[n] ? `<figure class="place-scene${d.scenes[n].group ? ' group-photo' : ''}"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="${d.scenes[n].group ? 1448 : 960}" height="${d.scenes[n].group ? 1086 : 600}" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption}${d.scenes[n].source ? ` · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a>` : ''}</figcaption></figure>` : ''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">${d.sharedFrom ? '開啟集合後路線' : '開啟整日路線'} ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">${d.routeNote || ''}數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){const date=new Date(Date.UTC(2027,3,2+i));const dateLabel=`${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;return `<div class="day-layout"><div class="day-summary"><div class="day-heading"><div><span class="day-route-label">DAY 0${i+1} · SEOUL</span><h3>${d.title}</h3><p class="day-area">${d.area}</p></div><div class="day-date"><span>2027 年 4 月</span><strong>${dateLabel}</strong><small>${d.stops.length} 個停靠點</small></div></div><p class="day-intro">${d.desc}</p><div class="day-tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><div class="stop-marker" data-day="DAY 0${i+1}"><span aria-hidden="true">${String(n+1).padStart(2,'0')}</span><time>${s[0]}</time></div><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div>${d.scenes[n] ? `<figure class="place-scene${d.scenes[n].group ? ' group-photo' : ''}${d.scenes[n].feature ? ' feature-photo' : ''}"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="${d.scenes[n].w || (d.scenes[n].group ? 1448 : 960)}" height="${d.scenes[n].h || (d.scenes[n].group ? 1086 : 600)}" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption}${d.scenes[n].source ? ` · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a>` : ''}</figcaption></figure>` : ''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">${d.sharedFrom ? '開啟集合後路線' : '開啟整日路線'} ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">${d.routeNote || ''}數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.slice(d.sharedFrom ?? 0).filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.

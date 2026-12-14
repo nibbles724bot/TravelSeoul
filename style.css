@@ -449,3 +449,8 @@ footer{display:none}
 .star-sample{color:#d6457a;font-size:14px}
 .spot-list{margin-top:10px}
 @media print{.visit-day,.area-visit,.visit-sample{border:1px solid #2f9466;color:#2f9466;background:#fff}}
+/* A featured photo shown whole (not cropped), e.g. the Starfield Library book walls */
+.place-scene.feature-photo{width:300px;max-width:48%}
+#journey .place-scene.feature-photo img,.place-scene.feature-photo img{aspect-ratio:auto;object-fit:contain;max-height:none;border-radius:18px;border:3px solid #fff;box-shadow:0 8px 22px rgba(214,120,152,.22)}
+@media(max-width:900px){.place-scene.feature-photo{width:100%;max-width:420px}}
+@media print{.place-scene.feature-photo{width:150px}}
