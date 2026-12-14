@@ -490,3 +490,9 @@ nav a[aria-current=page],.view-header #main-navigation a[aria-current=page]{colo
 .ss-card li.visit a{background:#eaf7f0;border-color:#9fd8bb;color:#245c41}
 @media(max-width:900px){.ss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ss-grid{grid-template-columns:1fr}}
+/* Korean flag accents */
+.flag{display:inline-block;vertical-align:-2px;border-radius:3px;box-shadow:0 0 0 1px rgba(60,52,54,.18),0 2px 4px rgba(60,52,54,.12);background:#fff}
+.meta-flag{display:inline-flex;align-items:center;gap:6px}
+.meta-flag .flag{vertical-align:0}
+h3 .flag{margin-left:4px;vertical-align:-3px}
+@media print{.flag{box-shadow:0 0 0 .5pt #999}}
