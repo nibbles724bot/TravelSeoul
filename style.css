@@ -457,3 +457,36 @@ footer{display:none}
 /* Huninn has one weight (400); bold would be synthesized and look blurry, so keep the round-font nav at 400 and lean on colour instead. */
 nav a,nav a[aria-current=page],.view-header nav a[aria-current=page],.view-header #main-navigation a[aria-current=page],.tab-bar a,.tab-bar button{font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 nav a[aria-current=page],.view-header #main-navigation a[aria-current=page]{color:#4a2333}
+/* Subway exit quick list */
+.exit-intro{margin:0 2px 10px;font-size:13.5px;color:#6e5f65}
+.exit-intro b{color:#a64563;font-weight:700}
+.exit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.exit-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"no spot num" "no station num";align-items:center;column-gap:10px;row-gap:2px;padding:10px 12px;border:2px solid #f0d6df;border-radius:18px;background:#fff;box-shadow:0 4px 12px rgba(214,120,152,.10)}
+.exit-no{grid-area:no;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fde7ee;color:#a64563;font-size:12px;font-weight:700}
+.exit-spot{grid-area:spot;font-size:15px;color:#3c3436;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
+.exit-arrow{display:none}
+.exit-station{grid-area:station;display:flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:12.5px;color:#6e5f65}
+.exit-station>span:last-child{margin-left:3px}
+.exit-num{grid-area:num;padding:6px 12px;border-radius:999px;background:#a64563;color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #6e2f47;font-variant-numeric:tabular-nums}
+.exit-num:hover{background:#8e3355}
+.exit-num:active{transform:translateY(2px);box-shadow:0 1px 0 #6e2f47}
+.exit-row.visit{border-color:#9fd8bb;background:linear-gradient(180deg,#f1fbf6,#fff 70%)}
+.exit-row.visit .exit-no{background:#2f9466;color:#fff}
+.exit-row .visit-day{font-family:-apple-system,"PingFang TC",sans-serif;vertical-align:2px}
+.spots-section .line-6{background:#cd7c2f}
+.spots-section .line-SB{background:#f5a200;font-size:10px}
+@media(max-width:700px){.exit-list{grid-template-columns:1fr}}
+@media print{.exit-row{box-shadow:none;break-inside:avoid}.exit-num{box-shadow:none;background:#fff;color:#a64563;border:1px solid #a64563}}
+/* Seongsu shopping map */
+.ss-start{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:10px 14px;border-radius:18px;background:#eef8f1;border:2px dashed #8fcca9;font-size:13.5px;color:#2f5f45}
+.ss-dash{width:18px;border-top:2px dashed #8fcca9}
+.ss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ss-card{padding:12px 14px;border:2px solid #f0d6df;border-radius:20px;background:#fff;box-shadow:0 4px 12px rgba(214,120,152,.10)}
+.ss-card h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px;color:#a64563;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif;font-weight:400}
+.ss-card ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ss-card a{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#fff4f7;border:1px solid #f3cfdb;color:#5a3442;font-size:13px;text-decoration:none}
+.ss-card a:hover{background:#fde7ee}
+.ss-card a>span[aria-hidden]{font-size:11px;color:#c2879b}
+.ss-card li.visit a{background:#eaf7f0;border-color:#9fd8bb;color:#245c41}
+@media(max-width:900px){.ss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ss-grid{grid-template-columns:1fr}}
