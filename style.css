@@ -279,3 +279,48 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   .place-scene.group-photo { float: none; width: 100%; max-width: 720px; margin: 16px auto; }
   #journey .place-scene.group-photo img { max-height: none; aspect-ratio: 4 / 3; object-fit: contain; }
 }
+
+/* Extra-cute layer: rounder shapes, soft pink glows, polka dots and a round Chinese display font. Screen only, so print stays unchanged. */
+@media screen{
+:root{--cute-pink:#f4b6c8;--cute-pink-soft:#fde7ee;--cute-berry:#c2557a;--cute-glow:0 6px 18px rgba(214,120,152,.16);--cute-glow-hover:0 10px 24px rgba(214,120,152,.26)}
+body{background-color:#fffaf8;background-image:radial-gradient(#f7dbe4 1.4px,transparent 1.6px);background-size:26px 26px}
+.brand,.hero h1,.section h2,.sources h2,.section-head h2,.day-layout h3,.budget-grand,nav a,.button{font-family:"Huninn","Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:400;letter-spacing:0}
+.hero h1{letter-spacing:1px;color:#4a3a3f}
+.hero h1 .orange,.orange{color:var(--cute-berry)}
+header{background:rgba(255,250,248,.88);backdrop-filter:blur(6px);border-bottom:2px dashed #f1cfda}
+.bunny-mark{transition:transform .3s}
+.brand:hover .bunny-mark{transform:rotate(-8deg) translateY(-2px)}
+nav{gap:6px}
+nav a{padding:6px 13px;border-radius:999px;white-space:nowrap;flex-shrink:0;border-bottom:0;transition:background .2s,color .2s,transform .2s}
+nav a:hover{background:var(--cute-pink-soft);color:var(--cute-berry);transform:translateY(-1px)}
+nav a[aria-current=page]{background:var(--cute-pink);color:#5e2f42;border-bottom:0;box-shadow:0 3px 0 #e79ab2}
+.button{border-radius:999px;border-width:2px;padding:14px 28px;box-shadow:0 5px 0 #7a3550;transition:transform .2s,box-shadow .2s,background .2s}
+.button:hover{transform:translateY(-3px);box-shadow:0 8px 0 #7a3550}
+.button:active{transform:translateY(2px);box-shadow:0 2px 0 #7a3550}
+.secondary,.map,.pill{border-radius:999px;transition:background .2s,transform .2s}
+.secondary:hover,.map:hover{transform:translateY(-1px);background:var(--cute-pink-soft)}
+.spring-badge{box-shadow:0 3px 0 #f3d3de}
+.hero-art{border-radius:44% 44% 32px 32px / 30% 30% 32px 32px;border:2px solid #f0c7d4;box-shadow:0 14px 0 #f7e3ea,var(--cute-glow)}
+.ribbon{border-radius:999px;margin-left:20px;margin-right:20px;border-width:2px}
+.day-tab{border-radius:22px;border-width:2px;transition:transform .2s,box-shadow .2s,background .2s}
+.day-tab:hover{transform:translateY(-3px);box-shadow:var(--cute-glow-hover)}
+.day-tab[aria-selected=true]{background:linear-gradient(180deg,#f8cfdb,#f2bccc);box-shadow:0 5px 0 #e6a3b9}
+.day-layout,.route-section,.subway-figure,.packing-group,.budget,.weather-disclosure,.entry-card,.journey-overview,.emergency-sheet,.app-guide-item,.date-planner,.day-planning,.day-meeting,.transit-card-guide,.tax-options>*,.airport-route,.airport-notes,.flight-leg{border-radius:24px!important;border-width:2px;box-shadow:var(--cute-glow)}
+.budget{box-shadow:0 8px 0 #f7e3ea,var(--cute-glow)}
+.day-summary{border-radius:22px 0 0 22px}
+.food-grid article{border-radius:22px;border-top-width:6px;box-shadow:var(--cute-glow);transition:transform .25s,box-shadow .25s}
+.food-grid article:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:var(--cute-glow-hover)}
+.place-scene img{border-radius:20px;border:3px solid #fff;box-shadow:var(--cute-glow)}
+.section-head .eyebrow,.prep .eyebrow,.food-section>.eyebrow,.subway-section .eyebrow{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--cute-pink-soft)}
+.section-head .eyebrow:before,.prep .eyebrow:before,.food-section>.eyebrow:before,.subway-section .eyebrow:before{content:"✿ ";color:#e48aa8}
+.progress{border-radius:999px;height:12px}
+.progress div{border-radius:999px;background:linear-gradient(90deg,#f2a6bd,#c2557a)}
+.budget-bar,.budget-bar>*{border-radius:999px}
+.check input{width:19px;height:19px}
+.packing-group summary{border-radius:20px}
+.route-pin span{box-shadow:0 3px 0 rgba(122,53,80,.25)}
+footer{border-top:2px dashed #f1cfda}
+.view-header #main-navigation a{padding:8px 12px;border-radius:999px}
+body.rooms-page header nav a{padding:0 6px;border-radius:999px}
+}
+@media screen and (prefers-reduced-motion:reduce){nav a,.button,.day-tab,.food-grid article,.secondary,.map{transition:none}.day-tab:hover,.food-grid article:hover,.button:hover{transform:none}}
