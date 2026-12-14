@@ -496,22 +496,3 @@ nav a[aria-current=page],.view-header #main-navigation a[aria-current=page]{colo
 .meta-flag .flag{vertical-align:0}
 h3 .flag{margin-left:4px;vertical-align:-3px}
 @media print{.flag{box-shadow:0 0 0 .5pt #999}}
-/* Confirmed trips */
-.trips{margin-top:18px;max-width:460px}
-.trips-title{margin:0 0 8px;font-size:13px;letter-spacing:.08em;color:#a64563;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
-.trips ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.trip-card{display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid #f0d6df;border-radius:18px;background:#fff;color:#3c3436;text-decoration:none;box-shadow:0 4px 12px rgba(214,120,152,.10)}
-a.trip-card:hover{border-color:#e7a9bf;background:#fff8fa}
-a.trip-card:focus-visible{outline:3px solid #a64563;outline-offset:2px}
-.trip-emoji{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fde7ee;font-size:18px}
-.trip-text{display:grid;flex:1;min-width:0}
-.trip-text strong{font-size:15px;font-weight:400;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
-.trip-text span{font-size:12.5px;color:#6e5f65;font-variant-numeric:tabular-nums}
-.trip-go{flex:none;color:#a64563;font-size:15px}
-.trip-card.is-current{border-style:dashed;background:#fffaf8}
-.trip-here{flex:none;padding:3px 9px;border-radius:999px;background:#a64563;color:#fff;font-size:11.5px}
-@media print{.trips{display:none}}
-nav.trips{display:block;width:auto;height:auto;position:static;padding:0;background:none;border:0;box-shadow:none;overflow:visible}
-nav.trips a.trip-card{display:flex;height:auto;min-height:0;padding:10px 14px;border-radius:18px;font-size:inherit;white-space:normal;letter-spacing:0}
-.trip-text span{white-space:nowrap}
-.trips .trip-text span{font-weight:400}
