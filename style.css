@@ -176,7 +176,7 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   }
 }
 
-#baggage-guide {
+#baggage-guide, .prep-fold {
   margin: 8px 0 14px;
   padding: 0 14px;
   border-radius: 12px;
@@ -185,11 +185,11 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
-#baggage-guide summary { cursor: pointer; font-weight: 700; padding: 12px 0; color: #405943; font-size: 15px; }
-#baggage-guide dt, #baggage-guide h4 { font-weight: 700; color: #405943; margin: 14px 0 4px; }
+.prep-fold summary { cursor: pointer; font-weight: 700; padding: 12px 0; color: #405943; font-size: 15px; }
+.prep-fold dt, .prep-fold h4 { font-weight: 700; color: #405943; margin: 14px 0 4px; }
 #baggage-guide dd { margin: 0; }
-#baggage-guide ul { padding-left: 1.3em; }
-#baggage-guide li { margin-bottom: 8px; }
+.prep-fold ul, .prep-fold ol { padding-left: 1.3em; }
+.prep-fold li { margin-bottom: 8px; }
 #baggage-guide .booking-links { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; }
 
 .day-links { display: flex; gap: 12px; margin: 22px 0; }
@@ -496,21 +496,7 @@ nav a[aria-current=page],.view-header #main-navigation a[aria-current=page]{colo
 .meta-flag .flag{vertical-align:0}
 h3 .flag{margin-left:4px;vertical-align:-3px}
 @media print{.flag{box-shadow:0 0 0 .5pt #999}}
-/* e-Arrival card: collapsed by default */
-.entry-details>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;border-radius:16px}
-.entry-details>summary::-webkit-details-marker{display:none}
-.entry-details>summary:focus-visible{outline:3px solid #607157;outline-offset:4px}
-.entry-summary{display:grid;flex:1;min-width:0}
-.entry-summary .eyebrow{display:inline-block;justify-self:start}
-.entry-details>summary h3{margin-bottom:4px}
-.entry-card .entry-card-date{display:block;font-size:14px;line-height:1.6}
-.entry-toggle{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #cfdcc6;color:#475f4e;font-size:13px;white-space:nowrap}
-.entry-toggle::before{content:"展開"}
-.entry-toggle::after{content:"▾";transition:transform .2s}
-.entry-details[open] .entry-toggle::before{content:"收起"}
-.entry-details[open] .entry-toggle::after{transform:rotate(180deg)}
-.entry-details>summary:hover .entry-toggle{background:#f6faf3}
-.entry-body{margin-top:14px}
-.entry-card .entry-body>.map{display:inline-flex;align-items:center;min-height:44px;white-space:normal;padding:10px 12px}
-@media(prefers-reduced-motion:reduce){.entry-toggle::after{transition:none}}
-@media print{.entry-toggle{display:none}}
+/* e-Arrival card: same fold as the baggage guide */
+#entry-guide>p,#entry-guide li{font-size:14.5px;line-height:1.85}
+#entry-guide>.map{display:inline-flex;align-items:center;min-height:44px;white-space:normal;padding:10px 12px;margin-bottom:10px}
+#entry-guide .small{font-size:12.5px;color:#6c7567;margin:4px 0 14px}

@@ -1160,4 +1160,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDepa
 
 // Seoul spots: category chips scroll to their group without changing the page view hash.
 document.querySelectorAll('.spot-chip').forEach(chip=>chip.addEventListener('click',()=>{const target=document.getElementById(chip.dataset.spotTarget);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
-(()=>{let opened=[];addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details.entry-details:not([open])')];opened.forEach(d=>d.open=true)});addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]})})();
+(()=>{let opened=[];addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details.prep-fold:not([open])')];opened.forEach(d=>d.open=true)});addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]})})();
