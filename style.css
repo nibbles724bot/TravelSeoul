@@ -530,3 +530,17 @@ h3 .flag{margin-left:4px;vertical-align:-3px}
 @media(max-width:600px){.won-card{padding:16px}.won-input input{font-size:24px}}
 @media print{.won-chips,.won-reset{display:none}}
 .won-input input{width:100%}.won-card{min-width:0}
+/* Where to exchange */
+.won-where{grid-column:1/-1}
+.won-where h3{margin:0 0 12px;font-size:17px;color:#a64563;font-weight:400;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
+.won-steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.won-steps>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:2px solid #f6e2e9;border-radius:18px;background:#fffafb}
+.won-steps>li.best{border-color:#9fd8bb;background:linear-gradient(180deg,#f1fbf6,#fff 80%)}
+.won-step-tag{justify-self:start;padding:3px 10px;border-radius:999px;background:#fde7ee;color:#a64563;font-size:12px;white-space:nowrap}
+.won-steps>li.best .won-step-tag{background:#2f9466;color:#fff}
+.won-steps h4{margin:0 0 4px;font-size:15px;color:#3c3436}
+.won-steps p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.won-shops{display:grid;gap:6px;margin:6px 0 8px;padding:0;list-style:none}
+.won-shops li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13.5px;color:#6e5f65}
+.won-shops a{color:#245c41;font-weight:700;text-decoration:none;border-bottom:1px dashed #8fcca9}
+@media(max-width:600px){.won-steps>li{grid-template-columns:minmax(0,1fr);gap:6px}}
