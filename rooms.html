@@ -1,31 +1,60 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf8"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="bunny days"><title>住宿資訊｜bunny days 首爾旅行</title><meta name="description" content="明洞 PJ 酒店入住時間、地址與交通。"><link rel="icon" href="favicon.svg?v=sakura-1" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="style.css?v=app-2"><link rel="stylesheet" href="rooms.css?v=pj-copy-1"></head><body class="rooms-page"><header><a class="brand" href="index.html"><span class="bunny-mark">×</span> bunny days<span class="brand-small">首爾旅行手帳</span></a><nav aria-label="主選單"><a href="index.html#journey">六日行程</a><a href="rooms.html" aria-current="page">住宿資訊</a><a href="index.html#apps">韓國 App</a><a href="wishlist.html">行程許願池</a><a href="index.html#emergency">緊急救援</a></nav><button class="print secondary" onclick="window.print()">列印住宿資訊</button></header>
+<link rel="stylesheet" href="style.css?v=app-2"><link rel="stylesheet" href="rooms.css?v=cute-room-1"></head><body class="rooms-page"><header><a class="brand" href="index.html"><span class="bunny-mark">×</span> bunny days<span class="brand-small">首爾旅行手帳</span></a><nav aria-label="主選單"><a href="index.html#journey">六日行程</a><a href="rooms.html" aria-current="page">住宿資訊</a><a href="index.html#apps">韓國 App</a><a href="wishlist.html">行程許願池</a><a href="index.html#emergency">緊急救援</a></nav><button class="print secondary" onclick="window.print()">列印住宿資訊</button></header>
 <main>
-  <section class="section rooms-intro" id="compare">
-    <h1>明洞 PJ 酒店</h1>
-    <p lang="ko">호텔 피제이 명동</p>
-    <div class="stay-dates">
-      <div>入住 · 2027<strong>4/2（五）</strong>15:00 起</div>
-      <svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20"><path d="M1 10h23m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-width="2"/></svg>
-      <div>退房 · 2027<strong>4/7（三）</strong>12:00 前</div>
+  <section class="section rooms-intro" id="compare" aria-labelledby="hotel-title">
+    <div class="hotel-hero">
+      <div class="hotel-hero-text">
+        <p class="hotel-kicker">✿ 我們的家 · 首爾</p>
+        <h1 id="hotel-title">明洞 PJ 酒店</h1>
+        <p lang="ko" class="hotel-ko">호텔 피제이 명동</p>
+        <ul class="hotel-chips" aria-label="住宿重點">
+          <li>明洞・乙支路</li><li>5 晚</li><li>地鐵步行 5–10 分</li>
+        </ul>
+      </div>
+      <svg class="hotel-art" viewBox="0 0 120 110" aria-hidden="true">
+        <ellipse cx="60" cy="102" rx="50" ry="6" fill="#f3c7d4"/>
+        <rect x="28" y="22" width="64" height="80" rx="8" fill="#fffaf8" stroke="#3c3436" stroke-width="2.5"/>
+        <rect x="40" y="10" width="40" height="16" rx="6" fill="#f4b6c8" stroke="#3c3436" stroke-width="2.5"/>
+        <text x="60" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#3c3436">PJ</text>
+        <g fill="#fde7ee" stroke="#3c3436" stroke-width="2"><rect x="38" y="34" width="12" height="12" rx="3"/><rect x="54" y="34" width="12" height="12" rx="3"/><rect x="70" y="34" width="12" height="12" rx="3"/><rect x="38" y="52" width="12" height="12" rx="3"/><rect x="54" y="52" width="12" height="12" rx="3"/><rect x="70" y="52" width="12" height="12" rx="3"/></g>
+        <path d="M52 102V82a8 8 0 0 1 16 0v20" fill="#ed712f" stroke="#3c3436" stroke-width="2.5"/>
+        <g fill="#f4b6c8"><circle cx="18" cy="30" r="4"/><circle cx="104" cy="44" r="3"/><circle cx="12" cy="66" r="2.5"/></g>
+      </svg>
     </div>
+
+    <div class="stay-ticket" aria-label="入住與退房">
+      <div class="ticket-side"><span>入住 CHECK-IN</span><strong>4/2（五）</strong><small>2027 · 15:00 起</small></div>
+      <div class="ticket-nights" aria-hidden="true"><span>5 晚</span></div>
+      <div class="ticket-side"><span>退房 CHECK-OUT</span><strong>4/7（三）</strong><small>2027 · 12:00 前</small></div>
+    </div>
+
     <div class="stay-details">
-      <h2>飯店位置</h2>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>飯店位置</h2>
       <div class="address-row">
         <p id="hotel-address" lang="ko">서울 중구 마른내로 71</p>
-        <button type="button" id="copy-address">複製地址</button>
+        <button type="button" id="copy-address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2.5"/><path d="M5 15.5V6.5A2.5 2.5 0 0 1 7.5 4H14"/></svg>複製地址</button>
       </div>
       <div role="status" id="copy-status"></div>
-      <p>乙支路四街站 10 號出口 · 步行約 5–10 分鐘</p>
-      <div class="actions">
-        <a href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94PJ%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%2071" target="_blank" rel="noopener">NAVER 地圖 ↗</a>
-        <a href="index.html#airport">機場交通 →</a>
-      </div>
-      <a class="phone" href="tel:+82222807009">致電飯店 <b>+82 2 2280 7009</b></a>
+      <p class="metro"><span class="line line-2" title="2 號線">2</span><span class="line line-5" title="5 號線">5</span>乙支路四街站 10 號出口 · 步行約 5–10 分鐘</p>
+      <button type="button" class="taxi-open" id="taxi-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5"/><path d="M4 12.5h16v4H4zM9.5 3.5h5"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/></svg><span><b>給司機看</b><small>全螢幕放大韓文地址</small></span><i aria-hidden="true">›</i></button>
+    </div>
+
+    <div class="actions">
+      <a class="action-main" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94PJ%20%EB%A7%88%EB%A5%B8%EB%82%B4%EB%A1%9C%2071" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg>NAVER 地圖</a>
+      <a href="index.html#airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5 21 9.5a1.6 1.6 0 0 0-1-3L15 8 8.5 4.5 6.5 5.3 10.5 9.5 6 11l-2.2-1.6-1.6.6 1.9 3.3z"/><path d="M3 20h18"/></svg>機場交通</a>
+      <a class="phone" href="tel:+82222807009"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>致電飯店<b>+82 2 2280 7009</b></span></a>
     </div>
   </section>
 </main>
+<dialog class="taxi-card" id="taxi-card" aria-labelledby="taxi-title">
+  <p class="taxi-hint">請司機載我到這裡</p>
+  <p class="taxi-name" id="taxi-title" lang="ko">호텔 피제이 명동</p>
+  <p class="taxi-address" lang="ko">서울 중구<br>마른내로 71</p>
+  <p class="taxi-ask" lang="ko">이 주소로 가 주세요.</p>
+  <p class="taxi-zh">明洞 PJ 酒店・首爾中區 Mareunnae-ro 71</p>
+  <button type="button" id="taxi-close">關閉</button>
+</dialog>
 <footer><a class="brand" href="index.html">bunny days <span>×</span></a><p>一起住，慢慢玩。</p></footer>
 <script>
   const address = document.getElementById('hotel-address');
@@ -42,5 +71,11 @@
       window.getSelection()?.selectAllChildren(address);
     }
   });
+  const taxiCard = document.getElementById('taxi-card');
+  document.getElementById('taxi-open').addEventListener('click', () => {
+    if (taxiCard.showModal) taxiCard.showModal(); else taxiCard.setAttribute('open', '');
+  });
+  document.getElementById('taxi-close').addEventListener('click', () => taxiCard.close ? taxiCard.close() : taxiCard.removeAttribute('open'));
+  taxiCard.addEventListener('click', event => { if (event.target === taxiCard) taxiCard.close(); });
 </script>
 <nav class="tab-bar" aria-label="快速切換"><a href="index.html#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="index.html#journey"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg><span>行程</span></a><a href="rooms.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-11M3.5 14.5h17v4M20.5 14.5v-2.5a3 3 0 0 0-3-3h-6.5v5.5"/><circle cx="7.2" cy="11.3" r="1.8"/></svg><span>住宿</span></a><a href="index.html#packing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7.5" width="14" height="12.5" rx="3"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M9 20v1M15 20v1M5 12.5h14"/></svg><span>準備</span></a><a class="tab-more" href="index.html#more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>更多</span></a></nav></body></html>
