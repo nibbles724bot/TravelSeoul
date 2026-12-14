@@ -367,7 +367,7 @@ const days = [
       [
         "19:30",
         "Dior Seongsu 夜景",
-        "從街對面拍下亮燈後的建築外觀，再走近拍櫥窗細節。預留約 20–30 分鐘，以戶外拍照為主。門市每天 11:00–20:00；官方未公布亮燈時間，4 月初首爾約 19:00 日落，19:30 後天色較暗、較好拍。想入店可用 Dior Seongsu App 預約時段或現場候位，晚上到時離關店只剩約 30 分鐘，想逛建議改在 11:30 集合時。地址：7 Yeonmujang 5-gil，電話 +82 2 423 2133。",
+        "從街對面拍下亮燈後的建築外觀，再走近拍櫥窗細節。預留約 20–30 分鐘，以戶外拍照為主。門市每天 11:00–20:00；官方未公布亮燈時間，4 月初首爾約 19:00 日落，19:30 後天色較暗、較好拍。想入店可用 Dior Seongsu App 預約時段（目前只有 Android 版，iOS 已下架；iPhone 請現場候位），晚上到時離關店只剩約 30 分鐘，想逛建議改在 11:30 集合時。地址：7 Yeonmujang 5-gil，電話 +82 2 423 2133。",
         "DIOR Seongsu 7 Yeonmujang 5-gil"
       ]
     ],
@@ -1110,7 +1110,7 @@ packingGroups.forEach(([title,note,items],groupIndex)=>{
  const heading=document.createElement('span');heading.textContent=title;
  const count=document.createElement('span');count.className='packing-count';summary.append(heading,count);details.append(summary);
  const hint=document.createElement('p');hint.className='small';hint.textContent=note;details.append(hint);
- if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['麗芬聚 LINE 預約','https://lin.ee/wS2krpbV'],['麗芬聚 WhatsApp','https://wa.me/821065913730'],['Dior 預約資訊','https://play.google.com/store/apps/details?id=com.Dior.Seongsu'],['景福宮導覽規則','https://royal.khs.go.kr/ENG/contents/E702000000.do']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
+ if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['麗芬聚 LINE 預約','https://lin.ee/wS2krpbV'],['Dior 預約 App（Android）','https://play.google.com/store/apps/details?id=com.Dior.Seongsu'],['景福宮導覽規則','https://royal.khs.go.kr/ENG/contents/E702000000.do']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
 
  items.forEach(([id,text])=>{const label=document.createElement('label');label.className='check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.packingId=id;checkbox.checked=packed.has(id);const span=document.createElement('span');span.textContent=text;label.append(checkbox,span);details.append(label);
  });list.append(details);
