@@ -4,7 +4,7 @@
 
 ## 線上網站
 
-[開啟首爾旅行手帳](https://nibbles724bot.github.io/TravelSeoul/) · [住宿資訊](https://nibbles724bot.github.io/TravelSeoul/rooms.html)
+[開啟首爾旅行手帳](https://nibbles724bot.github.io/TravelSeoul2027/) · [住宿資訊](https://nibbles724bot.github.io/TravelSeoul2027/rooms.html)
 
 ## 開啟
 
@@ -50,7 +50,7 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 ## 獨立線上報名頁
 
-[報名狀況](https://nibbles724bot.github.io/TravelSeoul/registration.html) 為獨立 HTML，使用 Cloudflare Workers + D1 儲存共用回覆，保留 GitHub Pages 網址與小兔櫻花風格。
+[報名狀況](https://nibbles724bot.github.io/TravelSeoul2027/registration.html) 為獨立 HTML，使用 Cloudflare Workers + D1 儲存共用回覆，保留 GitHub Pages 網址與小兔櫻花風格。
 
 支援參加／不參加、姓名、人數、希望日期（選填）與 Memo；不參加不計入旅行人數。所有人可刪除任一回覆，刪除前顯示頁面內確認視窗。姓名欄位停用自動完成。
 
@@ -64,4 +64,4 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 
 住宿頁列出明洞 PJ 酒店的入住與退房時間、地址及交通。
 
-新增[韓國 App 建議](https://nibbles724bot.github.io/TravelSeoul/index.html#apps)：NAVER Map、Papago、k.ride 優先安裝；CATCHTABLE Global、WOWPASS 依需求使用，附官方 App Store／Google Play 及使用說明連結。
+新增[韓國 App 建議](https://nibbles724bot.github.io/TravelSeoul2027/index.html#apps)：NAVER Map、Papago、k.ride 優先安裝；CATCHTABLE Global、WOWPASS 依需求使用，附官方 App Store／Google Play 及使用說明連結。
