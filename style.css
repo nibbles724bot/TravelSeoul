@@ -366,3 +366,72 @@ footer{display:none}
 }
 @media screen and (max-width:600px) and (prefers-reduced-motion:reduce){.view-header #main-navigation,main>[data-page-view]:not([hidden]){animation:none}.tab-bar svg,.tab-bar a,.tab-bar button{transition:none}}
 @media print{.tab-bar{display:none!important}}
+
+/* Seoul spots guide */
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.spots-section{max-width:920px}
+.spot-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.spot-chip{padding:8px 15px;border:2px solid #f0cbd7;border-radius:999px;background:#fff;color:#7a4a5e;font-size:14px;transition:background .2s,transform .15s}
+.spot-chip:hover{background:#fde7ee}
+.spot-chip:active{transform:scale(.95)}
+.spot-group{margin-top:26px;scroll-margin-top:calc(var(--header-height,90px) + 12px)}
+.spot-group h3{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:6px 16px;border-radius:999px;background:#fde7ee;color:#a64563;font-size:16px;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif;font-weight:400}
+.spot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.spot-card{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 14px 12px;border:2px solid #f0d6df;border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(214,120,152,.12);transition:transform .2s,box-shadow .2s}
+.spot-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(214,120,152,.22)}
+.spot-no{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f4b6c8;color:#5e2f42;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.spot-body{flex:1;min-width:0}
+.spot-body h4{margin:2px 0 4px;font-size:17px;line-height:1.35;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif;font-weight:400;color:#3c3436}
+.spot-transit{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 4px;font-size:13px;color:#6e5f65}
+.spot-transit>span:not(.line):not(.visually-hidden){margin-left:2px}
+.spot-tour{padding:1px 9px;border-radius:999px;background:#eef1e7;color:#5d7059;margin-left:0!important}
+.spot-hl{margin:0;font-size:14px;line-height:1.55;color:#5c4f54}
+.spot-map{flex:none;align-self:center;padding:6px 11px;border-radius:999px;border:1.5px solid #e2b3c3;background:#fff7f9;color:#a64563;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.spot-map:hover{background:#fde7ee}
+.spots-section .line{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.line-1{background:#0052a4}.line-2{background:#00a84d}.line-3{background:#ef7c1c}.line-4{background:#00a5de}.line-5{background:#996cac}.line-8{background:#e6186c}
+@media(max-width:700px){.spot-list{grid-template-columns:1fr}}
+@media screen and (max-width:600px){
+.spot-chips{position:sticky;top:var(--header-height,64px);z-index:5;flex-wrap:nowrap;overflow-x:auto;margin:14px -20px 4px;padding:8px 20px;background:rgba(255,250,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);scrollbar-width:none}
+.spot-chips::-webkit-scrollbar{display:none}
+.spot-chip{flex:none}
+.spot-card:active{transform:scale(.98)}
+}
+@media (prefers-reduced-motion:reduce){.spot-card,.spot-chip{transition:none}.spot-card:hover{transform:none}}
+@media print{.spot-chips,.spot-map{display:none!important}.spot-card{box-shadow:none;break-inside:avoid}.spot-list{grid-template-columns:1fr 1fr}}
+/* 9-area overview */
+.area-map-wrap{padding:14px;border:2px solid #f0d6df;border-radius:24px;background:#fffdf6;box-shadow:0 6px 18px rgba(214,120,152,.12)}
+.area-map{display:block;width:100%;max-width:560px;height:auto;margin:auto;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
+.area-map .river{font-size:11px;fill:#6aa9c4;letter-spacing:2px}
+.area-map .edge-label text{font-size:10px;fill:#4b5a66;font-weight:700}
+.area-map .emo{font-size:20px}
+.area-map .name{font-size:13px;fill:#fff;font-weight:700}
+.area-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;font-size:12px;color:#7c6a71}
+.area-legend .lg{display:inline-block;width:22px;border-top:3px solid #5bb27a;margin-left:6px}
+.area-legend .lg.dashed{border-top:3px dashed #7b8fd1}
+.area-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.area-card{padding:14px 14px 12px;border:2px solid color-mix(in srgb,var(--area) 35%,#fff);border-top:6px solid var(--area);border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(214,120,152,.10)}
+.area-card h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:17px;color:var(--area);font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif;font-weight:400}
+.area-card ul{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.area-card li{padding:2px 9px;border-radius:999px;background:#f6f2f4;font-size:12.5px;color:#5c4f54}
+.area-card li.star{background:color-mix(in srgb,var(--area) 14%,#fff);color:#3c3436;font-weight:700}
+.area-card li.star:before{content:"★ ";color:var(--area)}
+.area-note{margin:10px 2px 0;font-size:12px;color:#8a7a80}
+@media(max-width:800px){.area-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.area-cards{grid-template-columns:1fr}.area-map-wrap{padding:8px;margin:0 -6px}}
+@media print{.area-map-wrap,.area-card{box-shadow:none}}
+/* Where is Seoul */
+.where-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:2px solid #f0d6df;border-radius:24px;background:#fff;box-shadow:0 6px 18px rgba(214,120,152,.12)}
+.where-map{display:block;width:100%;height:auto;font-family:"Huninn","Arial Rounded MT Bold","PingFang TC",sans-serif}
+.where-map .sea{font-size:12px;fill:#5d9bb7;letter-spacing:2px}
+.where-map .river{font-size:11px;fill:#4d93b3}
+.where-map .city{font-size:18px;fill:#8e3355;font-weight:700}
+.where-map .sub{font-size:11px;fill:#7c6a71}
+.where-map .plane{font-size:12px;fill:#fff}
+.where-map .apt-name{font-size:12px;fill:#3c5a8a;font-weight:700}
+.where-map .apt-km{font-size:10px;fill:#3c5a8a}
+.where-facts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.where-facts li{padding:9px 12px;border-radius:16px;background:#fdf3f6;font-size:13.5px;line-height:1.55;color:#5c4f54}
+.where-facts b{display:block;font-size:14.5px;color:#a64563}
+@media(max-width:700px){.where-card{grid-template-columns:1fr}}
+@media print{.where-card{box-shadow:none}}

@@ -1162,3 +1162,6 @@ function updateDepartureCountdown(){
 updateDepartureCountdown();
 setInterval(updateDepartureCountdown,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDepartureCountdown();});
+
+// Seoul spots: category chips scroll to their group without changing the page view hash.
+document.querySelectorAll('.spot-chip').forEach(chip=>chip.addEventListener('click',()=>{const target=document.getElementById(chip.dataset.spotTarget);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
