@@ -594,9 +594,15 @@ const days = [
     "stops": [
       [
         "10:00",
-        "麗芬聚國際（江南店）醫美諮詢",
-        "上午預留半天，時間依預約確認。諮詢重點：音波＋電波、下顎線與雙下巴，療程及同日施作由醫師評估。地址：서울 서초구 서초대로77길 55, 에이프로 스퀘어 2층（A-Pro Square 2 樓），新論峴站 7 號出口步行約 3 分鐘。\n預約：官網「商談&預約」可選 LINE、WhatsApp（+82 10-6591-3730）或 WeChat 服務號，用中文直接諮詢；客服時間 10:00–19:00（韓國時間）。4/6 是週二，診所營業 10:00–19:00。",
-        "쁨글로벌의원 강남 서울 서초구 서초대로77길 55"
+        "麗芬聚江南國際總店｜醫美諮詢（已預約）",
+        "✓ 已預約 4/6（二）10:00，1 位。請準時到院，不要早到也不要遲到，早到或遲到都要多等。上午預留半天，諮詢重點：音波＋電波、下顎線與雙下巴，療程及同日施作由醫師評估。\n到院流程：上 2 樓前台登記，在 iPad 輸入手機號碼，或告知名字和預約時間，再到等候區等指引。帶護照（手機裡的護照照片也可以），貴重物品寄放前台。需除毛的部位，前一天自行剃好。\n地址：서울 서초구 서초대로77길 55, 201~215호（에이프로 스퀘어 2층）。9 號線新論峴站 7 號出口步行約 2 分鐘，或 2 號線江南站 10 號出口步行約 4 分鐘。\n其他旅伴想預約：官網「商談&預約」可選 LINE、WhatsApp（+82 10-6591-3730）或 WeChat，客服 10:00–19:00（韓國時間）。各分店不互通，請確認預約的是江南國際總店。",
+        "쁨글로벌의원 강남 서울 서초구 서초대로77길 55",
+        [
+          [
+            "麗芬聚 LINE 預約",
+            "https://lin.ee/wS2krpbV"
+          ]
+        ]
       ],
       [
         "12:30",
@@ -656,7 +662,7 @@ const days = [
       ]
     ],
     "transport": [
-      "PJ／明洞出發約 45–60 分鐘｜忠武路站 3 號線 → 新沙站轉新盆唐線 → 新論峴站 7 號出口，步行約 3 分鐘",
+      "PJ／明洞出發約 45–60 分鐘，9:00 前出門｜忠武路站 3 號線 → 新沙站轉新盆唐線 → 新論峴站 7 號出口，步行約 2 分鐘",
       "診所至新論峴站周邊步行約 5–10 分鐘｜就近午餐",
       "新論峴站搭 9 號線往中央報勳醫院方向，在奉恩寺站下車，從 7 號出口進入 COEX，依 별마당도서관 指標前往。",
       "從 COEX 分車前往，預留約 30 分鐘，塞車時提早出發。從新論峴直接搭車約 15–30 分鐘。",
@@ -701,7 +707,7 @@ const days = [
     "planning": [
       [
         "A｜醫美組",
-        "4/6 上午依預約前往麗芬聚國際江南店，預留半天諮詢或療程。"
+        "4/6 10:00 到麗芬聚江南國際總店（已預約），預留半天諮詢或療程。"
       ],
       [
         "B｜自由活動組",
@@ -817,7 +823,7 @@ const days = [
 const tabs=document.querySelector('.day-tabs'), panel=document.querySelector('#day-panel');
 function placeIcon(title){if(/輕食|韓牛|正餐|一隻雞|刀切麵|咖啡分流/.test(title))return '🍽️';if(/地鐵或計程車/.test(title))return '🚇';if(/醫美|療程|休息/.test(title))return '🩺';if(/雞|午餐|晚餐|熱湯/.test(title))return '🍲';if(/汗蒸/.test(title))return '♨️';if(/咖啡|茶屋/.test(title))return '☕';if(/宮|韓屋|古美術/.test(title))return '🏛️';if(/公園|首爾林|清溪川/.test(title))return '🌿';if(/機場|金浦|BR155/.test(title))return '✈️';if(/飯店|入住|打包/.test(title))return '🏨';return '🛍️';}
 function naver(q){return 'https://map.naver.com/p/search/'+encodeURIComponent(q);}
-function dayHTML(d,i){const date=new Date(Date.UTC(2027,3,2+i));const dateLabel=`${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;return `<div class="day-layout"><div class="day-summary"><div class="day-heading"><div><span class="day-route-label">DAY 0${i+1} · SEOUL</span><h3>${d.title}</h3><p class="day-area">${d.area}</p></div><div class="day-date"><span>2027 年 4 月</span><strong>${dateLabel}</strong><small>${d.stops.length} 個停靠點</small></div></div><p class="day-intro">${d.desc}</p><div class="day-tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><div class="stop-marker" data-day="DAY 0${i+1}"><span aria-hidden="true">${String(n+1).padStart(2,'0')}</span><time>${s[0]}</time></div><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}</div>${d.scenes[n] ? `<figure class="place-scene${d.scenes[n].group ? ' group-photo' : ''}${d.scenes[n].feature ? ' feature-photo' : ''}"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="${d.scenes[n].w || (d.scenes[n].group ? 1448 : 960)}" height="${d.scenes[n].h || (d.scenes[n].group ? 1086 : 600)}" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption}${d.scenes[n].source ? ` · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a>` : ''}</figcaption></figure>` : ''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">${d.sharedFrom ? '開啟集合後路線' : '開啟整日路線'} ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">${d.routeNote || ''}數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
+function dayHTML(d,i){const date=new Date(Date.UTC(2027,3,2+i));const dateLabel=`${date.getUTCMonth()+1}/${date.getUTCDate()}（${'日一二三四五六'[date.getUTCDay()]}）`;return `<div class="day-layout"><div class="day-summary"><div class="day-heading"><div><span class="day-route-label">DAY 0${i+1} · SEOUL</span><h3>${d.title}</h3><p class="day-area">${d.area}</p></div><div class="day-date"><span>2027 年 4 月</span><strong>${dateLabel}</strong><small>${d.stops.length} 個停靠點</small></div></div><p class="day-intro">${d.desc}</p><div class="day-tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><div class="timeline">${d.meeting?`<aside class="day-meeting"><div><span class="day-meeting-label">集合地點</span><strong>${d.meeting.place}</strong><p>${d.meeting.when}</p></div><a class="map" href="${naver(d.meeting.query)}" target="_blank" rel="noopener" aria-label="NAVER Map 查看集合地點：${d.meeting.place}">NAVER ↗</a></aside>`:''}${d.planning?`<div class="day-planning">${d.planning.map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>`:''}${d.stops.map((s,n)=>`<article class="stop"><div class="stop-marker" data-day="DAY 0${i+1}"><span aria-hidden="true">${String(n+1).padStart(2,'0')}</span><time>${s[0]}</time></div><div class="stop-content"><h4><span class="place-icon" aria-hidden="true">${placeIcon(s[1])}</span>${s[1]}</h4>${s[2].split('\n').map(line=>`<p>${line}</p>`).join('')}<p class="transit-note">交通｜${d.transport[n]}</p>${s[3]?`<a class="map" href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener" aria-label="NAVER Map 查看${s[1]}">NAVER ↗</a>`:''}${(s[4]||[]).map(([label,url])=>`<a class="map" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`).join('')}</div>${d.scenes[n] ? `<figure class="place-scene${d.scenes[n].group ? ' group-photo' : ''}${d.scenes[n].feature ? ' feature-photo' : ''}"><img src="${d.scenes[n].src}" alt="${d.scenes[n].alt}" width="${d.scenes[n].w || (d.scenes[n].group ? 1448 : 960)}" height="${d.scenes[n].h || (d.scenes[n].group ? 1086 : 600)}" loading="lazy" decoding="async"><figcaption>${d.scenes[n].caption}${d.scenes[n].source ? ` · <a href="${d.scenes[n].source}" target="_blank" rel="noopener">來源</a>` : ''}</figcaption></figure>` : ''}</article>`).join('')}</div></div><div class="route-section"><div class="route-heading"><h3>DAY 0${i+1} 每日路線地圖</h3><a class="map" href="${routeURL(d)}" target="_blank" rel="noopener">${d.sharedFrom ? '開啟集合後路線' : '開啟整日路線'} ↗</a></div><div id="route-map" aria-label="當日景點位置地圖"></div><p class="small">${d.routeNote || ''}數字對應下方停靠點；相近標記會自動展開，細線指向原位置。位置為街區概略定位，連線只表示造訪順序；實際入口與步行／地鐵導航請開啟 NAVER。飯店請依實際住宿位置導航。</p><ol class="route-legend">${d.stops.map((s,n)=>`<li>${n+1}. ${s[1]}${s[3]?` <a href="${naver(s[3]+' 서울')}" target="_blank" rel="noopener">NAVER</a>`:'（地點待確認）'}</li>`).join('')}</ol></div>`;}
 function routeURL(d){const points=d.stops.slice(d.sharedFrom ?? 0).filter(s=>s[3]).map(s=>s[3]+' Seoul Korea');return 'https://www.google.com/maps/dir/'+points.map(encodeURIComponent).join('/');}
 let routeMap;
 // Separate labels in screen pixels so nearby stops remain readable at every zoom.
@@ -868,11 +874,11 @@ days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-t
 const packingGroups = [
   [
     "下個月｜2027 年 1 月",
-    "優先鎖定醫美預約。若尚未開放，記下開放日期。黃生家、一隻雞和狎鷗亭韓牛保留彈性，依現場候位與分桌情況選店。",
+    "醫美已預約好。黃生家、一隻雞和狎鷗亭韓牛保留彈性，依現場候位與分桌情況選店。",
     [
       [
         "prep-clinic-reserve",
-        "優先 1｜預約 4/6 麗芬聚江南店，確認時段、人數、中文窗口與音波／電波諮詢"
+        "✓ 已預約 4/6（二）10:00 麗芬聚江南國際總店，1 位。其他想做的旅伴也盡早預約，確認是江南國際總店"
       ]
     ]
   ],
@@ -1062,11 +1068,15 @@ const packingGroups = [
   ],
   [
     "醫美當日準備",
-    "第 5 天前確認，第 6 天返程需先告知診所",
+    "4/6 10:00 已預約；第 6 天返程需先告知診所",
     [
       [
         "clinic-confirm",
-        "麗芬聚國際江南店預約確認、中文窗口與韓文地址"
+        "帶護照（照片也可），10:00 準時到 2 樓前台登記"
+      ],
+      [
+        "clinic-shave",
+        "需除毛的部位，4/5 晚上先自行剃好"
       ],
       [
         "clinic-cover",
@@ -1098,7 +1108,7 @@ packingGroups.forEach(([title,note,items],groupIndex)=>{
  const heading=document.createElement('span');heading.textContent=title;
  const count=document.createElement('span');count.className='packing-count';summary.append(heading,count);details.append(summary);
  const hint=document.createElement('p');hint.className='small';hint.textContent=note;details.append(hint);
- if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['麗芬聚 LINE 預約','https://lin.ee/wS2krpbV'],['Dior 預約 App（Android）','https://play.google.com/store/apps/details?id=com.Dior.Seongsu']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
+ if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['Dior 預約 App（Android）','https://play.google.com/store/apps/details?id=com.Dior.Seongsu']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
 
  items.forEach(([id,text])=>{const label=document.createElement('label');label.className='check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.packingId=id;checkbox.checked=packed.has(id);const span=document.createElement('span');span.textContent=text;label.append(checkbox,span);details.append(label);
  });list.append(details);
