@@ -873,16 +873,6 @@ let active=0;function selectDay(i,focus=false){active=i;tabs.querySelectorAll('b
 days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab';b.id=`tab-${i}`;b.setAttribute('role','tab');b.setAttribute('aria-controls','day-panel');b.innerHTML=`<span>DAY 0${i+1}</span><b>${d.name}</b>`;b.onclick=()=>selectDay(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(active+1)%days.length;if(e.key==='ArrowLeft')n=(active+days.length-1)%days.length;if(e.key==='Home')n=0;if(e.key==='End')n=days.length-1;if(n!==undefined){e.preventDefault();selectDay(n,true)}};tabs.append(b)});
 const packingGroups = [
   [
-    "下個月｜2027 年 1 月",
-    "醫美已預約好。黃生家、一隻雞和狎鷗亭韓牛保留彈性，依現場候位與分桌情況選店。",
-    [
-      [
-        "prep-clinic-reserve",
-        "✓ 已預約 4/6（二）10:00 麗芬聚江南國際總店，1 位。其他想做的旅伴也盡早預約，確認是江南國際總店"
-      ]
-    ]
-  ],
-  [
     "2027 年 2 月",
     "確認韓服租借與拍攝方式，依店家開放時程完成預約。",
     [
@@ -1108,7 +1098,7 @@ packingGroups.forEach(([title,note,items],groupIndex)=>{
  const heading=document.createElement('span');heading.textContent=title;
  const count=document.createElement('span');count.className='packing-count';summary.append(heading,count);details.append(summary);
  const hint=document.createElement('p');hint.className='small';hint.textContent=note;details.append(hint);
- if(items.some(([id])=>id==="prep-clinic-reserve")){const links=document.createElement('div');links.className='booking-links';[['麗芬聚中文官網','https://global.ppeum.com/?lan=global_ch'],['Dior 預約 App（Android）','https://play.google.com/store/apps/details?id=com.Dior.Seongsu']].forEach(([text,href])=>{const a=document.createElement('a');a.className='map';a.textContent=text+' ↗';a.href=href;a.target='_blank';a.rel='noopener';links.append(a)});details.append(links);}
+
 
  items.forEach(([id,text])=>{const label=document.createElement('label');label.className='check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.packingId=id;checkbox.checked=packed.has(id);const span=document.createElement('span');span.textContent=text;label.append(checkbox,span);details.append(label);
  });list.append(details);
