@@ -900,7 +900,7 @@ const packingGroups = [
       ],
       [
         "prep-buy-esim",
-        "購買 eSIM"
+        "買 Klook eSIM"
       ],
       [
         "prep-arrival-card",

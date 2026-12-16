@@ -845,7 +845,6 @@
   "資料查核：2026.12.11": "Information checked: 2026.12.11",
   "購物支付・卡片與交通餘額": "Shopping payments · Card and transit balances",
   "購物結帳｜帶護照、拿對單據": "At checkout · Passport and correct receipts",
-  "購買 eSIM": "Buy eSIM",
   "走一段喜歡的路": "Walk a path you love",
   "走進小王子世界、夢幻童話打卡點": "A Little Prince village and fairytale photos",
   "距離出發": "Until departure",
@@ -3469,6 +3468,10 @@
       "01 / ARRIVAL"
     ],
     [
+      "買 Klook eSIM",
+      "Buy Klook eSIM"
+    ],
+    [
       "1330 中文協助 ↗",
       "1330 Chinese-language help ↗"
     ],
@@ -4487,10 +4490,6 @@
     [
       "請複製此連結：",
       "Copy this link:"
-    ],
-    [
-      "購買 eSIM",
-      "Buy eSIM"
     ],
     [
       "走一段喜歡的路",
@@ -6277,5 +6276,6 @@
   "a little bunny in spring": "a little bunny in spring",
   "make a little wish.": "make a little wish.",
   "bunny days · a little trip, together.": "bunny days · a little trip, together.",
-  "bunny days · little wishes, together.": "bunny days · little wishes, together."
+  "bunny days · little wishes, together.": "bunny days · little wishes, together.",
+  "買 Klook eSIM": "Buy Klook eSIM"
 }

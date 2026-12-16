@@ -845,7 +845,6 @@
   "資料查核：2026.12.11": "자료 확인: 2026.12.11",
   "購物支付・卡片與交通餘額": "쇼핑 결제 · 카드·교통 잔액",
   "購物結帳｜帶護照、拿對單據": "매장 결제 · 여권·올바른 서류",
-  "購買 eSIM": "eSIM 구매",
   "走一段喜歡的路": "마음에 드는 길을 걷기",
   "走進小王子世界、夢幻童話打卡點": "어린왕자 마을과 동화 같은 사진",
   "距離出發": "출발까지",
@@ -3469,6 +3468,10 @@
       "01 / 입국"
     ],
     [
+      "買 Klook eSIM",
+      "Klook eSIM 구매"
+    ],
+    [
       "1330 中文協助 ↗",
       "1330 중국어 상담 ↗"
     ],
@@ -4487,10 +4490,6 @@
     [
       "請複製此連結：",
       "이 링크를 복사하세요:"
-    ],
-    [
-      "購買 eSIM",
-      "eSIM 구매"
     ],
     [
       "走一段喜歡的路",
@@ -6277,5 +6276,6 @@
   "a little bunny in spring": "봄날의 작은 토끼",
   "make a little wish.": "작은 소원을 남겨요.",
   "bunny days · a little trip, together.": "bunny days · 함께 떠나는 작은 여행.",
-  "bunny days · little wishes, together.": "bunny days · 함께 나누는 작은 소원."
+  "bunny days · little wishes, together.": "bunny days · 함께 나누는 작은 소원.",
+  "買 Klook eSIM": "Klook eSIM 구매"
 }
