@@ -65,3 +65,8 @@ Miffy 繪本風格結合櫻花粉、暖白、鼠尾草綠與橘色小兔洋裝�
 住宿頁列出明洞 PJ 酒店的入住與退房時間、地址及交通。
 
 新增[韓國 App 建議](https://nibbles724bot.github.io/TravelSeoul2027/index.html#apps)：NAVER Map、Papago、k.ride 優先安裝；CATCHTABLE Global、WOWPASS 依需求使用，附官方 App Store／Google Play 及使用說明連結。
+
+
+## 語言切換
+
+頁首支援繁體中文、韓文與英文，選擇會記錄於目前裝置並套用至其他頁面。翻譯檔保存在 `locales/en.json` 與 `locales/ko.json`，由 `i18n.js` 處理動態文字及無障礙標籤；不使用即時第三方翻譯服務。新增網站文字時，請同步更新兩個翻譯檔的對應鍵。姓名、留言和輸入值保留原文；地圖底圖及既有下載 PDF 維持原版。

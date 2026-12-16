@@ -29,15 +29,15 @@ function render(){
  if(!visible.length){const empty=el('div','empty-state');empty.append(el('h3','',wishes.length?'這一天還有空白，等你的靈感。':'第一個旅行願望，會是什麼？'),el('p','',wishes.length?'換個天數看看，或投下一個新願望。':'想去的地方、想吃的料理，都可以從這裡開始。'));target.append(empty);return;}
  for(const wish of visible){
   const article=el('article','wish-card');article.id='wish-'+wish.id;
-  article.append(el('span','wish-day',dayLabel(wish.day)),el('h3','',wish.title),el('p','wish-body',wish.body));
-  const byline=el('div','byline');byline.append(el('strong','',wish.author),el('span','',stamp(wish.createdAt)));article.append(byline);
+  const titleNode=el('h3','',wish.title),bodyNode=el('p','wish-body',wish.body);titleNode.translate=false;bodyNode.translate=false;article.append(el('span','wish-day',dayLabel(wish.day)),titleNode,bodyNode);
+  const byline=el('div','byline');byline.append(Object.assign(el('strong','',wish.author),{translate:false}),el('span','',stamp(wish.createdAt)));article.append(byline);
   const replies=comments.filter(c=>c.wishId===wish.id),actions=el('div','wish-actions');
   const toggle=el('button','secondary','留言討論 · '+replies.length);toggle.type='button';toggle.setAttribute('aria-expanded',String(opened.has(wish.id)));toggle.setAttribute('aria-controls','reply-form-'+wish.id);
   const remove=el('button','delete-button','刪除願望');remove.type='button';remove.dataset.write='';remove.setAttribute('aria-label','刪除願望：'+wish.title);remove.addEventListener('click',()=>removeItem('delete_wish',wish.id,wish.title));actions.append(toggle,remove);article.append(actions);
   const repliesNode=el('div','replies');
   for(const comment of replies){
-   const reply=el('div','reply'),meta=el('div','byline');meta.append(el('strong','',comment.author),el('span','',stamp(comment.createdAt)));
-   const del=el('button','delete-button','刪除');del.type='button';del.dataset.write='';del.setAttribute('aria-label','刪除留言：'+comment.author);del.addEventListener('click',()=>removeItem('delete_comment',comment.id,comment.author+' 的留言'));meta.append(del);reply.append(meta,el('p','',comment.body));repliesNode.append(reply);
+   const reply=el('div','reply'),meta=el('div','byline');meta.append(Object.assign(el('strong','',comment.author),{translate:false}),el('span','',stamp(comment.createdAt)));
+   const del=el('button','delete-button','刪除');del.type='button';del.dataset.write='';del.setAttribute('aria-label','刪除留言：'+comment.author);del.addEventListener('click',()=>removeItem('delete_comment',comment.id,comment.author+' 的留言'));meta.append(del);reply.append(meta,Object.assign(el('p','',comment.body),{translate:false}));repliesNode.append(reply);
   }
   article.append(repliesNode);
   const form=el('form','reply-form');form.id='reply-form-'+wish.id;form.autocomplete='off';form.hidden=!opened.has(wish.id);
@@ -67,7 +67,7 @@ async function load(){
  finally{loading=false;$('refresh').disabled=false;}
 }
 async function removeItem(action,id,title){
- if(busy)return;const dialog=$('delete-dialog');$('delete-title').textContent=action==='delete_wish'?'刪除這則願望？':'刪除這則留言？';$('delete-copy').textContent=title+(action==='delete_wish'?' 與底下留言將一起移除。':' 將從討論中移除。');
+ if(busy)return;const dialog=$('delete-dialog');$('delete-title').textContent=action==='delete_wish'?'刪除這則願望？':'刪除這則留言？';const originalTitle=el('span','',title);originalTitle.translate=false;$('delete-copy').replaceChildren(originalTitle,el('span','',action==='delete_wish'?' 與底下留言將一起移除。':' 將從討論中移除。'));
  dialog.returnValue='cancel';const confirmed=new Promise(resolve=>dialog.addEventListener('close',()=>resolve(dialog.returnValue==='delete'),{once:true}));dialog.showModal();if(!await confirmed||busy)return;
  setBusy(true);
  try{await api({action,id});generation++;if(action==='delete_wish'){wishes=wishes.filter(w=>w.id!==id);comments=comments.filter(c=>c.wishId!==id);drafts.delete(id);opened.delete(id);}else comments=comments.filter(c=>c.id!==id);render();synced();message($('list-message'),'已刪除。','success');}

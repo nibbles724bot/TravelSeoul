@@ -1,0 +1,15 @@
+.language-switcher{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px;position:relative}
+.language-switcher label{font-size:11px;color:#957887;white-space:nowrap}
+.language-switcher select{font:inherit;font-size:12px;color:#78566b;background:#fffaf8;border:1px solid #dec5d1;border-radius:7px;min-height:44px;padding:8px 28px 8px 10px;max-width:145px;cursor:pointer}
+.language-switcher select:focus-visible{outline:3px solid #ad6782;outline-offset:3px}
+#language-status:not(:empty){position:absolute;right:0;top:100%;width:240px;padding:10px;background:#fff7ed;color:#704c36;border:1px solid #e5c6aa;font-size:12px;z-index:20}
+html[lang=en] body,html[lang=ko] body{line-height:1.75}
+html[lang=en] .view-header #main-navigation a,html[lang=ko] .view-header #main-navigation a{white-space:normal;line-height:1.5;text-align:center}
+html[lang=en] .hero h1{font-size:clamp(38px,4.5vw,64px);letter-spacing:-1.5px}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+html[lang=en] .day-tab b,html[lang=ko] .day-tab b{font-size:12px;line-height:1.5;display:block}
+html[lang=en] .day-summary h3,html[lang=ko] .day-summary h3{text-wrap:balance}
+html[lang=en] .tab-bar span{font-size:10px}
+@media(max-width:1100px){.language-switcher label{display:none}.language-switcher{margin-left:0}}
+@media(max-width:600px){.language-switcher{margin-left:auto;gap:0}.language-switcher select{font-size:12px;max-width:118px;padding-left:8px}.view-header .language-switcher{order:0}.view-header .mobile-menu-toggle{margin-left:0}.view-header #main-navigation{order:2}header:has(.language-switcher){flex-wrap:wrap;gap:10px}html[lang=en] #journey .day-tab,html[lang=ko] #journey .day-tab{min-height:82px}html[lang=en] .airport-stations strong{font-size:19px}html[lang=en] .hero h1{font-size:40px}html[lang=en] .tab-bar a,html[lang=en] .tab-bar button{min-width:0}html[lang=en] .day-date strong{font-size:18px}}
+@media print{.language-switcher{display:none!important}}
