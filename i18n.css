@@ -1,8 +1,25 @@
-.language-switcher{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px;position:relative}
-.language-switcher label{font-size:11px;color:#957887;white-space:nowrap}
-.language-switcher select{font:inherit;font-size:12px;color:#78566b;background:#fffaf8;border:1px solid #dec5d1;border-radius:7px;min-height:44px;padding:8px 28px 8px 10px;max-width:145px;cursor:pointer}
-.language-switcher select:focus-visible{outline:3px solid #ad6782;outline-offset:3px}
-#language-status:not(:empty){position:absolute;right:0;top:100%;width:240px;padding:10px;background:#fff7ed;color:#704c36;border:1px solid #e5c6aa;font-size:12px;z-index:20}
+/* Compact language menu, matching the handbook's cherry-blossom palette. */
+.language-switcher{position:relative;display:flex;align-items:center;flex-shrink:0;margin-left:12px;z-index:110}
+.language-trigger{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 12px;border:1px solid #e7d5de;border-radius:12px;background:#fffaf8;color:#80576d;font:inherit;font-size:12px;font-weight:600;line-height:1.4;cursor:pointer;transition:background .18s,border-color .18s}
+.language-trigger:hover,.language-trigger[aria-expanded=true]{background:#faedf2;border-color:#d7b0c2}
+.language-globe{width:17px;height:17px;color:#a17f91}
+.language-chevron{width:14px;height:14px;color:#a17f91;transition:transform .18s}
+.language-trigger[aria-expanded=true] .language-chevron{transform:rotate(180deg)}
+.language-trigger[aria-busy=true]{opacity:.65;cursor:wait}
+.language-switcher button:focus-visible{outline:2px solid #b66f8d;outline-offset:3px}
+.language-menu{position:absolute;right:0;top:calc(100% + 10px);width:224px;max-width:calc(100vw - 32px);padding:7px;border:1px solid #ecd6e1;border-radius:16px;background:#fffcfa;box-shadow:0 12px 32px #77526718;z-index:111}
+.language-menu[hidden]{display:none}
+.language-option{display:flex;align-items:center;gap:11px;width:100%;min-height:60px;padding:10px;border:0;border-radius:10px;background:transparent;color:#75616d;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.language-option+.language-option{margin-top:3px}
+.language-option:hover{background:#faf0f4}
+.language-option[aria-checked=true]{background:#f7e7ee;color:#8c4d6a}
+.language-code{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:1px solid #ead6df;border-radius:9px;color:#a77d91;background:#fffaf8;font-size:12px}
+.language-option-copy{display:grid;gap:2px;flex:1}
+.language-option-copy strong{font-size:13px;font-weight:600;line-height:1.4}
+.language-option-copy small{font-size:10px;color:#a18d98;line-height:1.4}
+.language-check{font-size:14px;opacity:0;color:#a75879}
+.language-option[aria-checked=true] .language-check{opacity:1}
+#language-status:not(:empty){position:absolute;right:0;top:calc(100% + 10px);width:240px;padding:12px;background:#fff7ed;color:#704c36;border:1px solid #e5c6aa;border-radius:10px;font-size:12px;z-index:112}
 html[lang=en] body,html[lang=ko] body{line-height:1.75}
 html[lang=en] .view-header #main-navigation a,html[lang=ko] .view-header #main-navigation a{white-space:normal;line-height:1.5;text-align:center}
 html[lang=en] .hero h1{font-size:clamp(38px,4.5vw,64px);letter-spacing:-1.5px}
@@ -10,6 +27,8 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
 html[lang=en] .day-tab b,html[lang=ko] .day-tab b{font-size:12px;line-height:1.5;display:block}
 html[lang=en] .day-summary h3,html[lang=ko] .day-summary h3{text-wrap:balance}
 html[lang=en] .tab-bar span{font-size:10px}
-@media(max-width:1100px){.language-switcher label{display:none}.language-switcher{margin-left:0}}
-@media(max-width:600px){.language-switcher{margin-left:auto;gap:0}.language-switcher select{font-size:12px;max-width:118px;padding-left:8px}.view-header .language-switcher{order:0}.view-header .mobile-menu-toggle{margin-left:0}.view-header #main-navigation{order:2}header:has(.language-switcher){flex-wrap:wrap;gap:10px}html[lang=en] #journey .day-tab,html[lang=ko] #journey .day-tab{min-height:82px}html[lang=en] .airport-stations strong{font-size:19px}html[lang=en] .hero h1{font-size:40px}html[lang=en] .tab-bar a,html[lang=en] .tab-bar button{min-width:0}html[lang=en] .day-date strong{font-size:18px}}
+@media(max-width:1100px){.language-switcher{margin-left:0}}
+@media(max-width:600px){.language-switcher{margin-left:auto;gap:0}.language-trigger{font-size:12px;padding:9px 10px;gap:7px}.language-menu{width:218px}.view-header .language-switcher{order:0}.view-header .mobile-menu-toggle{margin-left:0}.view-header #main-navigation{order:2}header:has(.language-switcher){flex-wrap:wrap;gap:10px}html[lang=en] #journey .day-tab,html[lang=ko] #journey .day-tab{min-height:82px}html[lang=en] .airport-stations strong{font-size:19px}html[lang=en] .hero h1{font-size:40px}html[lang=en] .tab-bar a,html[lang=en] .tab-bar button{min-width:0}html[lang=en] .day-date strong{font-size:18px}}
 @media print{.language-switcher{display:none!important}}
+
+@media(prefers-reduced-motion:reduce){.language-switcher *{transition:none!important}}

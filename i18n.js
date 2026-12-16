@@ -73,7 +73,8 @@
     const request = ++generation;
     const select = document.getElementById('site-language');
     const status = document.getElementById('language-status');
-    select.disabled = true;
+    select.setAttribute('aria-busy', 'true');
+    document.querySelectorAll('.language-option').forEach(button => button.disabled = true);
     try {
       let data = {};
       if (next !== 'zh-Hant') {
@@ -91,24 +92,62 @@
       if (request !== generation) return;
       catalog = data; language = next;
       try { localStorage.setItem(storageKey, next); } catch (_) {}
-      select.value = next; status.textContent = '';
+      select.value = next; updateLanguageControl(); status.textContent = '';
       apply();
       document.dispatchEvent(new CustomEvent('languagechange', { detail: { language } }));
     } catch (_) {
-      select.value = language;
+      select.value = language; updateLanguageControl();
       status.textContent = language === 'ko' ? '언어를 불러오지 못했습니다. 다시 선택해 주세요.' : language === 'en' ? 'Could not load the language. Please try again.' : '語言載入失敗，請重新選擇。';
-    } finally { if (request === generation) select.disabled = false; }
+    } finally { if (request === generation) { select.removeAttribute('aria-busy'); document.querySelectorAll('.language-option').forEach(button => button.disabled = false); } }
+  }
+  function updateLanguageControl() {
+    document.querySelector('.language-current').textContent = names[language];
+    document.getElementById('site-language').setAttribute('aria-label', language === 'ko' ? `언어 변경, 현재: ${names[language]}` : language === 'en' ? `Change language, current: ${names[language]}` : `切換語言，目前為：${names[language]}`);
+    document.querySelectorAll('.language-option').forEach(button => button.setAttribute('aria-checked', String(button.dataset.language === language)));
   }
   function init() {
     const header = document.querySelector('body > header');
     if (!header) return;
     const control = document.createElement('div'); control.className = 'language-switcher'; control.translate = false;
-    const label = document.createElement('label'); label.htmlFor = 'site-language'; label.textContent = '語言 / Language';
-    const select = document.createElement('select'); select.id = 'site-language';
-    for (const value of supported) { const option = document.createElement('option'); option.value = value; option.textContent = names[value]; select.append(option); }
+    const select = document.createElement('button'); select.id = 'site-language'; select.type = 'button'; select.className = 'language-trigger';
+    select.setAttribute('aria-label', '切換語言 / Change language / 언어 변경');
+    select.setAttribute('aria-haspopup', 'menu'); select.setAttribute('aria-expanded', 'false'); select.setAttribute('aria-controls', 'language-menu');
+    select.innerHTML = '<svg class="language-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.7" ry="8.5"/><path d="M3.5 12h17M5 7.5h14M5 16.5h14"/></svg><span class="language-current">繁體中文</span><svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+    const menu = document.createElement('div'); menu.id = 'language-menu'; menu.className = 'language-menu'; menu.hidden = true; menu.setAttribute('role','menu'); menu.setAttribute('aria-label','語言 / Language / 언어');
+    const subtitles = { 'zh-Hant': 'Traditional Chinese', ko: 'Korean', en: '英文' };
+    const codes = { 'zh-Hant': '中', ko: '한', en: 'En' };
+    for (const value of supported) {
+      const option = document.createElement('button'); option.type = 'button'; option.className = 'language-option'; option.dataset.language = value; option.lang = value; option.setAttribute('role','menuitemradio'); option.setAttribute('aria-checked',String(value === language)); option.tabIndex = -1;
+      const code = document.createElement('span'); code.className = 'language-code'; code.textContent = codes[value]; code.setAttribute('aria-hidden','true');
+      const copy = document.createElement('span'); copy.className = 'language-option-copy';
+      const name = document.createElement('strong'); name.textContent = names[value];
+      const subtitle = document.createElement('small'); subtitle.textContent = subtitles[value]; copy.append(name,subtitle);
+      const check = document.createElement('span'); check.className = 'language-check'; check.textContent = '✓'; check.setAttribute('aria-hidden','true');
+      option.append(code,copy,check); menu.append(option);
+      option.addEventListener('click', () => { setOpen(false); select.focus(); void selectLanguage(value); });
+    }
     const status = document.createElement('span'); status.id = 'language-status'; status.setAttribute('role','status');
-    control.append(label, select, status); header.append(control);
-    select.addEventListener('change', () => selectLanguage(select.value));
+    control.append(select, menu, status); header.append(control);
+    const options = [...menu.querySelectorAll('button')];
+    function setOpen(open, focus = false) {
+      menu.hidden = !open; select.setAttribute('aria-expanded', String(open));
+      if (open && focus) options.find(button => button.dataset.language === language).focus();
+    }
+    select.addEventListener('click', () => { if (!select.hasAttribute('aria-busy')) setOpen(menu.hidden, true); });
+    select.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (!select.hasAttribute('aria-busy')) setOpen(true, true); }
+    });
+    menu.addEventListener('keydown', event => {
+      const index = options.indexOf(document.activeElement);
+      if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+        options[next].focus();
+      } else if (event.key === 'Escape') { event.preventDefault(); setOpen(false); select.focus(); }
+      else if (event.key === 'Tab') { setOpen(false); select.focus(); }
+    });
+    document.addEventListener('click', event => { if (!control.contains(event.target)) setOpen(false); });
+    document.addEventListener('pageviewchange', () => setOpen(false));
     observer = new MutationObserver(schedule);
     observer.observe(document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: [...attributes, 'hidden'] });
     document.addEventListener('pageviewchange', schedule);
