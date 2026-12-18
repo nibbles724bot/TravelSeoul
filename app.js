@@ -331,7 +331,7 @@ const days = [
       [
         "14:45",
         "Olive Young N／韓國設計品牌採買",
-        "潮牌採買組可到 Olive Young N 或逛設計品牌。各組 15:30 停止排隊與採買，預留半小時走到聖水站。",
+        "Olive Young N 聖水是韓國最大間的 Olive Young。🛍️ 要去買小花 Miffy！\n潮牌採買組可到 Olive Young N 或逛設計品牌。各組 15:30 停止排隊與採買，預留半小時走到聖水站。",
         "Olive Young N Seongsu"
       ],
       [
