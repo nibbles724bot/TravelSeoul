@@ -363,7 +363,6 @@
   "地址：서울 서초구 서초대로77길 55, 201~215호（에이프로 스퀘어 2층）。9 號線新論峴站 7 號出口步行約 2 分鐘，或 2 號線江南站 10 號出口步行約 4 分鐘。": "Address: 서울 서초구 서초대로77길 55, 201~215호 (에이프로 스퀘어 2층). Walk about 2 minutes from Sinnonhyeon Line Exit 9 7, or 4 minutes from Gangnam Line Exit 2 10.",
   "地標": "Landmarks",
   "地鐵免轉乘，再步行到飯店": "No subway transfer, then walk to the hotel",
-  "地鐵含候車與步行預留約 30 分鐘。搭計程車請先確認上車點與各車人數。": "Allow about 30 minutes including subway, waiting and walking. For taxis, agree on pickup and passenger numbers first.",
   "地鐵步行 5–10 分": "5–10-minute walk to subway",
   "地鐵路線": "Subway map",
   "報名名單": "Registration list",
@@ -468,7 +467,6 @@
   "從島山公園步行前往，依店址預留 15–25 分鐘。餐後從狎鷗亭站搭 3 號線往大化方向直達忠武路站，車程約 15 分鐘，另留候車及步行回 PJ 的時間。": "Walk from Dosan Park, allowing 15–25 minutes depending on the restaurant. After dinner, take Line 3 from Apgujeong toward Daehwa directly to Chungmuro (about 15 minutes), plus waiting and walking to PJ.",
   "從延武場街餐廳步行約 5–15 分鐘。拍完後從聖水站搭 2 號線至乙支路四街站，步行回 PJ 酒店。": "Walk 5–15 minutes from the Yeonmujang-gil restaurant. After photos, take Line 2 from Seongsu to Euljiro 4-ga and walk to PJ.",
   "從換錢所步行約 5–10 分鐘；換完錢到晚餐前可先在明洞逛逛。": "Walk 5–10 minutes from the exchange shop; browse Myeongdong before dinner.",
-  "從聖水站搭 2 號線（往十里、市廳方向），1 站到纛島站（뚝섬역）。不想多走路的旅伴可分車直接到首爾林入口。": "Take Line 2 from Seongsu toward Wangsimni / City Hall, one stop to Ttukseom (뚝섬역). Those avoiding extra walking can share taxis straight to Seoul Forest.",
   "從街對面拍下亮燈後的建築外觀，再走近拍櫥窗細節。預留約 20–30 分鐘，以戶外拍照為主。門市每天 11:00–20:00；官方未公布亮燈時間，4 月初首爾約 19:00 日落，19:30 後天色較暗、較好拍。想入店可用 Dior Seongsu App 預約時段（目前只有 Android 版，iOS 已下架；iPhone 請現場候位），晚上到時離關店只剩約 30 分鐘，想逛建議改在 11:30 集合時。地址：7 Yeonmujang 5-gil，電話 +82 2 423 2133。": "Photograph the lit exterior from across the street, then the window details up close. Allow 20–30 minutes, mainly outdoors. Store hours are 11:00–20:00 daily; lighting times are not officially published. Early April sunset is around 19:00, with darker skies after 19:30. Entry reservations use the Dior Seongsu app (currently Android only; iOS removed, iPhone users queue on site). Evening leaves only about 30 minutes before closing; shop during the 11:30 meeting if preferred. Address: 7 Yeonmujang 5-gil; +82 2 423 2133.",
   "從鐘路三街站向南步行約 15–25 分鐘，到水標橋附近下到溪畔。": "Walk south from Jongno 3-ga for 15–25 minutes and descend to the stream near Supyogyo.",
   "從飯店搭車約 25–40 分鐘｜景福宮站周邊，實際店址依預約確認": "About 25–40 minutes from the hotel to the Gyeongbokgung Station area; exact shop depends on the reservation.",
@@ -777,7 +775,6 @@
   "緊急救援": "Emergency help",
   "緊急救援，先找到對的電話。": "Emergency help: find the right number first.",
   "編輯回覆": "Edit response",
-  "纛島站步行到遊客中心，依當天入口指示前往。搭車組也在遊客中心門口等。": "Walk from Ttukseom Station to the visitor center, following that day's entrance signs. Taxi groups wait outside the same center.",
   "羅德奧街，精品、咖啡廳": "Rodeo Street, boutiques and cafés",
   "美妝服飾首選、匯率極佳換錢所": "Beauty and fashion shopping, with good exchange shops",
   "美妝香氛": "Beauty and fragrance",
@@ -793,7 +790,6 @@
   "聖水站": "Seongsu Station",
   "聖水站 3 號出口": "Seongsu Station Exit 3",
   "聖水站 3 號出口出發": "Start at Seongsu Exit 3",
-  "聖水站出發｜地鐵或計程車": "From Seongsu Station · Subway or taxi",
   "聖水街區實景，非指定店內": "Seongsu street photo, not inside a specified shop",
   "聖水設計": "Seongsu design",
   "自由行 × 好好照顧自己": "Independent travel × Take care of yourself",
@@ -1099,6 +1095,14 @@
   "天": "days",
   "站": " Station",
   "fragments": [
+    [
+      "步行約 20–25 分鐘；地鐵含進站、候車與出站步行約 15–20 分鐘。18 人一起搭地鐵要等齊，時間差不多，天氣好建議直接走。",
+      "Walking takes about 20–25 minutes; the subway about 15–20 minutes including entering, waiting and walking from the exit. With 18 people regrouping after the subway, it is about the same, so on a nice day just walk."
+    ],
+    [
+      "步行組從聖水站、地鐵組從纛島站 8 號出口走到遊客中心，依當天入口指示前往，在遊客中心門口會合。",
+      "The walking group comes from Seongsu Station and the subway group from Ttukseom Station Exit 8; follow that day's entrance signs and meet at the visitor center entrance."
+    ],
     [
       "從街對面拍下亮燈後的建築外觀，再走近拍櫥窗細節。預留約 20–30 分鐘，以戶外拍照為主。門市每天 11:00–20:00；官方未公布亮燈時間，4 月初首爾約 19:00 日落，19:30 後天色較暗、較好拍。想入店可用 Dior Seongsu App 預約時段（目前只有 Android 版，iOS 已下架；iPhone 請現場候位），晚上到時離關店只剩約 30 分鐘，想逛建議改在 11:30 集合時。地址：7 Yeonmujang 5-gil，電話 +82 2 423 2133。",
       "Photograph the lit exterior from across the street, then the window details up close. Allow 20–30 minutes, mainly outdoors. Store hours are 11:00–20:00 daily; lighting times are not officially published. Early April sunset is around 19:00, with darker skies after 19:30. Entry reservations use the Dior Seongsu app (currently Android only; iOS removed, iPhone users queue on site). Evening leaves only about 30 minutes before closing; shop during the 11:30 meeting if preferred. Address: 7 Yeonmujang 5-gil; +82 2 423 2133."
@@ -1440,10 +1444,6 @@
       "Before leaving, form café, lifestyle/fragrance and fashion groups of six, each with a contact person. The two 12-year-olds stay with their accompanying adults."
     ],
     [
-      "從聖水站搭 2 號線（往十里、市廳方向），1 站到纛島站（뚝섬역）。不想多走路的旅伴可分車直接到首爾林入口。",
-      "Take Line 2 from Seongsu toward Wangsimni / City Hall, one stop to Ttukseom (뚝섬역). Those avoiding extra walking can share taxis straight to Seoul Forest."
-    ],
-    [
       "按當天區域先備好餐飲選項；除一隻雞外，其餘為菜系備選，點 NAVER 查看附近店家、價格與營業，再選定餐廳。",
       "Prepare food options by each day's area. Apart from dakhanmari, these are cuisine ideas; use NAVER to check nearby restaurants, prices and hours before choosing."
     ],
@@ -1724,10 +1724,6 @@
       "For Lotte, take Line 2 from Euljiro 4-ga to Euljiro 1-ga. See the options above for other routes."
     ],
     [
-      "地鐵含候車與步行預留約 30 分鐘。搭計程車請先確認上車點與各車人數。",
-      "Allow about 30 minutes including subway, waiting and walking. For taxis, agree on pickup and passenger numbers first."
-    ],
-    [
       "預訂 4/4 18:15 聖水烤肉，確認 18 人分桌、訂金與保留時間",
       "Book Seongsu barbecue for April 4 at 18:15; confirm tables for 18, deposit and reservation hold time"
     ],
@@ -1750,10 +1746,6 @@
     [
       "有體力且住宿步行可及時，再考慮短程看夜景；抵達較晚就直接回飯店休息。",
       "Visit the night view only if you have energy and can walk from your hotel. If arriving late, rest at the hotel."
-    ],
-    [
-      "纛島站步行到遊客中心，依當天入口指示前往。搭車組也在遊客中心門口等。",
-      "Walk from Ttukseom Station to the visitor center, following that day's entrance signs. Taxi groups wait outside the same center."
     ],
     [
       "至官方網站填寫並核對資料，申報免費；住宿名稱與地址填實際確認的飯店。",
@@ -3398,10 +3390,6 @@
     [
       "聖水洞・延武場街・首爾林",
       "Seongsu-dong · Yeonmujang-gil · Seoul Forest"
-    ],
-    [
-      "聖水站出發｜地鐵或計程車",
-      "From Seongsu Station · Subway or taxi"
     ],
     [
       "聖水街區實景，非指定店內",
@@ -6279,5 +6267,11 @@
   "bunny days · little wishes, together.": "bunny days · little wishes, together.",
   "買 Klook eSIM": "Buy Klook eSIM",
   "樂天百貨：帶護照到明洞總店申請 LOTTE Tourist Membership 旅客會員卡，結帳可再打折（約 5%）": "Lotte Department Store: bring your passport to the Myeongdong main store to get a LOTTE Tourist Membership card for an extra discount at checkout (about 5%)",
-  "Olive Young N 聖水是韓國最大間的 Olive Young。": "Olive Young N Seongsu is the biggest Olive Young in Korea."
+  "Olive Young N 聖水是韓國最大間的 Olive Young。": "Olive Young N Seongsu is the biggest Olive Young in Korea.",
+  "聖水站出發｜步行或地鐵": "From Seongsu Station · Walk or subway",
+  "步行：從聖水站 3 號出口往西走到首爾林遊客中心，約 1.5 公里，約 20–25 分鐘。\n地鐵：搭 2 號線（往十里、市廳方向）1 站到纛島站（뚝섬역），車程約 2 分鐘；8 號出口出站後再走約 10 分鐘，含進站與候車約 15–20 分鐘。": "Walk: from Seongsu Station Exit 3 head west to the Seoul Forest visitor center, about 1.5 km, roughly 20–25 minutes.\nSubway: take Line 2 (toward Wangsimni / City Hall) one stop to Ttukseom Station (뚝섬역), about 2 minutes on the train; from Exit 8 walk about 10 more minutes. About 15–20 minutes including getting to the platform and waiting.",
+  "步行：從聖水站 3 號出口往西走到首爾林遊客中心，約 1.5 公里，約 20–25 分鐘。": "Walk: from Seongsu Station Exit 3 head west to the Seoul Forest visitor center, about 1.5 km, roughly 20–25 minutes.",
+  "地鐵：搭 2 號線（往十里、市廳方向）1 站到纛島站（뚝섬역），車程約 2 分鐘；8 號出口出站後再走約 10 分鐘，含進站與候車約 15–20 分鐘。": "Subway: take Line 2 (toward Wangsimni / City Hall) one stop to Ttukseom Station (뚝섬역), about 2 minutes on the train; from Exit 8 walk about 10 more minutes. About 15–20 minutes including getting to the platform and waiting.",
+  "步行約 20–25 分鐘；地鐵含進站、候車與出站步行約 15–20 分鐘。18 人一起搭地鐵要等齊，時間差不多，天氣好建議直接走。": "Walking takes about 20–25 minutes; the subway about 15–20 minutes including entering, waiting and walking from the exit. With 18 people regrouping after the subway, it is about the same, so on a nice day just walk.",
+  "步行組從聖水站、地鐵組從纛島站 8 號出口走到遊客中心，依當天入口指示前往，在遊客中心門口會合。": "The walking group comes from Seongsu Station and the subway group from Ttukseom Station Exit 8; follow that day's entrance signs and meet at the visitor center entrance."
 }
