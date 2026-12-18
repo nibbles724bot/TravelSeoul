@@ -16,7 +16,6 @@
   "16:00 兩組會合，療程延後請先通知同行者。": "Both groups meet at 16:00. Notify the others if treatment runs late.",
   "16:00 回聖水站，搭車去首爾林": "16:00 · Return to Seongsu Station for Seoul Forest",
   "16:30 提早到店。若候位久，改問孔陵一隻雞或元祖奶奶一隻雞能否分桌。": "Arrive early at 16:30. If the queue is long, ask Gongneung Dakhanmari or Wonjo Halmeoni Dakhanmari about separate tables.",
-  "17:30 離開首爾林，步行約 25–30 分鐘，另留 15 分鐘集合。想省腳力可分車前往已訂的餐廳。": "Leave Seoul Forest at 17:30. Allow a 25–30-minute walk plus 15 minutes to gather. Those who prefer less walking can share taxis to the reserved restaurant.",
   "18 人可出發前在台灣蝦皮或旅遊平台預購實體卡，先確認是否含儲值金、寄送或取卡方式。每人備妥韓元現鈔，兩位 12 歲旅伴先向售卡處確認兒童票資格與登記方式。未預購者可在 CU、GS25、7-ELEVEN 等便利商店購買，並在便利商店或地鐵站儲值機加值。先準備韓元現金；金浦機場內的確切販售櫃位可向入境大廳服務台詢問。": "The 18 travelers can pre-order physical cards in Taiwan through Shopee or a travel platform. Check included balance, delivery and collection. Bring Korean cash. Ask the seller about child-fare eligibility and registration for the two 12-year-olds. Otherwise buy at CU, GS25 or 7-ELEVEN and top up at convenience stores or subway machines. Ask the Gimpo arrivals information desk for the exact airport sales point.",
   "18 人同行": "18 travelers",
   "18 人帶行李，這樣走比較順": "Traveling with 18 people and luggage",
@@ -818,7 +817,6 @@
   "襪子約 5 雙": "About 5 pairs of socks",
   "西村，韓屋咖啡廳": "Seochon, hanok cafés",
   "規劃查核：2026.11.26 ·": "Planning checked: 2026.11.26 ·",
-  "計程車先確認乘客座位。18 人搭每車載 4 人的小車需 5 台，若每車可載 8 人則需 3 台。先訂 18:15 烤肉並確認分桌和保留時間。": "Confirm passenger capacity before calling taxis. For 18 people, four-passenger cars require five taxis; eight-passenger vehicles require three. Book barbecue for 18:15 and confirm separate tables and how long the reservation is held.",
   "診所至新論峴站周邊步行約 5–10 分鐘｜就近午餐": "Walk 5–10 minutes around Sinnonhyeon after the clinic for lunch.",
   "註記未完成，請稍後再試。": "Status not updated. Please try later.",
   "請以 HTTPS 網址及較新的瀏覽器開啟報名頁。": "Open registration over HTTPS in a recent browser.",
@@ -1096,6 +1094,14 @@
   "站": " Station",
   "fragments": [
     [
+      "首爾林到延武場街步行約 25–30 分鐘；搭地鐵（纛島站到聖水站 1 站）含步行與候車約 20–25 分鐘，時間差不多，建議大家一起走過去。先訂 18:15 烤肉並確認分桌和保留時間。",
+      "Seoul Forest to Yeonmujang-gil is about a 25–30 minute walk; the subway (Ttukseom to Seongsu, one stop) takes about 20–25 minutes including walking and waiting. It is about the same, so walk over together. Book the 18:15 barbecue first and confirm table splits and how long the booking is held."
+    ],
+    [
+      "17:30 離開首爾林，步行約 25–30 分鐘，另留 15 分鐘集合。走累的旅伴可從纛島站 8 號出口搭 2 號線 1 站到聖水站，3 號出口出站再走約 5 分鐘，含步行與候車約 20–25 分鐘。",
+      "Leave Seoul Forest at 17:30; it is about a 25–30 minute walk, plus 15 minutes to regroup. Anyone tired can take Line 2 one stop from Ttukseom Station Exit 8 to Seongsu Station, then walk about 5 minutes from Exit 3; about 20–25 minutes including walking and waiting."
+    ],
+    [
       "步行約 20–25 分鐘；地鐵含進站、候車與出站步行約 15–20 分鐘。18 人一起搭地鐵要等齊，時間差不多，天氣好建議直接走。",
       "Walking takes about 20–25 minutes; the subway about 15–20 minutes including entering, waiting and walking from the exit. With 18 people regrouping after the subway, it is about the same, so on a nice day just walk."
     ],
@@ -1296,10 +1302,6 @@
       "April 4–5 may be near the end of blossom season. Check actual conditions at Seoul Forest and Yeouido. If Yunjung-ro has few blossoms, visit Namsan or Seoullo 7017 in the morning and meet at Haecheon Eobu at 12:15."
     ],
     [
-      "計程車先確認乘客座位。18 人搭每車載 4 人的小車需 5 台，若每車可載 8 人則需 3 台。先訂 18:15 烤肉並確認分桌和保留時間。",
-      "Confirm passenger capacity before calling taxis. For 18 people, four-passenger cars require five taxis; eight-passenger vehicles require three. Book barbecue for 18:15 and confirm separate tables and how long the reservation is held."
-    ],
-    [
       "PJ／明洞出發約 45–60 分鐘，9:00 前出門｜忠武路站 3 號線 → 新沙站轉新盆唐線 → 新論峴站 7 號出口，步行約 2 分鐘",
       "Allow 45–60 minutes from PJ / Myeongdong; leave before 09:00. Chungmuro Line 3 → Sinsa, transfer to Shinbundang → Sinnonhyeon Exit 7, then walk about 2 minutes."
     ],
@@ -1478,10 +1480,6 @@
     [
       "第 3 天 18:15 在延武場街附近用餐，提前預訂 18 人並確認分桌，餐後步行到 Dior 拍夜景。",
       "Day 3 dinner at 18:15 near Yeonmujang-gil. Reserve for 18 and confirm separate tables, then walk to Dior for night photos."
-    ],
-    [
-      "17:30 離開首爾林，步行約 25–30 分鐘，另留 15 分鐘集合。想省腳力可分車前往已訂的餐廳。",
-      "Leave Seoul Forest at 17:30. Allow a 25–30-minute walk plus 15 minutes to gather. Those who prefer less walking can share taxis to the reserved restaurant."
     ],
     [
       "已核對的經濟艙機票來回均標示 2PC。請各自確認電子機票的 BAGGAGE 欄，其他票種額度可能不同。",
@@ -6273,5 +6271,7 @@
   "步行：從聖水站 3 號出口往西走到首爾林遊客中心，約 1.5 公里，約 20–25 分鐘。": "Walk: from Seongsu Station Exit 3 head west to the Seoul Forest visitor center, about 1.5 km, roughly 20–25 minutes.",
   "地鐵：搭 2 號線（往十里、市廳方向）1 站到纛島站（뚝섬역），車程約 2 分鐘；8 號出口出站後再走約 10 分鐘，含進站與候車約 15–20 分鐘。": "Subway: take Line 2 (toward Wangsimni / City Hall) one stop to Ttukseom Station (뚝섬역), about 2 minutes on the train; from Exit 8 walk about 10 more minutes. About 15–20 minutes including getting to the platform and waiting.",
   "步行約 20–25 分鐘；地鐵含進站、候車與出站步行約 15–20 分鐘。18 人一起搭地鐵要等齊，時間差不多，天氣好建議直接走。": "Walking takes about 20–25 minutes; the subway about 15–20 minutes including entering, waiting and walking from the exit. With 18 people regrouping after the subway, it is about the same, so on a nice day just walk.",
-  "步行組從聖水站、地鐵組從纛島站 8 號出口走到遊客中心，依當天入口指示前往，在遊客中心門口會合。": "The walking group comes from Seongsu Station and the subway group from Ttukseom Station Exit 8; follow that day's entrance signs and meet at the visitor center entrance."
+  "步行組從聖水站、地鐵組從纛島站 8 號出口走到遊客中心，依當天入口指示前往，在遊客中心門口會合。": "The walking group comes from Seongsu Station and the subway group from Ttukseom Station Exit 8; follow that day's entrance signs and meet at the visitor center entrance.",
+  "17:30 離開首爾林，步行約 25–30 分鐘，另留 15 分鐘集合。走累的旅伴可從纛島站 8 號出口搭 2 號線 1 站到聖水站，3 號出口出站再走約 5 分鐘，含步行與候車約 20–25 分鐘。": "Leave Seoul Forest at 17:30; it is about a 25–30 minute walk, plus 15 minutes to regroup. Anyone tired can take Line 2 one stop from Ttukseom Station Exit 8 to Seongsu Station, then walk about 5 minutes from Exit 3; about 20–25 minutes including walking and waiting.",
+  "首爾林到延武場街步行約 25–30 分鐘；搭地鐵（纛島站到聖水站 1 站）含步行與候車約 20–25 分鐘，時間差不多，建議大家一起走過去。先訂 18:15 烤肉並確認分桌和保留時間。": "Seoul Forest to Yeonmujang-gil is about a 25–30 minute walk; the subway (Ttukseom to Seongsu, one stop) takes about 20–25 minutes including walking and waiting. It is about the same, so walk over together. Book the 18:15 barbecue first and confirm table splits and how long the booking is held."
 }
