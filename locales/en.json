@@ -394,7 +394,6 @@
   "官方旅遊使用教學": "Official travel tutorial",
   "官方適用對象": "Official eligibility criteria",
   "室內採買｜三選一": "Indoor shopping · Choose one of three",
-  "寄放行李後先到明洞換錢，晚上在明洞享用晚餐和採買。": "After storing luggage, exchange money in Myeongdong, then have dinner and shop there.",
   "寄放行李後直接走到明洞換韓元，之後交通卡儲值、吃飯都有現金可用。帶台幣千元新鈔和護照，先看門口匯率看板，換完當場點清金額。營業約 09:00–21:30；人多時可改去旁邊的一品香或大信換錢所。": "Walk to Myeongdong to exchange won after storing bags. Bring new TWD 1,000 notes and a passport. Compare posted rates and count the money immediately. Hours are roughly 09:00–21:30; if busy, try nearby Ilpumhyang or Daesin.",
   "實際住宿訂房紀錄、飯店韓文地址與聯絡電話。": "Actual hotel booking confirmation, Korean address and contact number.",
   "實體交通卡購買與儲值": "Buying and topping up physical transit cards",
@@ -465,7 +464,6 @@
   "從國際線航廈沿連通道走到金浦機場站，拖大行李預留約 10–20 分鐘。認紫色「5」號線，搭往首爾市區、下一站為「松亭 송정」的方向；不要搭往傍花 방화的方向。": "Follow the passage from the international terminal to Gimpo Airport Station; allow 10–20 minutes with large bags. Take purple Line 5 toward central Seoul, with Songjeong next. Do not board toward Banghwa.",
   "從島山公園步行前往，依店址預留 15–25 分鐘。餐後從狎鷗亭站搭 3 號線往大化方向直達忠武路站，車程約 15 分鐘，另留候車及步行回 PJ 的時間。": "Walk from Dosan Park, allowing 15–25 minutes depending on the restaurant. After dinner, take Line 3 from Apgujeong toward Daehwa directly to Chungmuro (about 15 minutes), plus waiting and walking to PJ.",
   "從延武場街餐廳步行約 5–15 分鐘。拍完後從聖水站搭 2 號線至乙支路四街站，步行回 PJ 酒店。": "Walk 5–15 minutes from the Yeonmujang-gil restaurant. After photos, take Line 2 from Seongsu to Euljiro 4-ga and walk to PJ.",
-  "從換錢所步行約 5–10 分鐘；換完錢到晚餐前可先在明洞逛逛。": "Walk 5–10 minutes from the exchange shop; browse Myeongdong before dinner.",
   "從街對面拍下亮燈後的建築外觀，再走近拍櫥窗細節。預留約 20–30 分鐘，以戶外拍照為主。門市每天 11:00–20:00；官方未公布亮燈時間，4 月初首爾約 19:00 日落，19:30 後天色較暗、較好拍。想入店可用 Dior Seongsu App 預約時段（目前只有 Android 版，iOS 已下架；iPhone 請現場候位），晚上到時離關店只剩約 30 分鐘，想逛建議改在 11:30 集合時。地址：7 Yeonmujang 5-gil，電話 +82 2 423 2133。": "Photograph the lit exterior from across the street, then the window details up close. Allow 20–30 minutes, mainly outdoors. Store hours are 11:00–20:00 daily; lighting times are not officially published. Early April sunset is around 19:00, with darker skies after 19:30. Entry reservations use the Dior Seongsu app (currently Android only; iOS removed, iPhone users queue on site). Evening leaves only about 30 minutes before closing; shop during the 11:30 meeting if preferred. Address: 7 Yeonmujang 5-gil; +82 2 423 2133.",
   "從鐘路三街站向南步行約 15–25 分鐘，到水標橋附近下到溪畔。": "Walk south from Jongno 3-ga for 15–25 minutes and descend to the stream near Supyogyo.",
   "從飯店搭車約 25–40 分鐘｜景福宮站周邊，實際店址依預約確認": "About 25–40 minutes from the hotel to the Gyeongbokgung Station area; exact shop depends on the reservation.",
@@ -1093,6 +1091,14 @@
   "天": "days",
   "站": " Station",
   "fragments": [
+    [
+      "從換錢所步行約 5 分鐘｜地下直通 2 號線乙支路入口站，出口以 NAVER 為準",
+      "About a 5-minute walk from the exchange office · Connected underground to Euljiro 1-ga Station (Line 2); check exits on NAVER"
+    ],
+    [
+      "從樂天百貨步行約 5–10 分鐘到明洞。",
+      "About a 5–10 minute walk from Lotte Department Store to Myeongdong."
+    ],
     [
       "首爾林到延武場街步行約 25–30 分鐘；搭地鐵（纛島站到聖水站 1 站）含步行與候車約 20–25 分鐘，時間差不多，建議大家一起走過去。先訂 18:15 烤肉並確認分桌和保留時間。",
       "Seoul Forest to Yeonmujang-gil is about a 25–30 minute walk; the subway (Ttukseom to Seongsu, one stop) takes about 20–25 minutes including walking and waiting. It is about the same, so walk over together. Book the 18:15 barbecue first and confirm table splits and how long the booking is held."
@@ -1846,10 +1852,6 @@
       "Map unavailable. Use the route link above or each stop's NAVER link."
     ],
     [
-      "從換錢所步行約 5–10 分鐘；換完錢到晚餐前可先在明洞逛逛。",
-      "Walk 5–10 minutes from the exchange shop; browse Myeongdong before dinner."
-    ],
-    [
       "機場匯率較差。若台灣沒換到，只換當天需要的金額，大額留到明洞。",
       "Airport rates are less favorable. If you have no won from Taiwan, exchange only that day's needs and save larger amounts for Myeongdong."
     ],
@@ -2028,10 +2030,6 @@
     [
       "出境後｜金浦 Tax Refund 領款或申請入帳",
       "After immigration · Collect or request your Gimpo Tax Refund"
-    ],
-    [
-      "寄放行李後先到明洞換錢，晚上在明洞享用晚餐和採買。",
-      "After storing luggage, exchange money in Myeongdong, then have dinner and shop there."
     ],
     [
       "整理行李、辦理退房後寄放櫃檯。退房時間依飯店確認。",
@@ -6276,5 +6274,11 @@
   "首爾林到延武場街步行約 25–30 分鐘；搭地鐵（纛島站到聖水站 1 站）含步行與候車約 20–25 分鐘，時間差不多，建議大家一起走過去。先訂 18:15 烤肉並確認分桌和保留時間。": "Seoul Forest to Yeonmujang-gil is about a 25–30 minute walk; the subway (Ttukseom to Seongsu, one stop) takes about 20–25 minutes including walking and waiting. It is about the same, so walk over together. Book the 18:15 barbecue first and confirm table splits and how long the booking is held.",
   "只印這一天": "Just this day",
   "六天行程一次印": "All six days at once",
-  "💡 省錢：Alo 在樂天百貨明洞總店 2 樓也有櫃，比美國官網便宜。出示 LOTTE 旅客會員卡約 9.5 折，再辦退稅。網友推薦 Accolade 1/4 拉鍊衛衣。": "💡 Save money: Alo also has a counter on 2F of Lotte Department Store's Myeongdong main store, cheaper than the US website. Show the LOTTE Tourist Membership card for about 5% off, then claim the tax refund. A popular pick is the Accolade 1/4 zip pullover."
+  "💡 省錢：Alo 在樂天百貨明洞總店 2 樓也有櫃，比美國官網便宜。出示 LOTTE 旅客會員卡約 9.5 折，再辦退稅。網友推薦 Accolade 1/4 拉鍊衛衣。": "💡 Save money: Alo also has a counter on 2F of Lotte Department Store's Myeongdong main store, cheaper than the US website. Show the LOTTE Tourist Membership card for about 5% off, then claim the tax refund. A popular pick is the Accolade 1/4 zip pullover.",
+  "樂天百貨明洞總店｜辦會員卡・逛 Alo": "Lotte Department Store Myeongdong main store · Member card and Alo",
+  "帶護照到 1 樓退稅櫃台或自助機申請 LOTTE Tourist Membership 旅客會員卡，當場發卡，之後在樂天百貨結帳約 9.5 折。": "Bring your passport to the 1F tax refund counter or kiosk to get a LOTTE Tourist Membership card, issued on the spot; after that, about 5% off at Lotte Department Store checkouts.",
+  "Alo 在 2 樓，可先試穿，網友推薦 Accolade 1/4 拉鍊衛衣，記得一起辦退稅。週五營業到 20:30，18:15 收隊去吃晚餐。": "Alo is on 2F: try things on first; the Accolade 1/4 zip pullover is a popular pick. Remember to claim the tax refund too. Open until 20:30 on Fridays; wrap up at 18:15 and head to dinner.",
+  "從換錢所步行約 5 分鐘｜地下直通 2 號線乙支路入口站，出口以 NAVER 為準": "About a 5-minute walk from the exchange office · Connected underground to Euljiro 1-ga Station (Line 2); check exits on NAVER",
+  "從樂天百貨步行約 5–10 分鐘到明洞。": "About a 5–10 minute walk from Lotte Department Store to Myeongdong.",
+  "寄放行李後先到明洞換錢，再到樂天百貨辦旅客會員卡，晚上在明洞享用晚餐和採買。": "After dropping the luggage, exchange money in Myeongdong, then get the tourist membership card at Lotte Department Store; dinner and shopping in Myeongdong in the evening."
 }
