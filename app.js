@@ -619,7 +619,7 @@ const days = [
       [
         "16:00",
         "Alo 島山旗艦店",
-        "Alo Dosan Flagship Store 為主要購物目標。地址：서울 강남구 도산대로45길 11。試穿與步行量依療程醫囑調整。",
+        "Alo Dosan Flagship Store 為主要購物目標。地址：서울 강남구 도산대로45길 11。試穿與步行量依療程醫囑調整。\n💡 省錢：Alo 在樂天百貨明洞總店 2 樓也有櫃，比美國官網便宜。出示 LOTTE 旅客會員卡約 9.5 折，再辦退稅。網友推薦 Accolade 1/4 拉鍊衛衣。",
         "Alo Dosan Flagship Store 11 Dosan-daero 45-gil"
       ],
       [
