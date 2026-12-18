@@ -48,7 +48,10 @@
   const defaultView = document.body.dataset.defaultView || panels[0].dataset.pageView;
   const originalTitle = document.title;
   function hashName() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
-  function selectedView() { const hash = hashName(); return names.has(hash) ? hash : defaultView; }
+  // A panel with data-page-prefix also owns deeper links, e.g. #day-3 opens the journey view.
+  const prefixes = panels.filter(panel => panel.dataset.pagePrefix).map(panel => [panel.dataset.pagePrefix, panel.dataset.pageView]);
+  function viewFor(hash) { if (names.has(hash)) return hash; const match = prefixes.find(([prefix]) => hash.startsWith(prefix) && hash.length > prefix.length); return match ? match[1] : ''; }
+  function selectedView() { return viewFor(hashName()) || defaultView; }
   function markLinks(view) {
     document.querySelectorAll('nav a').forEach(link => {
       const url = new URL(link.href, location.href);
@@ -79,10 +82,10 @@
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin || url.pathname !== location.pathname) return;
-    const view = url.hash.slice(1);
-    if (!names.has(view)) return;
+    const hash = url.hash.slice(1), view = viewFor(hash);
+    if (!view) return;
     event.preventDefault();
-    if (location.hash !== '#' + view) history.pushState(null, '', '#' + view);
+    if (location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
     display(view, true);
   });
   window.addEventListener('popstate', () => display(selectedView()));
