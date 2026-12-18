@@ -903,6 +903,10 @@ const packingGroups = [
         "買 Klook eSIM"
       ],
       [
+        "prep-lotte-member",
+        "樂天百貨：帶護照到明洞總店申請 LOTTE Tourist Membership 旅客會員卡，結帳可再打折（約 5%）"
+      ],
+      [
         "prep-arrival-card",
         "3/31–4/1 完成韓國電子入境卡（4/2 入境，依適用資格填寫）"
       ],
