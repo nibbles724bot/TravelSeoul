@@ -219,14 +219,27 @@ body{background:var(--paper)}header{border-bottom-color:#ead9df}.brand{color:#3c
   border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
 .journey-print[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
-.pdf-options { padding: 0 16px 12px; border: 1px solid #ead5dd; background: white; border-radius: 14px; }
-.pdf-options a {
-  display: flex; align-items: center; justify-content: space-between;
-  min-height: 50px; text-decoration: none; font-weight: 700;
-  font-size: 15px; border-bottom: 1px solid #f2e5e9;
+.pdf-options {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  padding: 12px; border: 1px solid #f0d6df; background: #fff7f9; border-radius: 16px;
 }
-.pdf-options a::after { content: "PDF  ›"; font-size: 13px; }
-#journey .pdf-options p { font-size: 13px; color: #695b60; margin: 10px 0 0; }
+.pdf-options a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto;
+  column-gap: 12px; align-items: center; padding: 12px 14px;
+  background: white; border: 1px solid #f0d6df; border-radius: 12px;
+  color: #4a2333; text-decoration: none; transition: border-color .15s, box-shadow .15s;
+}
+.pdf-options a:hover { border-color: #d9a3b6; box-shadow: 0 4px 12px rgba(166, 69, 99, .1); }
+.pdf-options a::before {
+  content: "PDF"; grid-row: 1 / 3; display: grid; place-items: center; width: 38px; height: 44px;
+  border-radius: 8px 14px 8px 8px; background: #fde7ee; color: #a64563;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em;
+}
+.pdf-options a::after { content: "›"; grid-row: 1 / 3; grid-column: 3; color: #a64563; font-size: 22px; line-height: 1; }
+.pdf-options b { font-size: 15px; font-weight: 700; }
+.pdf-options small { grid-column: 2; font-size: 12.5px; color: #7a6a70; }
+#journey .pdf-options p { grid-column: 1 / -1; font-size: 12.5px; color: #7a6a70; margin: 0 4px; }
+@media (max-width: 600px) { .pdf-options { grid-template-columns: minmax(0, 1fr); } }
 @media print {
   .journey-print,
   body.print-one-day > :not(main),
